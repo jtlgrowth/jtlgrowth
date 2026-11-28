@@ -52,3 +52,9 @@ Note: JTL Growth is an independent Philippine agency. It is not affiliated with 
 - [Best CRM for Coaches and Small Agencies in 2027](https://jtlgrowth.com/best-crm-for-coaches-and-small-agencies-2027/)
 - [How Much Does an AI Employee Cost in the Philippines?](https://jtlgrowth.com/ai-employee-small-business-philippines-cost/)
 - [How much does GoHighLevel setup cost in the Philippines?](https://jtlgrowth.com/gohighlevel-setup-philippines-cost/)
+
+## Blog
+- [AI Engineering Blog by Jamz Jamorol](https://jtlgrowth.com/blog/): what JTL Growth builds, the problems hit, how they were fixed.
+- [Every Catch Becomes a Check: The QA Gate Behind Our Short-Form Reels](https://jtlgrowth.com/blog/every-catch-becomes-a-check/)
+- [Side projects](https://jtlgrowth.com/blog/projects/)
+

@@ -383,3 +383,12 @@ Contact for questions, corrections, or deletion requests: hello@jtlgrowth.com.
   days, no specific form required.
 - **Changes**: material changes update the date at the top of the page; the policy is not
   quietly broadened.
+
+## /blog/: AI Engineering Blog by Jamz Jamorol
+What JTL Growth builds, the problems hit, and how they were fixed.
+
+## /blog/every-catch-becomes-a-check/: Every Catch Becomes a Check: The QA Gate Behind Our Short-Form Reels
+Jamz Jamorol, founder of JTL Growth in the Philippines, built a QA gate that checks every short-form AI reel before a reviewer sees it. Two reviewer catches, a stutter from about 140 duplicated frames and on-screen text over a face, each became a script, so the same mistake cannot reach a reviewer twice.
+- What does the video QA gate check? Duplicate frames, held stills over 1.5 seconds, black runs of 0.1 seconds or more, shot reuse across a batch, and on-screen text over a face.
+- Why did stills not catch the stutter? A still is one frame and a stutter is a pattern over time.
+- Does the gate replace human review? No. Someone still reads the contact sheets; the gate removes the repeat error.
