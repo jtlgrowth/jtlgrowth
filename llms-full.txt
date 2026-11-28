@@ -392,3 +392,9 @@ Jamz Jamorol, founder of JTL Growth in the Philippines, built a QA gate that che
 - What does the video QA gate check? Duplicate frames, held stills over 1.5 seconds, black runs of 0.1 seconds or more, shot reuse across a batch, and on-screen text over a face.
 - Why did stills not catch the stutter? A still is one frame and a stutter is a pattern over time.
 - Does the gate replace human review? No. Someone still reads the contact sheets; the gate removes the repeat error.
+
+## /blog/unit-aware-receipt-checks-for-price-verification/: Unit-aware receipt checks: verifying that a price on a page is really a price
+A number found somewhere on a vendor page does not prove a price. Jamz Jamorol and JTL Growth in the Philippines now require each figure to sit beside its currency, percent sign or unit on the source before a receipt passes.
+- What is a receipt in an answer page? It is the source behind a number on the page. Our engine re-reads that number from the live source to confirm it is still there.
+- Why is matching digits alone not enough to verify a price? The same digits can mean something else on the same page. In our case, a claim of US$ 14 could pass against the words 14-day trial.
+- Does passing the receipt check mean a page will rank better on Google? We cannot say. The check confirms that figures match their sources, and the ranking effect of these pages was not measurable when we shipped them.
