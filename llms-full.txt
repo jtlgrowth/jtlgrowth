@@ -398,3 +398,9 @@ A number found somewhere on a vendor page does not prove a price. Jamz Jamorol a
 - What is a receipt in an answer page? It is the source behind a number on the page. Our engine re-reads that number from the live source to confirm it is still there.
 - Why is matching digits alone not enough to verify a price? The same digits can mean something else on the same page. In our case, a claim of US$ 14 could pass against the words 14-day trial.
 - Does passing the receipt check mean a page will rank better on Google? We cannot say. The check confirms that figures match their sources, and the ranking effect of these pages was not measurable when we shipped them.
+
+## /blog/proving-ui-click-sounds-browser-autoplay-rules/: Proving UI Click Sounds Play Under Real Browser Autoplay Rules
+Jamz Jamorol and JTL Growth, an AI agency in the Philippines, tested UI click sounds under each browser's own autoplay rule, because audio added to a screen recording afterwards cannot show that a page plays it. The check presses like a user, observes the Web Audio graph, and must fail when audio is deliberately prevented from starting.
+- Why is a screen recording with sound not proof that click sounds work? In our case the sounds were laid onto the recordings afterwards. The recordings showed how the interface could sound, not that a browser started the audio after a press.
+- How can an automated test check audio without anyone listening? Observe the Web Audio graph. Our check reads that each source started, was wired to the speakers, carried signal and ended on the audio clock. This does not replace a person judging how it sounds.
+- Why must automation avoid touching the page before the first press? An evaluate call from Playwright counts as a user gesture. Running one before the first press can satisfy the autoplay rule on the test's behalf and hide the behavior being tested.
