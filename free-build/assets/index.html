@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- /free-build/assets/: form 2 of the pay-first free build (Owner Telegram 2026-10-28: "uploading assets preference style
+<!-- Design wizard (Owner idea 2026-12-02): card 3 is now eight one-screen steps: six design sections with looping clips (clips/design/, source tools/free-build-wizard/ in the Venice repo), colors and sites, then a review with the assets link. Fields nav_style, hero_style, sections_style, proof_style, footer_style, motion_style, each a value or "you decide".
+     /free-build/assets/: form 2 of the pay-first free build (Owner Telegram 2026-10-28: "uploading assets preference style
      or kung ako na bahala like surprise me"). DRAFT. Reached only from the applicant email (?id=<lead_id>&e=<email>&b=<business>&lang=fil).
      One page, not one question per screen: an asset list reads better whole. Files go to the shop Worker's planned
      /api/free-build-assets (private R2, signed links to Rialto), never to the Sheet. Built from the v6 page tokens. -->
@@ -158,6 +159,40 @@ input[type="file"]{display:block;width:100%;min-height:52px;padding:12px;border:
 .order .choice{transition:border-color 280ms var(--ease)}
 .order .choice input::before{transition:transform 160ms var(--ease) 130ms}
 }
+/* design wizard (spacing 4/8/12/16/24/32 only) */
+.wz-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.wz-count{font:700 16px/1.3 var(--font-body)}
+.wz-pause{flex:none;white-space:nowrap;min-height:44px;padding:0 12px;border:1px solid var(--border);background:var(--bg);color:var(--fg);font:600 16px/1 var(--font-body);cursor:pointer}
+.wz-pause[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.wz-prog{height:8px;margin-top:8px;border:1px solid var(--fg);background:var(--bg)}
+.wz-prog i{display:block;height:100%;width:0;background:var(--fg)}
+.wz-step{min-width:0;margin-top:24px;border:0}
+.wz-step legend{display:block;width:100%;padding:0}
+.wz-step h3{font:650 22px/1.25 var(--font-display)}
+.wz-step h3:focus{outline:none}
+.wz-step h3:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.wz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+@media (min-width:600px){.wz-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wz-opt{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;padding:8px;border:1px solid var(--border);background:var(--bg);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wz-opt:has(input:checked){border-color:var(--fg);box-shadow:inset 0 0 0 2px var(--fg)}
+.wz-opt:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.wz-media{display:block;flex:0 0 100%;order:-1;aspect-ratio:8/5;background:var(--chip-bg);overflow:hidden}
+.wz-media video,.wz-media img{display:block;width:100%;height:100%;object-fit:cover}
+.wz-t{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.wz-t strong{font:700 16px/1.3 var(--font-body)}
+.wz-t small{font-size:16px;line-height:1.4;color:var(--fg-2)}
+.wz-opt input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--fg)}
+.wz-decide{grid-column:1/-1;flex-wrap:nowrap;align-items:center;gap:12px;min-height:56px;padding:12px;border-style:dashed}
+.wz-sum{display:grid;gap:8px;margin-top:16px;list-style:none}
+.wz-sum li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border:1px solid var(--border);background:var(--bg)}
+.wz-sum b{display:block;font:700 16px/1.3 var(--font-body)}
+.wz-sum span{display:block;color:var(--fg-2);font-size:16px;line-height:1.3}
+.wz-sum button{flex:none;min-height:44px;padding:0 12px;border:1px solid var(--fg);background:transparent;color:var(--fg);font:600 16px/1 var(--font-body);cursor:pointer}
+.wz-nav{display:flex;gap:12px;margin-top:16px}
+.wz-nav button{display:flex;align-items:center;justify-content:center;min-height:56px;border:2px solid var(--fg);font:700 17px/1 var(--font-body);cursor:pointer}
+.wz-back{flex:0 0 33%;background:transparent;color:var(--fg)}
+.wz-next{flex:1;background:var(--fg);color:var(--bg)}
+@media (prefers-reduced-motion:no-preference){.wz-prog i{transition:width 280ms var(--ease)}.wz-opt{transition:border-color 140ms ease}}
 </style>
 </head>
 <body>
@@ -212,21 +247,91 @@ input[type="file"]{display:block;width:100%;min-height:52px;padding:12px;border:
         </div>
       </section>
 
-      <section class="card" aria-labelledby="fa-h3">
-        <h2 id="fa-h3"><span>3</span>The look and feel</h2>
-        <p class="note">Tap all that fit.</p>
-        <div class="opts">
-          <label class="opt"><input type="checkbox" name="style" value="Clean and simple"><span><strong>Clean and simple</strong></span></label>
-          <label class="opt"><input type="checkbox" name="style" value="Warm and friendly"><span><strong>Warm and friendly</strong></span></label>
-          <label class="opt"><input type="checkbox" name="style" value="Bold and loud"><span><strong>Bold and loud</strong></span></label>
-          <label class="opt"><input type="checkbox" name="style" value="Premium and calm"><span><strong>Premium and calm</strong></span></label>
-          <label class="opt"><input type="checkbox" name="style" value="Playful"><span><strong>Playful</strong></span></label>
-          <label class="opt"><input type="checkbox" name="style" value="Surprise me"><span><strong>Surprise me</strong></span></label>
-        </div>
-        <label class="lbl" for="fa-colors">Colors you like (optional)</label>
-        <input type="text" id="fa-colors" name="colors" maxlength="200" placeholder="e.g. cream and dark green, or the colors of my logo">
-        <label class="lbl" for="fa-refs">Websites you like (optional)</label>
-        <textarea id="fa-refs" name="references" maxlength="600" placeholder="Paste up to 5 links, one per line"></textarea>
+      <section class="card wiz" aria-labelledby="fa-h3" data-wz>
+        <h2 id="fa-h3"><span>3</span>Design your website</h2>
+        <p class="note">Tap what you like. You can't choose? Tap Kayo na bahala and we decide.</p>
+        <div class="wz-bar"><p class="wz-count" data-wz-count aria-live="polite"></p><button type="button" class="wz-pause" data-wz-pause aria-pressed="false">Pause previews</button></div>
+        <div class="wz-prog" role="progressbar" aria-label="Design steps" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1" data-wz-prog><i data-wz-fill></i></div>
+        <fieldset class="wz-step" data-wz-step="nav" data-name="nav_style" data-label="Menu">
+          <legend><h3 tabindex="-1">How should your menu work?</h3></legend>
+          <div class="wz-grid">
+            <label class="wz-opt"><input type="radio" name="nav_style" value="Morphing pill"><span class="wz-media" data-clip="nav-morph" aria-hidden="true"></span><span class="wz-t"><strong>Menu pill that grows</strong><span class="vh">. A small floating pill opens into the full menu.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="nav_style" value="Morphing top bar"><span class="wz-media" data-clip="nav-top" aria-hidden="true"></span><span class="wz-t"><strong>Top bar that grows</strong><span class="vh">. The top bar stretches down into the menu, with a photo.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="nav_style" value="Layered drawer"><span class="wz-media" data-clip="nav-layer" aria-hidden="true"></span><span class="wz-t"><strong>Layered panels</strong><span class="vh">. Three panels slide in one after another, then the links.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="nav_style" value="Right side drawer"><span class="wz-media" data-clip="nav-right" aria-hidden="true"></span><span class="wz-t"><strong>Drawer from the right</strong><span class="vh">. A dark panel slides in from the right with a big button.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="nav_style" value="Bottom morphing bar"><span class="wz-media" data-clip="nav-bottom" aria-hidden="true"></span><span class="wz-t"><strong>Bottom bar for thumbs</strong><span class="vh">. The menu sits at the bottom of the phone and opens upward.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="nav_style" value="Serif side drawer"><span class="wz-media" data-clip="nav-serif" aria-hidden="true"></span><span class="wz-t"><strong>Elegant side drawer</strong><span class="vh">. A light panel slides in from the left with serif links.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="nav_style" value="Diagonal full screen"><span class="wz-media" data-clip="nav-diag" aria-hidden="true"></span><span class="wz-t"><strong>Diagonal full screen</strong><span class="vh">. The whole screen wipes in diagonally with huge links.</span></span></label>
+            <label class="wz-opt wz-decide"><input type="radio" name="nav_style" value="you decide"><span class="wz-t"><strong>I can’t choose, kayo na bahala</strong><small>We pick what fits your business.</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="wz-step" data-wz-step="hero" data-name="hero_style" data-label="First screen" hidden>
+          <legend><h3 tabindex="-1">What should people see first?</h3></legend>
+          <div class="wz-grid">
+            <label class="wz-opt"><input type="radio" name="hero_style" value="Visual left, words right"><span class="wz-media" data-clip="hero-split" aria-hidden="true"></span><span class="wz-t"><strong>Photo left, words right</strong><span class="vh">. A photo on one side, your headline and button on the other.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="hero_style" value="Full photo, words on top"><span class="wz-media" data-clip="hero-photo" aria-hidden="true"></span><span class="wz-t"><strong>Full photo, words on top</strong><span class="vh">. One big photo with your headline over it.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="hero_style" value="Big words, no photo"><span class="wz-media" data-clip="hero-type" aria-hidden="true"></span><span class="wz-t"><strong>Big words only</strong><span class="vh">. A giant headline, no photo needed.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="hero_style" value="Floating cards"><span class="wz-media" data-clip="hero-cards" aria-hidden="true"></span><span class="wz-t"><strong>Headline and floating cards</strong><span class="vh">. Your best products or services float beside the headline.</span></span></label>
+            <label class="wz-opt wz-decide"><input type="radio" name="hero_style" value="you decide"><span class="wz-t"><strong>I can’t choose, kayo na bahala</strong><small>We pick what fits your business.</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="wz-step" data-wz-step="sections" data-name="sections_style" data-label="Services" hidden>
+          <legend><h3 tabindex="-1">How should your services look?</h3></legend>
+          <div class="wz-grid">
+            <label class="wz-opt"><input type="radio" name="sections_style" value="Cards in a grid"><span class="wz-media" data-clip="sec-grid" aria-hidden="true"></span><span class="wz-t"><strong>Cards in a grid</strong><span class="vh">. Each service gets a card, side by side.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="sections_style" value="Zig-zag rows"><span class="wz-media" data-clip="sec-zig" aria-hidden="true"></span><span class="wz-t"><strong>Zig-zag rows</strong><span class="vh">. A photo and a few lines per service, left then right.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="sections_style" value="Numbered list"><span class="wz-media" data-clip="sec-list" aria-hidden="true"></span><span class="wz-t"><strong>Numbered list</strong><span class="vh">. A clean list with big numbers and prices.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="sections_style" value="Tabs"><span class="wz-media" data-clip="sec-tabs" aria-hidden="true"></span><span class="wz-t"><strong>Tabs that switch</strong><span class="vh">. One tab per service, one panel at a time.</span></span></label>
+            <label class="wz-opt wz-decide"><input type="radio" name="sections_style" value="you decide"><span class="wz-t"><strong>I can’t choose, kayo na bahala</strong><small>We pick what fits your business.</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="wz-step" data-wz-step="proof" data-name="proof_style" data-label="Proof" hidden>
+          <legend><h3 tabindex="-1">How should we show your happy customers?</h3></legend>
+          <div class="wz-grid">
+            <label class="wz-opt"><input type="radio" name="proof_style" value="Review cards"><span class="wz-media" data-clip="proof-cards" aria-hidden="true"></span><span class="wz-t"><strong>Review cards</strong><span class="vh">. Three short reviews with stars.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="proof_style" value="One big quote"><span class="wz-media" data-clip="proof-quote" aria-hidden="true"></span><span class="wz-t"><strong>One big quote</strong><span class="vh">. Your best review, large, with a name.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="proof_style" value="Numbers and logos"><span class="wz-media" data-clip="proof-nums" aria-hidden="true"></span><span class="wz-t"><strong>Numbers and logos</strong><span class="vh">. Years, orders and ratings that count up.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="proof_style" value="Photo stories"><span class="wz-media" data-clip="proof-photo" aria-hidden="true"></span><span class="wz-t"><strong>Photo stories</strong><span class="vh">. Photos of real clients with a short result.</span></span></label>
+            <label class="wz-opt wz-decide"><input type="radio" name="proof_style" value="you decide"><span class="wz-t"><strong>I can’t choose, kayo na bahala</strong><small>We pick what fits your business.</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="wz-step" data-wz-step="footer" data-name="footer_style" data-label="Contact" hidden>
+          <legend><h3 tabindex="-1">How should people reach you?</h3></legend>
+          <div class="wz-grid">
+            <label class="wz-opt"><input type="radio" name="footer_style" value="Big call to action"><span class="wz-media" data-clip="foot-cta" aria-hidden="true"></span><span class="wz-t"><strong>Big call to action</strong><span class="vh">. A bold “Let’s talk” band, then your links.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="footer_style" value="Form and map"><span class="wz-media" data-clip="foot-form" aria-hidden="true"></span><span class="wz-t"><strong>Form and map</strong><span class="vh">. A short message form beside your map and hours.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="footer_style" value="Chat button"><span class="wz-media" data-clip="foot-chat" aria-hidden="true"></span><span class="wz-t"><strong>Chat button</strong><span class="vh">. A floating message button and a slim footer.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="footer_style" value="Slim one-line footer"><span class="wz-media" data-clip="foot-min" aria-hidden="true"></span><span class="wz-t"><strong>Slim one-line footer</strong><span class="vh">. Just your name and links. Quiet.</span></span></label>
+            <label class="wz-opt wz-decide"><input type="radio" name="footer_style" value="you decide"><span class="wz-t"><strong>I can’t choose, kayo na bahala</strong><small>We pick what fits your business.</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="wz-step" data-wz-step="motion" data-name="motion_style" data-label="Motion" hidden>
+          <legend><h3 tabindex="-1">How much should it move?</h3></legend>
+          <div class="wz-grid">
+            <label class="wz-opt"><input type="radio" name="motion_style" value="Calm fades"><span class="wz-media" data-clip="mo-calm" aria-hidden="true"></span><span class="wz-t"><strong>Calm fades</strong><span class="vh">. Things fade in gently.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="motion_style" value="Smooth slides"><span class="wz-media" data-clip="mo-smooth" aria-hidden="true"></span><span class="wz-t"><strong>Smooth slides</strong><span class="vh">. Things glide up as you scroll.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="motion_style" value="Lively bounce"><span class="wz-media" data-clip="mo-lively" aria-hidden="true"></span><span class="wz-t"><strong>Lively bounce</strong><span class="vh">. Things pop in with a little spring.</span></span></label>
+            <label class="wz-opt"><input type="radio" name="motion_style" value="Almost still"><span class="wz-media" data-clip="mo-still" aria-hidden="true"></span><span class="wz-t"><strong>Almost still</strong><span class="vh">. Nothing slides or bounces.</span></span></label>
+            <label class="wz-opt wz-decide"><input type="radio" name="motion_style" value="you decide"><span class="wz-t"><strong>I can’t choose, kayo na bahala</strong><small>We pick what fits your business.</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="wz-step" data-wz-step="taste" hidden>
+          <legend><h3 tabindex="-1">Colors and sites you like</h3></legend>
+          <p class="note">Optional. Skip it and we pick colors from your logo.</p>
+          <label class="lbl" for="fa-colors">Colors you like (optional)</label>
+          <input type="text" id="fa-colors" name="colors" maxlength="200" placeholder="e.g. cream and dark green, or the colors of my logo">
+          <label class="lbl" for="fa-refs">Websites you like (optional)</label>
+          <textarea id="fa-refs" name="references" maxlength="600" placeholder="Paste up to 5 links, one per line"></textarea>
+        </fieldset>
+        <fieldset class="wz-step" data-wz-step="review" hidden>
+          <legend><h3 tabindex="-1">Your picks and your assets link</h3></legend>
+          <ul class="wz-sum" data-wz-sum></ul>
+          <label class="lbl" for="wz-assets">Link to your assets folder (optional)</label>
+          <input type="url" id="wz-assets" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://drive.google.com/...">
+          <p class="note">Google Drive, Dropbox or iCloud. Set it so anyone with the link can view. Your logo, photos and anything else you want us to use.</p>
+        </fieldset>
+        <p class="err" role="alert" data-wz-err></p>
+        <div class="wz-nav"><button type="button" class="wz-back" data-wz-back hidden>Back</button><button type="button" class="wz-next" data-wz-next>Next</button></div>
       </section>
 
       <section class="card" aria-labelledby="fa-h4">
@@ -306,6 +411,93 @@ input[type="file"]{display:block;width:100%;min-height:52px;padding:12px;border:
 (function () {
   "use strict";
   var FIL = {
+    "Design your website": "I-design ang website mo",
+    "Tap what you like. You can't choose? Tap Kayo na bahala and we decide.": "I-tap ang gusto mo. Hindi makapili? I-tap ang Kayo na bahala at kami ang pipili.",
+    "Pause previews": "I-pause ang previews",
+    "Play previews": "I-play ang previews",
+    "Back": "Balik",
+    "Next": "Susunod",
+    "On to your business facts": "Sunod: ang detalye ng business mo",
+    "I can’t choose, kayo na bahala": "Hindi ako makapili, kayo na bahala",
+    "We pick what fits your business.": "Kami ang pipili ng bagay sa business mo.",
+    "How should your menu work?": "Paano dapat gumana ang menu mo?",
+    "What should people see first?": "Ano ang unang makikita ng tao?",
+    "How should your services look?": "Paano dapat tingnan ang services mo?",
+    "How should we show your happy customers?": "Paano namin ipapakita ang mga masasayang customer mo?",
+    "How should people reach you?": "Paano ka dapat maabot ng tao?",
+    "How much should it move?": "Gaano dapat gumalaw?",
+    "Colors and sites you like": "Mga kulay at sites na gusto mo",
+    "Optional. Skip it and we pick colors from your logo.": "Optional. I-skip at kukuha kami ng kulay sa logo mo.",
+    "Colors you like (optional)": "Mga kulay na gusto mo (optional)",
+    "Websites you like (optional)": "Mga website na gusto mo (optional)",
+    "Your picks and your assets link": "Mga pinili mo at ang link ng assets mo",
+    "Link to your assets folder (optional)": "Link ng assets folder mo (optional)",
+    "Google Drive, Dropbox or iCloud. Set it so anyone with the link can view. Your logo, photos and anything else you want us to use.": "Google Drive, Dropbox o iCloud. I-set na kahit sino na may link ay pwedeng tumingin. Ang logo, photos at kahit anong gusto mong gamitin namin.",
+    "Menu pill that grows": "Menu pill na lumalaki",
+    "A small floating pill opens into the full menu.": "Maliit na floating pill na bumubukas sa buong menu.",
+    "Top bar that grows": "Top bar na lumalaki",
+    "The top bar stretches down into the menu, with a photo.": "Bumababa ang top bar at nagiging menu, may photo.",
+    "Layered panels": "Magkakpatong na panels",
+    "Three panels slide in one after another, then the links.": "Tatlong panels ang sunod-sunod na papasok, saka ang links.",
+    "Drawer from the right": "Drawer mula sa kanan",
+    "A dark panel slides in from the right with a big button.": "Dark na panel mula sa kanan, may malaking button.",
+    "Bottom bar for thumbs": "Bottom bar para sa hinlalaki",
+    "The menu sits at the bottom of the phone and opens upward.": "Nasa baba ng phone ang menu at bumubukas pataas.",
+    "Elegant side drawer": "Eleganteng side drawer",
+    "A light panel slides in from the left with serif links.": "Light na panel mula sa kaliwa, may serif na links.",
+    "Diagonal full screen": "Diagonal na full screen",
+    "The whole screen wipes in diagonally with huge links.": "Buong screen na diagonal ang pasok, malalaking links.",
+    "Photo left, words right": "Photo sa kaliwa, words sa kanan",
+    "A photo on one side, your headline and button on the other.": "Photo sa isang side, headline at button mo sa kabila.",
+    "Full photo, words on top": "Buong photo, words sa ibabaw",
+    "One big photo with your headline over it.": "Isang malaking photo, headline mo sa ibabaw.",
+    "Big words only": "Malalaking words lang",
+    "A giant headline, no photo needed.": "Higanteng headline, hindi kailangan ng photo.",
+    "Headline and floating cards": "Headline at floating cards",
+    "Your best products or services float beside the headline.": "Ang best products o services mo, nakalutang sa tabi ng headline.",
+    "Cards in a grid": "Cards sa grid",
+    "Each service gets a card, side by side.": "May card ang bawat service, magkatabi.",
+    "Zig-zag rows": "Zig-zag na rows",
+    "A photo and a few lines per service, left then right.": "Photo at ilang linya bawat service, kaliwa tapos kanan.",
+    "Numbered list": "Listahang may numero",
+    "A clean list with big numbers and prices.": "Malinis na listahan, malalaking numero at presyo.",
+    "Tabs that switch": "Tabs na nagpapalit",
+    "One tab per service, one panel at a time.": "Isang tab bawat service, isang panel sa bawat pagkakataon.",
+    "Review cards": "Review cards",
+    "Three short reviews with stars.": "Tatlong maiikling review, may stars.",
+    "One big quote": "Isang malaking quote",
+    "Your best review, large, with a name.": "Ang best review mo, malaki, may pangalan.",
+    "Numbers and logos": "Numbers at logos",
+    "Years, orders and ratings that count up.": "Taon, orders at ratings na umaakyat ang bilang.",
+    "Photo stories": "Photo stories",
+    "Photos of real clients with a short result.": "Photos ng totoong clients, may maikling resulta.",
+    "Big call to action": "Malaking call to action",
+    "A bold “Let’s talk” band, then your links.": "Bold na “Let’s talk” band, saka ang links mo.",
+    "Form and map": "Form at mapa",
+    "A short message form beside your map and hours.": "Maikling form katabi ng mapa at oras mo.",
+    "Chat button": "Chat button",
+    "A floating message button and a slim footer.": "Floating na message button at slim na footer.",
+    "Slim one-line footer": "Slim na one-line footer",
+    "Just your name and links. Quiet.": "Pangalan at links mo lang. Tahimik.",
+    "Calm fades": "Kalmadong fade",
+    "Things fade in gently.": "Dahan-dahang lumilitaw ang mga bagay.",
+    "Smooth slides": "Smooth na slide",
+    "Things glide up as you scroll.": "Dumudulas pataas habang nag-i-scroll.",
+    "Lively bounce": "Masiglang talbog",
+    "Things pop in with a little spring.": "Lumalabas na may konting talbog.",
+    "Almost still": "Halos hindi gumagalaw",
+    "Nothing slides or bounces.": "Walang dumudulas o tumatalbog.",
+    "Menu": "Menu", "Colors": "Mga kulay", "Review": "Review",
+    "First screen": "Unang screen",
+    "Services": "Services",
+    "Proof": "Proof",
+    "Contact": "Contact",
+    "Motion": "Galaw",
+    "Pick one, or tap Kayo na bahala.": "Pumili ng isa, o i-tap ang Kayo na bahala.",
+    "Pick a look for every design step, or tap Kayo na bahala on it.": "Pumili sa bawat design step, o i-tap ang Kayo na bahala.",
+    "Kayo na bahala": "Kayo na bahala",
+    "Change": "Palitan",
+    "Step {n} of {m}": "Step {n} ng {m}",
     "The facts for your website": "Ang mga detalye para sa website mo",
     "We use these exactly as you write them. Skip anything that is already on your current website.": "Gagamitin namin ito kung paano mo isinulat. I-skip ang nasa current website mo na.",
     "Rush: live in 2 weeks": "Rush: live in 2 weeks",
@@ -512,6 +704,7 @@ input[type="file"]{display:block;width:100%;min-height:52px;padding:12px;border:
       ["placeholder", "aria-label"].forEach(function (a) { if (!el.hasAttribute(a)) return; var k = "__en_" + a; if (el[k] == null) el[k] = el.getAttribute(a); el.setAttribute(a, t(el[k])); });
     });
     if (typeof renderOrder === "function") renderOrder();
+    if (typeof wzRender === "function") wzRender();
     document.documentElement.lang = lang === "fil" ? "fil" : "en";
     form.querySelector('[name="form_language"]').value = lang;
     Array.prototype.forEach.call(root.querySelectorAll("[data-fa-lang] button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
@@ -836,7 +1029,75 @@ input[type="file"]{display:block;width:100%;min-height:52px;padding:12px;border:
     if (still || !("IntersectionObserver" in window)) { v.controls = true; return; }
     new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var pp = v.play(); if (pp && pp.catch) pp.catch(function () { v.controls = true; }); } else v.pause(); }); }, { threshold: 0.4 }).observe(v);
   });
-  form.addEventListener("change", function () { applyWhen(); err.textContent = ""; });
+  /* design wizard: one section per screen, each with a looping clip (poster only under reduced motion) and a "you decide" answer */
+  var wz = root.querySelector("[data-wz]"), wzSteps = Array.prototype.slice.call(wz.querySelectorAll("[data-wz-step]"));
+  var wzReduce = window.matchMedia("(prefers-reduced-motion: reduce)"), wzPaused = false, wzCur = 0, wzErr = wz.querySelector("[data-wz-err]");
+  var wzCount = wz.querySelector("[data-wz-count]"), wzFill = wz.querySelector("[data-wz-fill]"), wzProg = wz.querySelector("[data-wz-prog]");
+  var wzBack = wz.querySelector("[data-wz-back]"), wzNext = wz.querySelector("[data-wz-next]"), wzPause = wz.querySelector("[data-wz-pause]");
+  var wzAssets = wz.querySelector("#wz-assets"), photosLink = form.querySelector("#fa-photos-link"), WZ_PICKS = 6;
+  var CLIPS = "clips/design/", WZ_FIELDS = ["nav_style", "hero_style", "sections_style", "proof_style", "footer_style", "motion_style"];
+  function wzMount(step) {
+    Array.prototype.forEach.call(step.querySelectorAll("[data-clip]"), function (box) {
+      var k = box.getAttribute("data-clip"), mode = wzReduce.matches ? "still" : "video";
+      if (box.getAttribute("data-mode") === mode) return;
+      box.textContent = ""; box.setAttribute("data-mode", mode);
+      if (mode === "still") { var im = el("img"); im.src = CLIPS + k + ".webp"; im.alt = ""; im.width = 480; im.height = 300; im.loading = "lazy"; im.decoding = "async"; box.appendChild(im); return; }
+      var v = el("video"); v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.poster = CLIPS + k + ".webp"; v.width = 480; v.height = 300;
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true"); v.tabIndex = -1;
+      [["webm", "video/webm"], ["mp4", "video/mp4"]].forEach(function (x) { var so = el("source"); so.src = CLIPS + k + "." + x[0]; so.type = x[1]; v.appendChild(so); });
+      box.appendChild(v);
+    });
+  }
+  function wzPlay() {
+    Array.prototype.forEach.call(wz.querySelectorAll("video"), function (v, i) {
+      var on = !wzPaused && !wzReduce.matches && !v.closest("[hidden]");
+      if (on) { var pp = v.play(); if (pp && pp.catch) pp.catch(function () {}); } else v.pause();
+    });
+  }
+  function wzLabel(i) { var st = wzSteps[i], r = st.querySelector("input:checked"); if (!r) return ""; return r.value === "you decide" ? t("Kayo na bahala") : t(r.closest("label").querySelector("strong").textContent); }
+  function wzSummary() {
+    var ul = wz.querySelector("[data-wz-sum]"); ul.textContent = "";
+    for (var i = 0; i < WZ_PICKS; i++) (function (i) {
+      var li = el("li"), d = el("div"), b = el("button", null, t("Change")), nm = t(wzSteps[i].getAttribute("data-label"));
+      d.appendChild(el("b", null, nm)); d.appendChild(el("span", null, wzLabel(i) || "-"));
+      b.type = "button"; b.setAttribute("aria-label", t("Change") + ": " + nm);
+      b.addEventListener("click", function () { wzShow(i, true); });
+      li.appendChild(d); li.appendChild(b); ul.appendChild(li);
+    })(i);
+  }
+  function wzRender() {
+    wzCount.textContent = t("Step {n} of {m}").replace("{n}", wzCur + 1).replace("{m}", wzSteps.length) + " · " + t(wzSteps[wzCur].getAttribute("data-label") || (wzCur === 6 ? "Colors" : "Review"));
+    wzFill.style.width = ((wzCur + 1) / wzSteps.length * 100) + "%"; wzProg.setAttribute("aria-valuenow", wzCur + 1); wzProg.setAttribute("aria-valuemax", wzSteps.length);
+    wzProg.setAttribute("aria-valuetext", wzCount.textContent);
+    wzBack.hidden = wzCur === 0; wzNext.textContent = t(wzCur === wzSteps.length - 1 ? "On to your business facts" : "Next");
+    wzPause.hidden = wzReduce.matches; wzPause.textContent = t(wzPaused ? "Play previews" : "Pause previews"); wzPause.setAttribute("aria-pressed", String(wzPaused));
+    if (wzCur === wzSteps.length - 1) wzSummary();
+  }
+  function wzShow(i, focus) {
+    wzCur = Math.max(0, Math.min(wzSteps.length - 1, i)); wzErr.textContent = "";
+    wzSteps.forEach(function (st, j) { st.hidden = j !== wzCur; });
+    wzMount(wzSteps[wzCur]); wzRender(); wzPlay();
+    if (focus) { var h = wzSteps[wzCur].querySelector("h3"); h.focus({ preventScroll: true }); wz.scrollIntoView({ block: "start" }); }
+  }
+  wzNext.addEventListener("click", function () {
+    if (wzCur < WZ_PICKS && !wzSteps[wzCur].querySelector("input:checked")) { wzErr.textContent = t("Pick one, or tap Kayo na bahala."); wzSteps[wzCur].querySelector("input").focus(); return; }
+    if (wzCur === wzSteps.length - 1) { var f = root.querySelector("#fa-h7"); f.setAttribute("tabindex", "-1"); f.focus({ preventScroll: true }); f.scrollIntoView({ block: "start" }); return; }
+    wzShow(wzCur + 1, true);
+  });
+  wzBack.addEventListener("click", function () { wzShow(wzCur - 1, true); });
+  wzPause.addEventListener("click", function () { wzPaused = !wzPaused; wzRender(); wzPlay(); });
+  var wzChange = function () { wzMount(wzSteps[wzCur]); wzRender(); wzPlay(); };
+  if (wzReduce.addEventListener) wzReduce.addEventListener("change", wzChange); else if (wzReduce.addListener) wzReduce.addListener(wzChange);
+  wz.addEventListener("change", function () { wzErr.textContent = ""; });
+  /* the assets link lives here and in the photos card: one value, two boxes */
+  wzAssets.addEventListener("input", function () {
+    photosLink.value = wzAssets.value;
+    if (wzAssets.value.trim() && !picked("photos_choice")) { var r = form.querySelector('input[name="photos_choice"][value="link"]'); if (r) { r.checked = true; applyWhen(); } }
+  });
+  photosLink.addEventListener("input", function () { wzAssets.value = photosLink.value; });
+  function wzFirstOpen() { for (var i = 0; i < WZ_PICKS; i++) if (!wzSteps[i].querySelector("input:checked")) return i; return -1; }
+  wzShow(0, false);
+  form.addEventListener("change", function () { applyWhen(); err.textContent = ""; wzPlay(); });
   Array.prototype.forEach.call(root.querySelectorAll("[data-fa-lang] button"), function (b) {
     b.addEventListener("click", function () { lang = b.getAttribute("data-lang"); try { localStorage.setItem("fw-lang", lang); } catch (e) {} translate(); });
   });
@@ -845,7 +1106,7 @@ input[type="file"]{display:block;width:100%;min-height:52px;padding:12px;border:
     if (!EMAIL.test(form.querySelector("#fa-email").value.trim())) return ["Add a valid email, the one you applied with.", "#fa-email"];
     if (surprise.checked) return null;
     if (!picked("logo_choice") || !picked("photos_choice") || !picked("words")) return ["Pick an answer for your logo, photos and words, or tick Surprise me on everything.", !picked("logo_choice") ? 'input[name="logo_choice"]' : !picked("photos_choice") ? 'input[name="photos_choice"]' : 'input[name="words"]'];
-    if (!form.querySelector('input[name="style"]:checked')) return ["Tap at least one look, or Surprise me.", 'input[name="style"]'];
+    if (wzFirstOpen() >= 0) return ["Pick a look for every design step, or tap Kayo na bahala on it.", "WZ"];
     if (picked("logo_choice") === "upload" && !files("logo").length) return ["Add your logo file, or pick another logo answer.", "#fa-logo"];
     if (picked("photos_choice") === "upload" && !files("photos").length) return ["Add at least one photo, or pick another photos answer.", "#fa-photos"];
     if (picked("photos_choice") === "link" && !/^https:\/\/\S+$/i.test(form.querySelector("#fa-photos-link").value.trim())) return ["Paste your folder link (it starts with https://).", "#fa-photos-link"];
@@ -859,6 +1120,7 @@ input[type="file"]{display:block;width:100%;min-height:52px;padding:12px;border:
     e.preventDefault();
     if (sending) return;
     var p = problem();
+    if (p && p[1] === "WZ") { err.textContent = t(p[0]); wzShow(wzFirstOpen(), true); return; }
     if (p) { err.textContent = t(p[0]); var f = form.querySelector(p[1]); if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: "center" }); } return; }
     if (form.querySelector('[name="website"]').value) { form.hidden = true; done.hidden = false; return; }
     var body = new FormData();
@@ -868,10 +1130,10 @@ input[type="file"]{display:block;width:100%;min-height:52px;padding:12px;border:
     body.append("package", picked("package") || "none");
     body.append("addons", chosen().join(",") || "none");
     body.append("offers_version", OFF.version);
-    if (surprise.checked) body.append("surprise", "yes");
+    if (surprise.checked) { body.append("surprise", "yes"); WZ_FIELDS.forEach(function (k) { body.append(k, "you decide"); }); }
     else {
       body.append("logo_choice", picked("logo_choice")); body.append("photos_choice", picked("photos_choice")); body.append("words", picked("words"));
-      body.append("style", Array.prototype.map.call(form.querySelectorAll('input[name="style"]:checked'), function (c) { return c.value; }).join(", "));
+      WZ_FIELDS.forEach(function (k) { body.append(k, picked(k) || "you decide"); });
       body.append("photos_link", form.querySelector("#fa-photos-link").value.trim());
       if (picked("logo_choice") === "upload") files("logo").forEach(function (f) { body.append("logo", f); });
       if (picked("photos_choice") === "upload") files("photos").forEach(function (f) { body.append("photos", f); });
