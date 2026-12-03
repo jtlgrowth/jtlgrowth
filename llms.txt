@@ -26,7 +26,7 @@
 
 Profile page: https://jamzjamorol.com/
 
-Jamz Jamorol is a Filipino systems builder and electrical engineer based in Metro Manila, Philippines. He is the founder of JTL Growth, a web development and growth studio, and the Co-Founder of AVAS (Ayala Virtual Assistance Services). He designs and builds AI agents, workflow and CRM automation, client ops portals, lead generation engines, and custom web systems, and runs his own agency on the AI operations system he designed himself.
+Jamz Jamorol is a Filipino growth engineer and AI engineer, with a BS Electrical Engineering degree from PUP, based in Metro Manila, Philippines. He is the founder of JTL Growth, a web development and growth studio, and the Co-Founder of AVAS (Ayala Virtual Assistance Services). He designs and builds AI agents, workflow and CRM automation, client ops portals, lead generation engines, and custom web systems, and runs his own agency on the AI operations system he designed himself.
 
 - Full name: Jamz Jamorol
 - Roles: Founder, JTL Growth · Co-Founder, AVAS (Ayala Virtual Assistance Services, est. 2025) · Co-Founder, VFJ Low Voltage Builders (construction, low-voltage systems, IT services)
