@@ -33,8 +33,7 @@ Clients in the Philippines, the US, Europe and Australia. Everything on this sit
 the same stack we install for you. We don't sell a system we don't run ourselves.
 
 Proof panel, "Live right now": the agency runs on its own product: one owner, an AI COO,
-and a real ledger behind every number. ₱475K+ client contracts closed, 15+ AI agents on
-duty daily, a 42-member platform built from zero, 34 paid customers from one funnel. Links
+and a real ledger behind every number. ₱475K+ client contracts closed, a 42-member platform built from zero, 34 paid customers from one funnel. Links
 out to the full founder profile and to /work/.
 
 Founders shown: Jamz Jamorol (Founder · systems) and Gwen (Co-founder · brand).
@@ -176,7 +175,7 @@ agency, no template, with a live ops dashboard behind it. Robots & Coffee: digit
 library: courses, workshops, and AI resources, learn it, buy it, run it yourself. Oras:
 our iPhone app for retainer invoicing. Batch 1 workshop: the recap of two build days in BGC
 where every founder shipped. Proof
-strip: ₱475K+ closed, 42-member community, 34 paid customers, 15+ agents on duty; stack
+strip: ₱475K+ closed, 42-member community, 34 paid customers, apps, sites and systems shipped; stack
 shown: Claude, GPT-5, Gemini, n8n, GoHighLevel, Supabase, FastAPI, Playwright.
 
 **The write-ups: what each one actually does.**

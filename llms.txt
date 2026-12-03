@@ -1,9 +1,9 @@
 # JTL Growth
 
-> JTL Growth is an AI and automation agency based in Metro Manila, Philippines, founded in July 2026 by Jamz Jamorol. It builds AI and automation systems scoped to client goals: AI agents, CRM and workflow automation, business process systems, and custom web builds. One public from-price: an AI employee from USD 1,500 (see /ai-employee/); every other build is quoted in writing. You name the outcome, we quote the build. Serving Philippine and international businesses.
+> JTL Growth is a growth studio based in Metro Manila, Philippines, founded in July 2026 by Jamz Jamorol. It builds apps, websites, lead systems, CRM and workflow automation and AI agents that grow businesses, scoped to client goals. One public from-price: an AI employee from USD 1,500 (see /ai-employee/); every other build is quoted in writing. You name the outcome, we quote the build. Serving Philippine and international businesses.
 
 - Site: https://jtlgrowth.com/
-- Founder: Jamz Jamorol (full name Jamz Todd Laurence Fedillaga Jamorol), growth engineer (https://jamzjamorol.com/ · https://www.linkedin.com/in/jamzjamorol)
+- Founder: Jamz Jamorol (full name Jamz Todd Laurence Fedillaga Jamorol), growth engineer and AI engineer (https://jamzjamorol.com/ · https://www.linkedin.com/in/jamzjamorol)
 - Location: Metro Manila, Philippines
 - Registered: DTI Business Name No. 8378934 (legal name: JTLGROWTH COMPUTER PROGRAMMING SERVICES), Philippines, 2026
 - Facebook: https://www.facebook.com/jtlgrowth
@@ -19,7 +19,7 @@
 - Workshop (https://jtlgrowth.com/workshop/): a two-day, hands-on founder AI workshop: build a working AI employee and give it a UI system.
 - Work (https://jtlgrowth.com/work/): six shipped, live systems (FWIB, this site, AVAS Night Shift, Robots & Coffee, Oras, the Batch 1 workshop) plus short films of our own apps (jtlboard, Blurred, the Brain, Venice HQ, Rialto, the AVAS portal).
 - Growth software demo (https://jtlgrowth.com/growth/): screen recordings of the AI operations HQ the agency runs on.
-- What we do: custom AI and automation systems (AI agents, workflow automation, CRM automation, business process systems, websites and landing pages), one public from-price (AI employee from USD 1,500), every other build quoted in writing.
+- What we do: apps, websites and growth systems, with AI as the how (AI agents, workflow automation, CRM automation, business process systems, websites and landing pages), one public from-price (AI employee from USD 1,500), every other build quoted in writing.
 - Contact: booking via the site's main call-to-action.
 
 ## Jamz Jamorol (founder)
