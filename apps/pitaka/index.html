@@ -1,0 +1,322 @@
+<!doctype html>
+<!-- QUICK SETTINGS: colours, type and spacing live in :root below (graphite metal and cool grey, from the app DESIGN.md); every link and store switch lives in
+     SETTINGS at the bottom. Facts: apps/pitaka privacy policy 2026-11-11, CHANGELOG 0.3, DESIGN.md, store screenshots.
+     settings: host-ok=jtlgrowth.com
+     settings: host-ok=apps.apple.com
+     Claims match Pitaka 0.3: IDs in the Keychain this-device-only, no account, no server, one optional update lookup after the person allows it. No price is printed on purpose. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pitaka: ID Wallet. Your IDs stay on your iPhone</title>
+<meta name="description" content="Pitaka is an ID wallet for iPhone. Keep your PhilID, license, passport and more encrypted on the phone, with no account and no server. Send requirements as one stamped PDF.">
+<link rel="canonical" href="https://jtlgrowth.com/apps/pitaka/">
+<meta property="og:title" content="Pitaka: ID Wallet">
+<meta property="og:description" content="Your IDs. Your phone. Nobody else. Encrypted on your iPhone, no account, no server.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jtlgrowth.com/apps/pitaka/">
+<meta property="og:image" content="https://jtlgrowth.com/apps/pitaka/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f333a"><!-- settings: literal-ok -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Pitaka: ID Wallet", "operatingSystem": "iOS", "applicationCategory": "UtilitiesApplication", "description": "An ID wallet for iPhone. Your IDs are encrypted on the phone, with no account and no server. Send requirements as one stamped PDF and track what is left until payday.", "url": "https://jtlgrowth.com/apps/pitaka/", "image": "https://jtlgrowth.com/apps/pitaka/og.jpg", "author": {"@type": "Organization", "name": "JTL Growth", "url": "https://jtlgrowth.com/"}}</script>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+/* PROJECT SETTINGS: this app's own palette first, then the shared scale */
+:root {
+  --font-body: ui-rounded, -apple-system, "SF Pro Rounded", system-ui, sans-serif;
+  --text-base: 17px;
+  --gutter: 40px;
+  --container-max: 1160px;
+  --sec-y: 96px;
+  --ease: cubic-bezier(.2, .9, .3, 1);
+  --radius: 24px;
+  --bg: #eceef1;
+  --surface: #ffffff;
+  --fg: #17140f;
+  --fg-2: #4b4a47;
+  --muted: #4b4a47;
+  --border: #d8d3c8;
+  --accent: #44474d;
+  --focus-ring: #17140f;
+  --kick: #44474d;
+  --metal-hi: #5a5f69;
+  --metal-mid: #2f333a;
+  --metal-lo: #17191d;
+  --on-metal: #f4efe6;
+  --on-metal-2: #c9c5bd;
+  --btn: #17191d;
+  --btn-on: #f4efe6;
+  --chip: #17191d;
+  --chip-on: #f4efe6;
+  --frame: #17191d;
+  --glass: rgba(255, 255, 255, .72);
+  --ground: radial-gradient(1200px 700px at 12% 0%, #ffffff 0%, transparent 60%), linear-gradient(180deg, #f6f7f8 0%, #e3e6ea 100%);
+  --elev-1: 0 4px 14px -6px rgba(23, 20, 15, .25);
+  --elev-2: 0 14px 30px -14px rgba(23, 20, 15, .35), 0 2px 4px rgba(23, 20, 15, .08);
+  --elev-3: 0 36px 60px -24px rgba(23, 20, 15, .55), 0 6px 14px rgba(23, 20, 15, .16);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  --font-display: ui-sans-serif, -apple-system, "SF Pro Display", system-ui, sans-serif;
+  --brand-font: 800 22px/1 var(--font-display);
+  --h1-font: 800 clamp(40px, 5.6vw, 76px)/1 var(--font-display);
+  --h1-track: -.02em;
+  --h2-font: 800 clamp(30px, 4vw, 48px)/1.05 var(--font-display);
+  --h2-track: -.015em;
+  --h3-font: 800 22px/1.2 var(--font-display);
+  color-scheme: light;
+}
+
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 500 var(--text-base)/1.55 var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 8px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.wrap { position: relative; z-index: 1; width: min(var(--container-max), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.ic { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ground { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--ground); }
+.drift { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.drift i { position: absolute; top: 100%; display: block; animation: drift linear infinite; will-change: transform; }
+@keyframes drift { from { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); } to { transform: translate3d(var(--dx, 6vw), calc(-100vh - 200px), 0) rotate(var(--r, 0deg)); } }
+@media (prefers-reduced-motion: reduce) { .drift { display: none; } html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+
+.top { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; padding: 4px 16px 4px 4px; border-radius: 999px; background: var(--glass); -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2); box-shadow: var(--elev-1); font: var(--brand-font); }
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+.toplink { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: var(--elev-1); text-decoration: none; font-weight: 700; }
+.toplink .ic { width: 20px; height: 20px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 48px; min-height: calc(100svh - 72px); padding-block: 8px 48px; }
+.hero-art { display: grid; place-items: center; }
+.phone { position: relative; border-radius: 40px; background: var(--frame); padding: 8px; box-shadow: var(--elev-3); width: max-content; max-width: 100%; }
+.phone img { height: min(70svh, 640px); width: auto; max-width: 100%; border-radius: 32px; }
+.kick { display: inline-flex; align-items: center; gap: 8px; font: 800 16px/1.2 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--kick); }
+.h1 { font: var(--h1-font); letter-spacing: var(--h1-track); margin-top: 16px; }
+.lede { font-size: 20px; line-height: 1.5; color: var(--fg-2); margin: 16px 0 0; max-width: 34em; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 32px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: var(--btn); color: var(--btn-on); font: 800 18px/1 var(--font-body); text-decoration: none; box-shadow: var(--elev-2); transition: transform .32s var(--ease), box-shadow .32s var(--ease); }
+.btn:hover { transform: translateY(-2px); box-shadow: var(--elev-3); }
+.btn:active { transform: translateY(0); }
+.btn .ic { width: 22px; height: 22px; }
+.btn.ghost { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 2px var(--fg); }
+.btn.soon { background: var(--surface); color: var(--fg); box-shadow: inset 0 0 0 2px var(--fg); cursor: default; flex-direction: column; gap: 2px; padding: 10px 28px; text-align: center; }
+.btn.soon:hover { transform: none; }
+.btn.soon small { font: 600 16px/1.2 var(--font-body); color: var(--fg-2); }
+.hint { margin: 16px 0 0; color: var(--fg-2); font-weight: 600; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.pill-row li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--surface); box-shadow: var(--elev-1); font-weight: 700; }
+.pill-row .ic { width: 20px; height: 20px; color: var(--kick); }
+
+section.sec { padding-block: var(--sec-y); }
+.sec-h { font: var(--h2-font); letter-spacing: var(--h2-track); }
+.sec-p { font-size: 18px; color: var(--fg-2); max-width: 40em; margin: 16px 0 0; }
+.card { background: var(--surface); border-radius: var(--radius); padding: 24px; box-shadow: var(--elev-2); }
+.card h3 { font: var(--h3-font); margin-top: 16px; }
+.card p { margin: 8px 0 0; color: var(--fg-2); }
+.badge { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--chip); color: var(--chip-on); }
+
+.shots { display: flex; gap: 24px; overflow-x: auto; padding: 24px 4px 32px; margin: 24px -4px 0; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.shot { flex: none; width: 260px; scroll-snap-align: start; margin: 0; }
+.shot .phone { padding: 6px; border-radius: 34px; }
+.shot .phone img { height: auto; width: 248px; border-radius: 28px; }
+.shot figcaption { margin-top: 16px; font-weight: 700; }
+.shot figcaption span { display: block; font-weight: 500; color: var(--fg-2); margin-top: 4px; }
+
+.faq-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; }
+.end { text-align: center; padding-block: var(--sec-y); }
+.end .cta-row { justify-content: center; }
+.end .sec-h { margin-inline: auto; }
+.end .sec-p { margin-inline: auto; }
+footer.foot { position: relative; z-index: 1; text-align: center; padding: 8px 16px 8px; color: var(--fg-2); }
+footer.foot a { font-weight: 700; }
+footer.foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin-top: 8px; }
+footer.foot nav a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 860px) {
+  :root { --gutter: 16px; --sec-y: 56px; }
+  .hero { grid-template-columns: 1fr; gap: 32px; min-height: 0; padding-bottom: 32px; }
+  .hero-copy { order: 1; } .hero-art { order: 2; }
+  .phone img { height: min(62svh, 520px); }
+  .btn { width: 100%; }
+  .cta-row { gap: 12px; }
+  .lede { font-size: 18px; }
+}
+
+
+.hero-copy .h1 { text-transform: uppercase; }
+.metal { position: relative; overflow: hidden; border-radius: var(--radius); color: var(--on-metal); background: linear-gradient(155deg, var(--metal-hi) 0%, var(--metal-mid) 38%, var(--metal-lo) 100%); box-shadow: var(--elev-3); isolation: isolate; }
+.metal::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--grain); opacity: .09; mix-blend-mode: screen; }
+.metal .badge { background: var(--on-metal); color: var(--metal-lo); }
+.stackcard { position: relative; width: min(100%, 440px); aspect-ratio: 1.58; margin: 0 0 8px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+.stackcard .row { display: flex; justify-content: space-between; align-items: center; font: 800 16px/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--on-metal-2); }
+.stackcard b { font: 800 clamp(30px, 4vw, 44px)/1 var(--font-display); letter-spacing: -.01em; display: block; color: var(--on-metal); }
+.stackcard small { font-size: 16px; color: var(--on-metal-2); }
+.hero-copy .mini { margin-top: 32px; }
+
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 0; margin: 0; list-style: none; }
+.facts li { display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 20px; background: var(--surface); box-shadow: var(--elev-1); }
+.facts b { font: 800 18px/1.2 var(--font-display); }
+.facts span { color: var(--fg-2); }
+.facts .ic { color: var(--accent); }
+
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.bento .card { grid-column: span 2; }
+.bento .card.wide { grid-column: span 3; }
+.bento .card.metal { padding: 24px; }
+.bento .card.metal h3, .bento .card.metal p { color: var(--on-metal); }
+.bento .card.metal p { color: var(--on-metal-2); }
+.eyebrow { font: 800 16px/1 var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--on-metal-2); margin-top: 16px; display: block; }
+
+.yours { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: stretch; }
+.yours .metal { padding: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; }
+.yours .metal .sec-h { color: var(--on-metal); text-transform: uppercase; }
+.yours .metal .sec-p { color: var(--on-metal-2); }
+.checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.checks li { display: flex; gap: 16px; padding: 20px; background: var(--surface); border-radius: 20px; box-shadow: var(--elev-1); }
+.checks .ic { color: var(--accent); margin-top: 2px; }
+.checks b { display: block; }
+.checks span { color: var(--fg-2); }
+
+.drift i.k0 { width: 84px; height: 53px; border-radius: 10px; border: 2px solid var(--metal-hi); }
+.drift i.k1 { width: 56px; height: 35px; border-radius: 8px; background: var(--metal-mid); }
+.drift i.k2 { width: 28px; height: 18px; border-radius: 5px; border: 2px solid var(--metal-mid); }
+.drift i.far { filter: blur(3px); opacity: .22; } .drift i.near { opacity: .3; }
+
+@media (max-width: 860px) {
+  .facts { grid-template-columns: 1fr 1fr; }
+  .bento { grid-template-columns: 1fr; }
+  .bento .card, .bento .card.wide { grid-column: auto; }
+  .yours { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) { .facts { grid-template-columns: 1fr; } }
+
+</style>
+<script src="/assets/visit.js" defer></script></head>
+<body>
+<div class="ground" aria-hidden="true"></div><div class="drift" data-drift="14" aria-hidden="true"></div>
+<header class="wrap top">
+  <a class="brand" href="/apps/" aria-label="JTL Growth apps"><img src="icon.png" alt="" width="40" height="40"><b>Pitaka</b></a>
+  <a class="toplink" href="support/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <path d="M12 17h.01" /></svg>Help and FAQ</a>
+</header>
+<main>
+<section class="wrap hero" aria-labelledby="h1">
+  <div class="hero-art"><div class="phone"><img src="shots/home.webp" width="414" height="900" alt="Pitaka home screen: a stack of ID cards, the count of saved IDs and a Send requirements button"></div></div>
+  <div class="hero-copy">
+    <span class="kick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg> Pitaka: ID Wallet</span>
+    <h1 class="h1" id="h1">Your IDs. Your phone. Nobody else.</h1>
+    <p class="lede">Keep your PhilID, driver's license, passport, SSS and the rest in one wallet, encrypted on your iPhone. Send what a bank or employer asks for, in one tap. Walang account, walang server.</p>
+    <div class="cta-row"><a class="btn" data-store href="https://apps.apple.com/ph/app/pitaka-id-wallet/id6825869009" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>Download on the App Store</a><a class="btn ghost" href="#privacy">How it stays private</a></div>
+    <p class="hint">For iPhone. Works with no internet.</p>
+  </div>
+</section>
+
+<section class="wrap sec" aria-labelledby="facts-h" style="padding-top:0">
+  <h2 class="sr" id="facts-h">The short version</h2>
+  <ul class="facts">
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></svg><b>On this phone only</b><span>IDs and spends live in the iPhone Keychain and app storage.</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg><b>No account</b><span>No email, no password, no sign-up.</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057" /> <path d="M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78" /> <path d="m2 2 20 20" /></svg><b>No server</b><span>We never see or hold your IDs or spends.</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" /></svg><b>Works offline</b><span>Everything runs on the phone, even in a basement queue.</span></li>
+  </ul>
+</section>
+
+<section class="wrap sec" aria-labelledby="feat-h">
+  <h2 class="sec-h" id="feat-h">A wallet for the cards you can't leave at home.</h2>
+  <p class="sec-p">Pitaka holds the numbers you keep looking up, and gives them back only when you ask, after your Face ID.</p>
+  <div class="bento">
+    <article class="card metal wide">
+      <span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 12h10" /></svg></span>
+      <h3>Scan it once</h3>
+      <p>Point the camera at an ID and Pitaka reads the text on the phone with Apple's own reader. The photo is never uploaded and never kept, and nothing is saved until you tap Looks right.</p>
+    </article>
+    <article class="card wide">
+      <span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></svg></span>
+      <h3>Send requirements, safely</h3>
+      <p>Pick the IDs a bank, landlord or employer asks for. Pitaka makes one PDF and puts who it is for and the date across every page, so nobody can reuse it for something else.</p>
+    </article>
+    <article class="card">
+      <span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 10h2" /> <path d="M16 14h2" /> <path d="M6.17 15a3 3 0 0 1 5.66 0" /> <circle cx="9" cy="11" r="2" /> <rect x="2" y="5" width="20" height="14" rx="2" /></svg></span>
+      <h3>Copy and AutoFill</h3>
+      <p>Tap a number to copy it, with or without dashes, or fill an online form after your tap and Face ID.</p>
+    </article>
+    <article class="card">
+      <span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg></span>
+      <h3>Gastos, left until payday</h3>
+      <p>See what is left of your sweldo. Log a spend by hand, or set up Apple Shortcuts to log an Apple Pay tap or a bank, GCash or Maya alert.</p>
+    </article>
+    <article class="card">
+      <span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m4.93 4.93 4.24 4.24" /> <path d="m14.83 9.17 4.24-4.24" /> <path d="m14.83 14.83 4.24 4.24" /> <path d="m9.17 14.83-4.24 4.24" /> <circle cx="12" cy="12" r="4" /></svg></span>
+      <h3>Lost your wallet?</h3>
+      <p>A checklist of whom to call, what to bring, and an affidavit draft, ready when you need it.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap sec" aria-labelledby="shots-h" style="padding-top:0">
+  <h2 class="sec-h" id="shots-h">See the real thing.</h2>
+  <p class="sec-p">Screenshots from the app. The IDs shown are samples.</p>
+  <div class="shots" role="list" aria-label="Pitaka screenshots">
+    <figure class="shot" role="listitem"><div class="phone"><img src="shots/home.webp" width="414" height="900" loading="lazy" alt="Pitaka home with a stack of ID cards"></div><figcaption>Your IDs, stacked<span>Switch between you and family members.</span></figcaption></figure>
+    <figure class="shot" role="listitem"><div class="phone"><img src="shots/detail.webp" width="414" height="900" loading="lazy" alt="An ID card with its numbers, each with a copy button"></div><figcaption>Every number, one tap<span>Copy, send or AutoFill from the card.</span></figcaption></figure>
+    <figure class="shot" role="listitem"><div class="phone"><img src="shots/send.webp" width="414" height="900" loading="lazy" alt="The Send screen with options to hide the ID number and address"></div><figcaption>Send with a stamp<span>Hide the ID number or address if they don't need it.</span></figcaption></figure>
+    <figure class="shot" role="listitem"><div class="phone"><img src="shots/gastos.webp" width="414" height="900" loading="lazy" alt="Gastos tab showing what is left until payday and spending categories"></div><figcaption>Gastos<span>What is left until payday, and where it went.</span></figcaption></figure>
+    <figure class="shot" role="listitem"><div class="phone"><img src="shots/privacy.webp" width="414" height="900" loading="lazy" alt="Privacy screen titled Yours alone"></div><figcaption>Yours alone<span>The privacy promises, inside the app.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap sec" id="privacy" aria-labelledby="priv-h" style="padding-top:0">
+  <div class="yours">
+    <div class="metal">
+      <span class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></span>
+      <h2 class="sec-h" id="priv-h" style="margin-top:24px">Privacy is the product.</h2>
+      <p class="sec-p">We built Pitaka so we could never see your IDs, even if we wanted to. There is nothing on our side to leak.</p>
+    </div>
+    <ul class="checks">
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg><div><b>Encrypted on this iPhone</b><span>IDs sit in the iPhone Keychain, marked this device only, readable only while the phone is unlocked.</span></div></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057" /> <path d="M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78" /> <path d="m2 2 20 20" /></svg><div><b>Not in iCloud, not in backups</b><span>A new phone starts empty: scan or type your IDs again.</span></div></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></svg><div><b>No ads, no tracking, no analytics</b><span>No photos, contacts or location are taken. Nothing fills by itself.</span></div></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></svg><div><b>You decide what leaves</b><span>An ID goes out only when you press Send. One optional update check runs only if you allow it, and carries nothing about you.</span></div></li>
+    </ul>
+  </div>
+  <p class="hint" style="text-align:center;margin-top:24px">Read the full <a href="privacy/">privacy policy</a>.</p>
+</section>
+
+<section class="wrap end" aria-labelledby="end-h">
+  <h2 class="sec-h" id="end-h">Put your IDs where only you can open them.</h2>
+  <p class="sec-p">Pitaka is a JTL Growth app, built in the Philippines for iPhone.</p>
+  <div class="cta-row"><a class="btn" data-store href="https://apps.apple.com/ph/app/pitaka-id-wallet/id6825869009" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>Download on the App Store</a><a class="faq-link" href="support/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <path d="M12 17h.01" /></svg>Help and FAQ</a></div>
+</section>
+</main>
+<footer class="foot">
+  <div>Made by <a href="https://jtlgrowth.com/apps/">JTL Growth</a>, Philippines.</div>
+  <nav aria-label="Footer"><a href="privacy/">Privacy</a><a href="support/">Support</a><a href="https://jtlgrowth.com/terms/">Terms</a></nav>
+</footer>
+<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:16px 16px 24px"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal -->
+<script>
+const SETTINGS = {
+  "product": "Pitaka: ID Wallet",
+  "url": "https://jtlgrowth.com/apps/pitaka/",
+  "appstore_live": true,
+  "appstore_url": "https://apps.apple.com/ph/app/pitaka-id-wallet/id6825869009",
+  "support_email": "support@jtlgrowth.com",
+  "version": "0.3"
+};
+document.querySelectorAll('[data-store]').forEach(function (el) {
+  if (SETTINGS.appstore_live) { el.href = SETTINGS.appstore_url; el.target = '_blank'; el.rel = 'noopener'; }
+});
+document.querySelectorAll('[data-drift]').forEach(function (el) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var n = +el.dataset.drift, h = '';
+  for (var i = 0; i < n; i++) {
+    var far = i % 2 === 0, dur = far ? 110 - (i * 7) % 24 : 70 - (i * 5) % 16;
+    h += '<i class="' + (far ? 'far' : 'near') + ' k' + (i % 3) + '" style="left:' + ((i * 37 + 7) % 100) + '%;--r:' + ((i * 47) % 60 - 30) + 'deg;--dx:' + (4 + (i * 13) % 12) + 'vw;animation-duration:' + dur + 's;animation-delay:-' + ((i * 11.3) % dur).toFixed(1) + 's"></i>';
+  }
+  el.innerHTML = h;
+});
+</script>
+</body>
+</html>
