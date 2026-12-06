@@ -1,6 +1,6 @@
 # JTL Growth
 
-> JTL Growth is a growth studio based in Metro Manila, Philippines, founded in July 2026 by Jamz Jamorol. It builds apps, websites, lead systems, CRM and workflow automation and AI agents that grow businesses, scoped to client goals. One public from-price: an AI employee from USD 1,500 (see /ai-employee/); every other build is quoted in writing. You name the outcome, we quote the build. Serving Philippine and international businesses.
+> JTL Growth is a growth studio based in Metro Manila, Philippines, founded in July 2026 by Jamz Jamorol. It builds apps, websites, lead systems, CRM and workflow automation and AI agents that grow businesses, scoped to client goals. One public price: an AI employee, bought built from USD 1,500 (PHP 75,000 in the Philippines) or built with us from USD 2,500 (PHP 125,000), with a USD 600 founding rate for the first 5 builds (see /ai-employee/); every other build is quoted in writing. You name the outcome, we quote the build. Serving Philippine and international businesses.
 
 - Site: https://jtlgrowth.com/
 - Founder: Jamz Jamorol (full name Jamz Todd Laurence Fedillaga Jamorol), growth engineer and AI engineer (https://jamzjamorol.com/ · https://www.linkedin.com/in/jamzjamorol)
@@ -10,16 +10,23 @@
 - Instagram: https://www.instagram.com/jtlgrowth
 - LinkedIn: https://www.linkedin.com/company/jtlgrowth
 - Crunchbase: https://www.crunchbase.com/organization/jtl-growth
+- Clutch: https://clutch.co/profile/jtl-growth
 - Directory profiles: https://www.sortlist.com/agency/jtl-growth · https://www.agencyspotter.com/jtl-growth
 - Homepage: hero, an About Me section on the founder, and a contact/booking section; links out to every page below.
-- Services (https://jtlgrowth.com/services/): start with one AI employee (buy it built from USD 1,500); the funnel, website and automation fixes it needs go inside the same written quote; ops portals are a quote-only add-on.
-- Quote (https://jtlgrowth.com/quote/): request a written quote; the only public price is the AI employee's from-price
+- Services (https://jtlgrowth.com/services/): start with one AI employee (buy it built from USD 1,500, or build it with us from USD 2,500); the funnel, website and automation fixes it needs go inside the same written quote; ops portals are a quote-only add-on.
+- Quote (https://jtlgrowth.com/quote/): request a written quote; the only public price is the AI employee
 - Free website build (https://jtlgrowth.com/free-build/): one business gets a website built free; it runs at USD 500 a month (hosting, Rialto, fixes, small changes), three months minimum, on a domain in the client's own name
+- The AI Employee (https://jtlgrowth.com/ai-employee/): the seven-stage build (brief, research, build, wire, test, ship, watch), watched for 30 days after launch. Buy it built from USD 1,500 (PHP 75,000), or build it with us from USD 2,500 (PHP 125,000). Founding rate: USD 600 for the first 5 builds.
 - Products (https://jtlgrowth.com/products/): things you can get or install today: Inbox Scout, The AI Employee, the Growth software demo, the AgentKit archive, Scout packs, and Robots & Coffee (off-site storefront).
 - Workshop (https://jtlgrowth.com/workshop/): a two-day, hands-on founder AI workshop: build a working AI employee and give it a UI system.
-- Work (https://jtlgrowth.com/work/): six shipped, live systems (FWIB, this site, AVAS Night Shift, Robots & Coffee, Oras, the Batch 1 workshop) plus short films of our own apps (jtlboard, Blurred, the Brain, Venice HQ, Rialto, the AVAS portal).
+- Work (https://jtlgrowth.com/work/): shipped, live systems (FWIB, this site, AVAS Night Shift, Robots & Coffee, Oras, the Batch 1 workshop), a corporate AI training case study (Gladex Travel and Tours: a two-day session with their team, https://jtlgrowth.com/gladex/ holds its prompts), plus short films of our own apps (jtlboard, Blurred, the Brain, Venice HQ, Rialto, the AVAS portal).
+- Shop (https://jtlgrowth.com/shop/): AI employees you buy once and install with one line (Pia, Seb, Otto, Nico, Cora, Ivo, Bea and others), plus two coaches (Hev, Hale) and Growth, the Mac app they work in; each priced per item, one payment.
+- Apps (https://jtlgrowth.com/apps/): small apps we built and shipped in house, each with its own privacy and support pages: Oras, Hugas, Alaala, Suki Cart, Pitaka, Tropa.
+- Library (https://jtlgrowth.com/library/): twenty-nine motion and interface pieces built with Claude, free to browse; leave an email to copy the prompt that rebuilds one.
+- The group (https://jtlgrowth.com/group/): JTL Growth, AVAS, Robots & Coffee and FWIB, four businesses on one operating system.
+- For coaches (https://jtlgrowth.com/coaches/), real estate agents (https://jtlgrowth.com/real-estate/) and Shopify stores (https://jtlgrowth.com/shopify/): the same AI employee build, scoped to that trade (from USD 1,500, PHP 75,000), watched every week.
 - Growth software demo (https://jtlgrowth.com/growth/): screen recordings of the AI operations HQ the agency runs on.
-- What we do: apps, websites and growth systems, with AI as the how (AI agents, workflow automation, CRM automation, business process systems, websites and landing pages), one public from-price (AI employee from USD 1,500), every other build quoted in writing.
+- What we do: apps, websites and growth systems, with AI as the how (AI agents, workflow automation, CRM automation, business process systems, websites and landing pages), one public price (AI employee from USD 1,500 built, or from USD 2,500 built with us), every other build quoted in writing.
 - Contact: booking via the site's main call-to-action.
 
 ## Jamz Jamorol (founder)
@@ -29,7 +36,7 @@ Profile page: https://jamzjamorol.com/
 Jamz Jamorol is a Filipino growth engineer and AI engineer, with a BS Electrical Engineering degree from PUP, based in Metro Manila, Philippines. He is the founder of JTL Growth, a web development and growth studio, and the Co-Founder of AVAS (Ayala Virtual Assistance Services). He designs and builds AI agents, workflow and CRM automation, client ops portals, lead generation engines, and custom web systems, and runs his own agency on the AI operations system he designed himself.
 
 - Full name: Jamz Jamorol
-- Roles: Founder, JTL Growth · Co-Founder, AVAS (Ayala Virtual Assistance Services, est. 2025) · Co-Founder, VFJ Low Voltage Builders (construction, low-voltage systems, IT services)
+- Roles: Founder, JTL Growth · Co-Founder, AVAS (Ayala Virtual Assistance Services, founded 2021 in Quezon City) · Co-Founder, VFJ Low Voltage Builders (construction, low-voltage systems, IT services)
 - Based in: Metro Manila, Philippines
 - Founded: JTL Growth (2026), DTI Business Name No. 8378934
 - Education: Electrical Engineering, Polytechnic University of the Philippines (BS Electrical Engineering, graduated September 2026)
