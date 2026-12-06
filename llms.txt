@@ -61,6 +61,7 @@ Note: JTL Growth is an independent Philippine agency. It is not affiliated with 
 - [How much does GoHighLevel setup cost in the Philippines?](https://jtlgrowth.com/gohighlevel-setup-philippines-cost/)
 - [n8n vs Zapier vs Make Pricing: Which Is Cheapest?](https://jtlgrowth.com/n8n-vs-zapier-vs-make-pricing-cheapest-small/)
 ## Blog
+- [Holding Dashboard Copy to a Readable Register with a Taglish Density Check](https://jtlgrowth.com/blog/taglish-density-check-dashboard-copy/)
 - [Proving UI Click Sounds Play Under Real Browser Autoplay Rules](https://jtlgrowth.com/blog/proving-ui-click-sounds-browser-autoplay-rules/)
 - [Unit-aware receipt checks: verifying that a price on a page is really a price](https://jtlgrowth.com/blog/unit-aware-receipt-checks-for-price-verification/)
 - [AI Engineering Blog by Jamz Jamorol](https://jtlgrowth.com/blog/): what JTL Growth builds, the problems hit, how they were fixed.
