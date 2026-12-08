@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- QUICK SETTINGS: colours live in :root below (DDOT tokens, black and white, from apps/ddot-ios/Sources/Theme.swift);
+     the contact address lives in SETTINGS.
+     settings: host-ok=jtlgrowth.com
+     settings: host-ok=ddotstudio.com
+     settings: host-ok=privacy.gov.ph
+     Every line below matches the DDOT iPhone app 0.1 (2026-12-08): no account, member state in UserDefaults on the
+     phone, Notify me sends email + piece + size to the Drop 01 waitlist on hub.jtlgrowth.com. Change the app, then
+     change this page in the same commit. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DDOT support</title>
+<meta name="description" content="Help for the DDOT Studio iPhone app: getting on the Drop 01 list, sizes, prices, and contact.">
+<link rel="canonical" href="https://jtlgrowth.com/apps/ddot/support/">
+<link rel="icon" href="../icon.png">
+<style>
+/* PROJECT SETTINGS: DDOT, black and white like the app */
+:root {
+  --bg: #0b0b0b;
+  --bg-2: #000000;
+  --surface: rgba(255,255,255,.06);
+  --fg: #f4f4f1;
+  --muted: #a3a3a0;
+  --line: #2a2a2a;
+  --accent: #f4f4f1;
+  --focus-ring: #f4f4f1;
+  --font-display: "SF Pro Display", -apple-system, system-ui, sans-serif;
+  --font-body: -apple-system, "SF Pro Text", system-ui, sans-serif;
+  --radius: 18px;
+  color-scheme: dark light;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #fafaf8;
+    --bg-2: #ededea;
+    --surface: rgba(255,255,255,.78);
+    --fg: #111111;
+    --muted: #5f5f5c;
+    --line: #dcdcd8;
+    --accent: #111111;
+    --focus-ring: #111111;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg-2); }
+body { margin: 0; min-height: 100vh; background: linear-gradient(180deg, var(--bg), var(--bg-2)); color: var(--fg); font: 400 17px/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
+a { color: var(--fg); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(720px, 100% - 32px); margin-inline: auto; }
+nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0; }
+nav .home { display: flex; align-items: center; gap: 10px; font: 800 20px/1 var(--font-display); color: var(--accent); text-decoration: none; }
+nav .home img { width: 32px; height: 32px; border-radius: 8px; }
+nav .links { display: flex; gap: 8px; }
+nav .links a { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 14px; text-decoration: none; }
+nav .links a[aria-current] { border-color: var(--accent); }
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+h1 { margin: 28px 0 6px; font: 800 clamp(30px, 6.5vw, 42px)/1.12 var(--font-display); letter-spacing: -.01em; }
+.meta { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+.lead { padding: 18px 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); }
+h2 { margin: 38px 0 10px; font: 700 13px/1.3 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.group { border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+.row { padding: 14px 18px; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row b { display: block; font-weight: 600; }
+.row span { color: var(--muted); }
+ul { padding-left: 20px; }
+li { margin: 6px 0; }
+footer { margin: 56px 0 40px; color: var(--muted); font-size: 14px; }
+</style>
+
+<body>
+<div class="wrap">
+  <nav aria-label="DDOT">
+    <a class="home" href="../support/"><img src="../icon.png" alt="" width="32" height="32">DDOT</a>
+    <span class="links"><a href="../privacy/">Privacy</a><a aria-current="page" href="../support/">Support</a></span>
+  </nav>
+  <main>
+    <h1>DDOT support</h1>
+    <p class="meta">The DDOT Studio iPhone app · <a data-mail href="mailto:support@jtlgrowth.com">support@jtlgrowth.com</a></p>
+    <p class="lead"><b>What DDOT is.</b> The app of DDOT Studio, fitness lifestyle clothing from Manila, built for the off hours. See Drop 01 before it opens, pick your size, press Notify me, and we tell you when it drops. Free, no account.</p>
+
+    <h2>Questions</h2>
+    <div class="group">
+      <div class="row"><b>How do I get on the list for a piece?</b><span>Open the piece, pick your size, press Notify me, type your email and press Join. The piece then shows On the list on your Profile.</span></div>
+      <div class="row"><b>When is the drop? How much is it?</b><span>The drop date and the prices are not set yet; the app shows Price TBA. When the date is set, the Drops tab counts down to it, and everyone on the list gets an email.</span></div>
+      <div class="row"><b>Can I buy in the app?</b><span>Not yet. The app is for seeing the drop and getting on the list. Nothing is charged in the app.</span></div>
+      <div class="row"><b>Are the photos real?</b><span>The model photos are AI previews for now. The real shoot comes with the drop.</span></div>
+      <div class="row"><b>How do I change my size or email?</b><span>Profile, then Your size. To change your email, Clear my details, then press Notify me again with the new one.</span></div>
+      <div class="row"><b>How do I get off the list?</b><span>Use the unsubscribe link in any DDOT email, or write to us and we delete your email within 7 days.</span></div>
+    </div>
+
+    <h2>Contact</h2>
+    <p>Write to <a data-mail href="mailto:support@jtlgrowth.com">support@jtlgrowth.com</a>. We answer within 2 working days. The brand site is <a href="https://ddotstudio.com">ddotstudio.com</a>. How we handle your email: <a href="../privacy/">privacy policy</a>.</p>
+  </main>
+  <footer>The DDOT iPhone app is built and maintained by <a href="https://jtlgrowth.com/apps/">JTL Growth</a> for DDOT Studio. © 2026 · <a href="../privacy/">Privacy</a></footer>
+</div>
+<script>
+const SETTINGS = {"support_email": "support@jtlgrowth.com"};
+document.querySelectorAll('[data-mail]').forEach(a => { a.href = 'mailto:' + SETTINGS.support_email; a.textContent = SETTINGS.support_email; });
+</script>
+</body>
+</html>
