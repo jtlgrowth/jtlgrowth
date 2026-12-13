@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FWIB Gala Night door check-in</title>
+<meta charset="utf-8">
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--pink:#E0218A;--blush:#fde7f2;--ink:#0d0d0d;--gold:#C8A24A;--muted:#6b6b6b;--ok:#1f8a4c;--warn:#c4521a}
+  *{box-sizing:border-box} body{margin:0;font-family:Inter,-apple-system,Arial,sans-serif;background:#faf7f8;color:var(--ink)}
+  header{background:var(--ink);color:#fff;padding:16px 18px 14px;border-bottom:3px solid var(--pink)}
+  header .row{display:flex;justify-content:space-between;align-items:center}
+  header .brand{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:22px;font-weight:700}
+  header .brand em{color:var(--pink);font-style:italic}
+  header small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+  #count{font-size:14px;font-weight:800;color:#fff;background:var(--pink);border-radius:999px;padding:6px 12px}
+  main{padding:16px;max-width:540px;margin:0 auto}
+  #reader{width:100%;border-radius:14px;overflow:hidden;background:#000}
+  button{font:inherit;border:0;border-radius:12px;padding:15px 16px;font-size:17px;font-weight:800;cursor:pointer}
+  .pink{background:var(--pink);color:#fff;width:100%}
+  input{width:100%;font-size:17px;padding:14px;border:2px solid #e8dde2;border-radius:12px;margin-top:12px;background:#fff}
+  input:focus{outline:none;border-color:var(--pink)}
+  .g{background:#fff;border:2px solid #eee;border-radius:16px;padding:16px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+  .g h3{margin:0;font-size:20px} .g .sub{margin:4px 0 12px;color:var(--muted);font-size:14px}
+  .seat{display:flex;gap:10px;margin-bottom:12px}
+  .tbl{flex:1;background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px;text-align:center}
+  .tbl span{display:block;font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:600}
+  .tbl b{display:block;font-size:46px;line-height:1.05;font-weight:800}
+  .gift{flex:1;border-radius:14px;padding:10px 12px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+  .gift span{display:block;font-size:11px;letter-spacing:.2em;font-weight:600}
+  .gift b{display:block;font-size:26px;font-weight:800}
+  .gift.yes{background:var(--blush);color:var(--pink)} .gift.no{background:#f1f1f1;color:#555}
+  .gift i{font-style:normal;font-size:12px;font-weight:600}
+  .gift.gold{background:#f3e3b3;color:#7a5a00} .gift.white{background:#fff;color:#333;border:2px solid #ccc} .gift.none{background:#f1f1f1;color:#777}
+  .big .tbl b{font-size:72px} .big .gift b{font-size:34px}
+  .tag{font-weight:800;font-size:15px}
+  .done{border-color:var(--ok)} .done .tag{color:var(--ok)}
+  .alr{border-color:var(--warn)} .alr .tag{color:var(--warn)}
+  #msg{margin-top:12px;font-size:15px;color:var(--muted)}
+  #msg.hi{color:var(--ink);font-weight:800;font-size:17px}
+</style></head>
+<body>
+<header><div class="row"><div><div class="brand">FWIB <em>Gala Night</em></div><small>Door check-in · 13 Dec 2026</small></div><span id="count">...</span></div></header>
+<main>
+  <div id="pinBox"><input id="pin" type="password" inputmode="numeric" placeholder="Door PIN" style="margin:0 0 12px"><button class="pink" onclick="setPin()">Start</button></div>
+  <div id="app" style="display:none">
+  <button class="pink" id="scanBtn" onclick="toggleScan()">Scan QR</button>
+  <label class="pink" style="display:block;text-align:center;margin-top:10px;background:#0d0d0d;color:#fff;border-radius:12px;padding:15px 16px;font-size:17px;font-weight:800">Scan with photo (backup)<input id="photo" type="file" accept="image/*" capture="environment" onchange="scanPhoto(this)" style="display:none"></label>
+  <div id="reader" style="margin-top:12px"></div>
+  <input id="q" placeholder="Or type a name, company or ticket no" oninput="debounce()" autocomplete="off">
+  <div id="msg"></div>
+  <div id="list"></div>
+  </div>
+</main>
+<script>
+let scanner=null, t=null, busy=false, PIN='';
+try{PIN=localStorage.getItem('fwibpin')||''}catch(e){}
+function fail(e){document.getElementById('msg').textContent=String(e.message||e);if(/PIN/.test(e)){try{localStorage.removeItem('fwibpin')}catch(x){}document.getElementById('app').style.display='none';document.getElementById('pinBox').style.display='block'}}
+function setPin(){PIN=document.getElementById('pin').value.trim();try{localStorage.setItem('fwibpin',PIN)}catch(e){}start()}
+const API='https://script.google.com/macros/s/AKfycbxofTC1nAMcYgX8yaqt2NhCWy9unq-Z3-5tQKis0G68octefDS0kQmcUxERvn7uF55t/exec';
+function api(b){return fetch(API,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json()).then(d=>{if(!d.ok)throw new Error(d.error);return d.data})}
+function start(){api({api:'stats',p:PIN}).then(s=>{document.getElementById('pinBox').style.display='none';document.getElementById('app').style.display='block';setCount(s)}).catch(e=>{document.getElementById('pinBox').style.display='block';document.getElementById('app').style.display='none';document.getElementById('pin').value='';document.getElementById('pin').placeholder=/PIN/.test(e)?'Wrong PIN, try again':'No connection, tap Start again'})}
+function setCount(s){document.getElementById('count').textContent=s.inn+' / '+s.total+' in'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function count(){api({api:'stats',p:PIN}).then(setCount).catch(fail)}
+function card(g,big){
+  const st=g.checked?(g.already?'alr':'done'):'';
+  const tag=g.checked?(g.already?'ALREADY CHECKED IN ('+esc(g.checked)+')':'CHECKED IN '+esc(g.checked)):'';
+  const yes=/^yes/i.test(g.gift);
+  const sub=[g.code,g.ticket,g.group,g.booker?'booked by '+g.booker:''].filter(Boolean).map(esc).join(' · ');
+  return '<div class="g '+st+(big?' big':'')+'"><h3>'+esc(g.name)+'</h3><div class="sub">'+sub+'</div>'+
+    '<div class="seat"><div class="tbl"><span>TABLE</span><b>'+esc(g.table)+'</b></div>'+
+    '<div class="gift '+(yes?'yes':'no')+'"><span>GIFT BOX</span><b>'+(yes?'YES':'NO')+'</b>'+(!yes&&g.why?'<i>'+esc(g.why)+'</i>':'')+'</div>'+
+    '<div class="gift '+String(g.env||'').toLowerCase()+'"><span>ENVELOPE</span><b>'+esc(g.env||'?')+'</b>'+(g.env==='NONE'?'<i>team / family</i>':'')+'</div></div>'+
+    (g.checked?'<div class="tag">'+tag+'</div>':'<button class="pink" onclick="go(\''+g.id+'\')">Check in</button>')+'</div>';
+}
+function show(list,note,big,hi){document.getElementById('list').innerHTML=list.map(g=>card(g,big)).join('');const m=document.getElementById('msg');m.textContent=note||'';m.className=hi?'hi':''}
+function find(q,fromScan){
+  document.getElementById('msg').textContent='Searching...';
+  api({api:'search',q:q,p:PIN}).then(r=>{
+    if(!r.length) return show([],'No match for "'+q+'". Try the name or company.');
+    if(fromScan&&r.length===1&&!r[0].checked) return go(r[0].id);
+    show(r,r.length+' found',r.length===1);
+  }).catch(fail);
+}
+function debounce(){clearTimeout(t);t=setTimeout(()=>{const q=document.getElementById('q').value.trim();if(q.length>=2)find(q,false)},350)}
+function go(id){
+  document.getElementById('msg').textContent='Checking in...';
+  api({api:'checkin',id:id,p:PIN}).then(g=>{show([g],g.already?'This guest was already checked in.':'Welcome! Please guide them to Table '+g.table+'.',true,true);count()}).catch(fail);
+}
+function toggleScan(){
+  const b=document.getElementById('scanBtn');
+  if(scanner){scanner.stop().then(()=>{scanner.clear();scanner=null;b.textContent='Scan QR'});return}
+  scanner=new Html5Qrcode('reader');
+  scanner.start({facingMode:'environment'},{fps:10,qrbox:240},txt=>{
+    if(busy)return;busy=true;setTimeout(()=>busy=false,2500);
+    const code=txt.trim().replace(/^FWIB-GN-/i,'');document.getElementById('q').value=code;find(code,true);
+  }).then(()=>b.textContent='Stop scanning').catch(e=>{scanner=null;document.getElementById('msg').textContent='Camera not available: '+e});
+}
+function readQR(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const img=new Image();img.onload=()=>{
+  const W=img.naturalWidth,H=img.naturalHeight;const c=document.createElement('canvas');const x=c.getContext('2d',{willReadFrequently:true});
+  for(const mx of [1000,700,1400,500,2000]){const k=Math.min(1,mx/Math.max(W,H));c.width=Math.round(W*k);c.height=Math.round(H*k);x.drawImage(img,0,0,c.width,c.height);
+    const d=x.getImageData(0,0,c.width,c.height);const r=window.jsQR&&jsQR(d.data,c.width,c.height,{inversionAttempts:'attemptBoth'});if(r&&r.data){URL.revokeObjectURL(u);return res(r.data)}}
+  URL.revokeObjectURL(u);rej('none')};img.onerror=()=>{URL.revokeObjectURL(u);rej('img')};img.src=u})}
+function scanPhoto(el){
+  const f=el.files&&el.files[0]; if(!f) return;
+  const m=document.getElementById('msg'); m.className=''; m.textContent='Reading QR...';
+  const ok=txt=>{const code=txt.trim().replace(/^FWIB-GN-/i,'');document.getElementById('q').value=code;find(code,true)};
+  const fb=()=>{const h=new Html5Qrcode('reader');h.scanFile(f,false).then(t=>{try{h.clear()}catch(e){}ok(t)}).catch(e=>{try{h.clear()}catch(x){}m.textContent='No QR found in the photo. Hold the phone closer so the QR fills the photo, or type the name / booking number.'})};
+  const run=()=>{readQR(f).then(ok).catch(fb).finally(()=>{el.value=''})};
+  if(scanner){scanner.stop().then(()=>{scanner.clear();scanner=null;document.getElementById('scanBtn').textContent='Scan QR';run()}).catch(run)}else run();
+}
+if(PIN)start();
+</script>
+</body></html>
