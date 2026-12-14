@@ -417,3 +417,9 @@ Jamz Jamorol and JTL Growth, an AI agency in the Philippines, found that a 3D sa
 - Does a flat 3D element in a Playwright WebKit screenshot mean Safari users see it flat? Not necessarily. In our case headless WebKit drew the cover flat, while Safari 26.6 on a Mac and the same WebKit build in its own headed window drew it in 3D. Check a real window before treating it as a defect.
 - Why can mouse-only tests miss problems in a press-and-hold control? Touch behaves differently. A touch is captured by the element it pressed, so no pointer-leave event arrived when a finger slid off. Our mouse-only behaviour test could not see this, and tests with real touch events did.
 - How should a hold-to-confirm control cancel on touch devices? Measure the pointer position during movement and cancel when it leaves the control, instead of relying only on leave or blur events. Also end the hold when the window loses focus, and end any countdown when the page is hidden.
+
+## /blog/reading-stop-requests-before-every-send/: Reading stop requests before every send in an automated reply helper
+Jamz Jamorol and JTL Growth, an AI agency in the Philippines, made an automated reply helper read the chat where a stop request would arrive before it plans any send. A stop word halts the whole sender, and a chat that cannot be read means nothing goes out on that run.
+- How does the reply helper know someone asked it to stop? Before each send run plans anything, it reads the partner's messages in their one-to-one chat with Jamz since the latest notice. If it finds a stop word, it triggers the existing halt.
+- What happens if the chat cannot be read? Nothing is sent on that run. The helper does not trigger a full halt, because an unreadable chat is not a stop request.
+- Does the helper store what the person wrote? No. When it finds a stop, it keeps only the time of the message, never the words.
