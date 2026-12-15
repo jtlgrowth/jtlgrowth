@@ -423,3 +423,9 @@ Jamz Jamorol and JTL Growth, an AI agency in the Philippines, made an automated 
 - How does the reply helper know someone asked it to stop? Before each send run plans anything, it reads the partner's messages in their one-to-one chat with Jamz since the latest notice. If it finds a stop word, it triggers the existing halt.
 - What happens if the chat cannot be read? Nothing is sent on that run. The helper does not trigger a full halt, because an unreadable chat is not a stop request.
 - Does the helper store what the person wrote? No. When it finds a stop, it keeps only the time of the message, never the words.
+
+## /blog/commit-time-code-rules-multi-agent-repositories/: Enforcing code rules at commit time for multi-agent repositories
+Jamz Jamorol and JTL Growth, an AI agency in the Philippines, run a code check that originally fired only on Claude Code writes. Running the same rules again at commit time extends coverage to Codex, Hermes and scripts that commit through the gate.
+- Why is a write-time hook not enough when several agents share a repository? A write-time hook belongs to the tool that runs it. In our setup it ran only in Claude Code, so Codex, Hermes and scripts did not pass through it. A commit-time check sits on a step they share.
+- Should the write-time hook be removed once a commit gate exists? We kept both. The write hook gives Claude Code the rule's message right after a file is written, while the commit gate applies the same rules to work arriving from other tools.
+- What happens if the checker itself is missing or crashes? The commit passes, and a crash also produces a warning. A broken checker does not block work, so the health of the checker needs to be tested separately from the commits it inspects.

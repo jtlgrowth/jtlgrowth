@@ -64,6 +64,7 @@ Note: JTL Growth is an independent Philippine agency. It is not affiliated with 
 - [AI Automation Agency Cost in Metro Manila (2026)](https://jtlgrowth.com/ai-automation-agency-metro-manila-cost/)
 - [Small Business Website Cost in the Philippines (2026)](https://jtlgrowth.com/small-business-website-philippines-cost/)
 ## Blog
+- [Enforcing code rules at commit time for multi-agent repositories](https://jtlgrowth.com/blog/commit-time-code-rules-multi-agent-repositories/)
 - [Reading stop requests before every send in an automated reply helper](https://jtlgrowth.com/blog/reading-stop-requests-before-every-send/)
 - [Verifying a 3D CSS Control When Headless WebKit Draws It Flat](https://jtlgrowth.com/blog/verifying-3d-css-control-headless-webkit-flat/)
 - [Holding Dashboard Copy to a Readable Register with a Taglish Density Check](https://jtlgrowth.com/blog/taglish-density-check-dashboard-copy/)
