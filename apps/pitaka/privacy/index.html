@@ -77,16 +77,18 @@ footer { margin: 56px 0 40px; color: var(--muted); font-size: 14px; }
   </nav>
   <main>
     <h1>Pitaka privacy policy</h1>
-    <p class="meta">Effective 11 November 2026 · JTL Growth, Philippines · <a data-mail href="mailto:support@jtlgrowth.com">support@jtlgrowth.com</a></p>
-    <p class="lead"><b>The short version.</b> Pitaka (on the App Store as "Pitaka: ID Wallet") keeps your ID details and your spend log on your iPhone only. There is no account, no server, no ads and no tracking. We never see, receive or hold any of your IDs or spends, and the app works with no internet at all.</p>
+    <p class="meta">Effective 16 December 2026, covers versions up to 0.4 · JTL Growth, Philippines · <a data-mail href="mailto:support@jtlgrowth.com">support@jtlgrowth.com</a></p>
+    <p class="lead"><b>The short version.</b> Pitaka (on the App Store as "Pitaka: ID Wallet") keeps your ID details and your spend log on your iPhone only. There is no account, no ads and no tracking. We never see, receive or hold any of your IDs, pictures, cards or spends. The app works offline; it goes online only for an update check you allow, to sign an Apple Wallet pass when you ask for one, and for App Store purchases.</p>
 
     <h2>What the app stores, and where</h2>
     <div class="group">
       <div class="row"><b>The ID details you save</b><span>For example the name, ID number, birthday, address and expiry on a PhilID, driver's license, passport, UMID, SSS, TIN, PRC, Pag-IBIG, PhilHealth or postal ID. Kept encrypted in the iPhone Keychain on this phone, readable only while the phone is unlocked. Used to show your IDs and to fill forms when you ask.</span></div>
       <div class="row"><b>Your spend log (Gastos, from version 0.3)</b><span>The spends you type in, and the ones you choose to send from Apple Shortcuts: the amount and merchant of an Apple Pay tap, or the text of a bank, GCash or Maya alert. Pitaka keeps the amount, the merchant, the time, a category, the last 4 digits of the card when the alert shows them, and the text of the alert so it can be read again. One-time passwords, promos and money received are not logged. Kept in the app's storage on this phone. Used to show your spends and what is left until payday.</span></div>
-      <div class="row"><b>Nothing else</b><span>No photos, no contacts, no location, no usage data. Pitaka has no analytics, no crash reporting service and no advertising code.</span></div>
+      <div class="row"><b>Pictures, documents and cards (from version 0.4)</b><span>Only what you choose to keep: the picture of an ID, documents, your signature and 2x2 photo, loyalty cards and QR codes, the family members whose IDs you keep, and a list of what you sent and to whom. Pictures and documents are encrypted on this phone with a key that never leaves it, and are left out of iCloud backup.</span></div>
+      <div class="row"><b>Nothing else</b><span>No contacts, no location, no usage data. Pitaka has no analytics, no crash reporting service and no advertising code.</span></div>
     </div>
-    <p>The Keychain items are marked "this device only", so they are not copied into iCloud Keychain or into iCloud or computer backups. A new phone starts empty: scan or type your IDs again.</p>
+    <p>The Keychain items are marked "this device only", so they are not copied into iCloud Keychain or into iCloud or computer backups. A new phone starts empty: scan or type your IDs again, or import a locked backup you made (from version 0.4).</p>
+    <p>A locked backup is a file you make yourself, sealed with a password you set. You decide where it goes. We cannot open it and cannot recover a lost password. Your spend log is not in it.</p>
     <p>The spend log is a file in the app's storage on this phone, locked by the phone's passcode like your other app data. Pitaka does not send it anywhere. If you back up your iPhone to iCloud or to a computer, iOS can include that file in your own backup, as it does for other apps.</p>
 
     <h2>Gastos and Apple Shortcuts</h2>
@@ -98,8 +100,11 @@ footer { margin: 56px 0 40px; color: var(--muted); font-size: 14px; }
     <h2>Checking for updates (from version 0.3)</h2>
     <p>Pitaka asks you first: "Check for updates?". Only if you allow it, at most once a day, the app asks Apple's App Store lookup (itunes.apple.com) whether a newer version is out. The request names the app only: its App Store number and the country code "ph". It carries nothing about you, your IDs or your spends, no cookies and no identifier of ours. As with any internet request, Apple's server sees the IP address of your phone, and Apple handles that under its own privacy policy. We receive nothing. Turn it off at any time: the ••• menu, then "Update notice".</p>
 
+    <h2>Apple Wallet passes (from version 0.4)</h2>
+    <p>A pass for a loyalty card or a QR code is made only when you tap Add to Apple Wallet. Apple requires every pass to be signed, so the phone sends our signing service a fingerprint of the pass (a one-way code) and an anonymous key that Apple's App Attest makes for this install. The service never receives what is on the pass. It keeps the anonymous key and a count of passes signed, so that only the real Pitaka app can use it. The key is not linked to your name, Apple Account or any other app, and is not used for tracking. The service runs on Cloudflare, which sees the IP address of your phone, as with any internet request. Apple Wallet can sync passes to iCloud under your own settings.</p>
+
     <h2>Scanning an ID</h2>
-    <p>The camera opens only when you tap Scan. The text on the ID is read on your phone by Apple's own text reader (Vision). The photo is never uploaded and never kept: once the text is read, the image is let go. You can also pick one photo from your library; only that photo is read, and the original stays in your Photos. What the scan read is shown to you, and nothing is saved until you tap "Looks right, save".</p>
+    <p>The camera opens only when you tap Scan. The text on the ID is read on your phone by Apple's own text reader (Vision). The photo is never uploaded. It is let go once the text is read, unless you choose to keep the picture (from version 0.4). You can also pick one photo from your library; only that photo is read, and the original stays in your Photos. What the scan read is shown to you, and nothing is saved until you tap "Looks right, save".</p>
 
     <h2>Face ID and filling forms</h2>
     <p>Pitaka asks for Face ID (or your passcode) before it shows your IDs. Face ID is handled by iOS; Pitaka only learns yes or no and never receives your face data. Nothing fills by itself: a value goes into a form only after you choose Pitaka from the AutoFill menu, pass Face ID and tap the value. When you copy a value, it stays on this phone's clipboard only (not sent to your other Apple devices) and is cleared after 60 seconds.</p>
@@ -107,7 +112,7 @@ footer { margin: 56px 0 40px; color: var(--muted); font-size: 14px; }
     <h2>What the app does not do</h2>
     <ul>
       <li>No account, sign-in, email or phone number.</li>
-      <li>No server of ours. The only internet request the app can make is the update check above, and only if you allow it.</li>
+      <li>No server that holds your IDs, pictures, cards or spends. Our only service is the Wallet pass signer above.</li>
       <li>No iCloud sync and no outside backup of your IDs. No sync of your spends.</li>
       <li>No advertising, no ad IDs, no analytics or tracking.</li>
       <li>No sale or sharing of personal data with anyone, because we never have it.</li>
@@ -121,10 +126,10 @@ footer { margin: 56px 0 40px; color: var(--muted); font-size: 14px; }
     <p>Pitaka is a general utility for keeping your own IDs and your own spends and is not directed at children under 13.</p>
 
     <h2>Your rights under the Data Privacy Act of 2012 (RA 10173)</h2>
-    <p>We hold nothing about you, so there is nothing for us to access, correct or erase: edit or delete any ID or spend inside the app. Questions or concerns: <a data-mail href="mailto:support@jtlgrowth.com">support@jtlgrowth.com</a>. You may also contact the National Privacy Commission (<a href="https://privacy.gov.ph">privacy.gov.ph</a>).</p>
+    <p>We hold nothing that names you. The anonymous Wallet key above cannot be matched to a person by us. Edit or delete any ID, picture, card or spend inside the app. Questions or concerns: <a data-mail href="mailto:support@jtlgrowth.com">support@jtlgrowth.com</a>. You may also contact the National Privacy Commission (<a href="https://privacy.gov.ph">privacy.gov.ph</a>).</p>
 
     <h2>The App Store</h2>
-    <p>Apple's App Store handles the download under its own privacy policy. Pitaka is free and has no purchases. We receive only the standard, anonymous download reports Apple gives every developer.</p>
+    <p>Apple's App Store handles the download under its own privacy policy. From version 0.4 Pitaka is free to download, with optional purchases: Pitaka Pro (yearly or lifetime) and extra looks. Apple handles every payment. We never receive your name or card details, only the standard sales and download reports Apple gives every developer. The app checks what you bought with Apple, on your phone.</p>
 
     <h2>Changes</h2>
     <p>If a future version ever needs anything to leave your phone, we will update this policy first and ask inside the app before it happens.</p>
