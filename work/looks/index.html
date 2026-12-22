@@ -6,7 +6,9 @@ QUICK SETTINGS
   colours, type, radius      -> :root tokens between PROJECT SETTINGS and END SETTINGS
   booking link, call button  -> SETTINGS.content.bookHref, SETTINGS.content.cta
   motion on/off              -> SETTINGS.behavior.animations
-  sample businesses, looks   -> site/site.js (BIZ, LOOKS) and site/site.css
+  sample businesses, words   -> site/samples.js
+  sample looks               -> site/site.js (LOOKS) and site/site.css
+  the street (hero, walk)    -> world/walk.js (words, speed), world/gl.js (camera), world/art.js (signs and sites)
 settings: host-ok=book.jtlgrowth.com
 settings: budget=20 (shadows, hairlines and the grey demo blocks, used once each)
 -->
@@ -17,14 +19,14 @@ settings: budget=20 (shadows, hairlines and the grey demo blocks, used once each
 <script src="/assets/attribution.js"></script>
 <script src="/assets/tracking.js"></script>
 <title>Website looks you can try: JTL Growth</title>
-<meta name="description" content="One sample business, five website looks. Switch the business, the look, light or dark, phone or desktop, and compare it with a usual template page.">
+<meta name="description" content="Type your business name and walk through five shops, each with its own website look. Then switch looks, light or dark, phone or desktop, before and after.">
 <link rel="canonical" href="https://jtlgrowth.com/work/looks/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#121212">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Website looks you can try: JTL Growth">
-<meta property="og:description" content="One sample business, five website looks. Switch them and see which one is yours.">
+<meta property="og:description" content="Type your business name and walk through five shops, each with its own website look.">
 <meta property="og:url" content="https://jtlgrowth.com/work/looks/">
 <meta property="og:image" content="https://jtlgrowth.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -53,6 +55,7 @@ settings: budget=20 (shadows, hairlines and the grey demo blocks, used once each
 /* END SETTINGS */
 </style>
 <link rel="stylesheet" href="showcase.css">
+<link rel="stylesheet" href="world/street.css">
 <script>
 const SETTINGS = {"brand": {"name": "JTL Growth", "logo": "/assets/favicon.svg"}, "content": {"cta": "Book a free 30-min call", "bookHref": "https://book.jtlgrowth.com/"}, "behavior": {"animations": true}, "integration": {"analyticsId": ""}};
 </script>
@@ -66,19 +69,60 @@ const SETTINGS = {"brand": {"name": "JTL Growth", "logo": "/assets/favicon.svg"}
 </header>
 
 <main id="main">
-  <section class="play" aria-labelledby="play-h">
+  <section class="street ph-no-capture" id="street" data-state="idle" data-clarity-mask="true" aria-labelledby="street-h">
+    <div class="st-view" id="st-view">
+      <picture class="st-still" aria-hidden="true"><source media="(max-width: 899px)" srcset="world/hero-tall.webp" width="1440" height="2000"><img src="world/hero-wide.webp" alt="" width="2600" height="900" fetchpriority="high"></picture>
+      <canvas id="st-canvas" class="ph-no-capture" aria-hidden="true"></canvas>
+
+      <div class="st-intro" id="st-intro">
+        <h1 id="street-h">Walk into your shop. <em>Five times.</em></h1>
+        <p class="st-lead">Type your business name. We put it on five shops and five websites.</p>
+        <form id="st-form" autocomplete="off">
+          <label class="st-label" for="st-name">Business name</label>
+          <input id="st-name" class="st-input ph-no-capture" type="text" maxlength="32" placeholder="Maria's Bakery" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-describedby="st-note">
+          <fieldset class="st-type"><legend class="st-label">Type</legend>
+            <div class="seg seg3">
+              <label><input type="radio" name="st-biz" value="bakery" checked><span>Bakery</span></label>
+              <label><input type="radio" name="st-biz" value="dental"><span>Dental</span></label>
+              <label><input type="radio" name="st-biz" value="aircon"><span>Aircon</span></label>
+            </div>
+          </fieldset>
+          <button type="submit" class="btn st-go" id="st-go"><span>Walk in</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          <p class="st-note" id="st-note">The name stays on this page. It is not sent or saved. <a href="#try">Skip the walk</a></p>
+        </form>
+      </div>
+
+      <div class="st-hud" id="st-hud" role="group" aria-label="The walk" tabindex="-1" hidden>
+        <span class="st-tag">Sample design</span>
+        <button type="button" class="st-x" id="st-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>Leave</span></button>
+        <div class="st-bar" id="st-bar">
+          <p class="st-what" role="status"><b id="st-look">Poster</b><span id="st-line">Seen from across the street.</span></p>
+          <button type="button" class="btn st-open" id="st-open">Open this one</button>
+          <div class="st-dots" id="st-dots" role="group" aria-label="Go to a shop"></div>
+        </div>
+        <p class="st-hint" id="st-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>Scroll to walk</p>
+        <div class="st-end" id="st-end" hidden>
+          <div class="st-picks" id="st-picks"></div>
+          <div class="st-ask"><h2>Which one is <em>yours?</em></h2><p>Tap a shop to open its website, or talk to us about it.</p><a class="btn btn-solid" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener" data-setting="content.bookHref" data-attr="href"><span data-setting="content.cta">Book a free 30-min call</span></a></div>
+        </div>
+      </div>
+      <div class="st-calm" id="st-calm" hidden></div>
+    </div>
+  </section>
+
+  <section class="play" id="try" aria-labelledby="play-h">
     <div class="glow" aria-hidden="true"></div>
     <div class="play-head">
-      <h1 id="play-h">Try a look on <em>before we build it.</em></h1>
+      <h2 id="play-h">Try a look on <em>before we build it.</em></h2>
       <p>One sample business, five website looks. The same words, a different design each time.</p>
     </div>
 
     <div class="stage-col">
       <div class="stage" id="stage">
         <div class="device" id="device">
-          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span id="url">marias-bakery.sample</span></div>
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span id="url" class="ph-no-capture" data-clarity-mask="true">marias-bakery.sample</span></div>
           <div class="screen" id="screen">
-            <iframe id="after" title="Sample website preview"></iframe>
+            <iframe id="after" class="ph-no-capture" data-clarity-mask="true" title="Sample website preview"></iframe>
             <div class="cmp" id="cmp" hidden>
               <span class="cmp-tag cmp-l">Before</span><span class="cmp-tag cmp-r">After</span>
               <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Before and after divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg></span></div>
@@ -87,7 +131,7 @@ const SETTINGS = {"brand": {"name": "JTL Growth", "logo": "/assets/favicon.svg"}
           </div>
         </div>
       </div>
-      <p class="caption" role="status"><svg class="ok" id="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="caption">Poster look for Maria's Bakery</span><span class="tag">Sample design</span></p>
+      <p class="caption" role="status"><svg class="ok" id="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="caption" class="ph-no-capture" data-clarity-mask="true">Poster look for Maria's Bakery</span><span class="tag">Sample design</span></p>
     </div>
 
     <form class="panel" id="panel" aria-label="Change the sample website" onsubmit="return false">
@@ -161,7 +205,7 @@ const SETTINGS = {"brand": {"name": "JTL Growth", "logo": "/assets/favicon.svg"}
   <nav aria-label="Footer"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/privacy/#cookies">Cookies</a><a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a></nav>
 </footer>
 
-<dialog id="full" aria-labelledby="full-h">
+<dialog id="full" class="ph-no-capture" data-clarity-mask="true" aria-labelledby="full-h">
   <div class="full-in" id="full-in">
     <div class="full-bar">
       <p id="full-h">Sample design</p>
@@ -172,7 +216,9 @@ const SETTINGS = {"brand": {"name": "JTL Growth", "logo": "/assets/favicon.svg"}
   </div>
 </dialog>
 
+<script src="site/samples.js"></script>
 <script src="showcase.js"></script>
+<script src="world/walk.js"></script>
 <script src="/assets/visit.js" defer></script>
 </body>
 </html>

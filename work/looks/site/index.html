@@ -4,11 +4,11 @@
 <!--
 QUICK SETTINGS
   each look's colours        -> PROJECT SETTINGS block at the top of site.css
-  businesses, words, photos  -> site.js (BIZ)
+  businesses, words, photos  -> samples.js
   motion on/off              -> SETTINGS.behavior.animations
 settings: budget=30 (the dated "before" page and photo frames keep their own literal colours)
 -->
-<html lang="en" data-mode="light">
+<html lang="en" data-mode="light" class="ph-no-capture" data-clarity-mask="true">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,6 +28,7 @@ const SETTINGS = {"brand": {"name": "JTL Growth", "logo": "/assets/favicon.svg"}
 <p id="toast" role="status" aria-live="polite"></p>
 <div id="ribbon" hidden><span>Sample design by JTL Growth</span><a id="ribbon-back" href="/work/looks/">Try other looks</a></div>
 <noscript><h1 style="padding:24px 24px 0;font:700 24px system-ui">Sample website design</h1><p style="padding:24px;font:16px system-ui">This sample design needs JavaScript. <a href="/work/looks/">Back to the looks</a></p></noscript>
+<script src="samples.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

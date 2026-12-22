@@ -27,42 +27,45 @@
     screen: q.get('screen') === 'phone' || q.get('screen') === 'desktop' ? q.get('screen') : (small.matches ? 'phone' : 'desktop'),
     compare: false
   };
+  /* what the visitor typed on the street above. It stays in this variable: not in the address, not stored, not sent */
+  var typed = '';
+  var shopName = function () { return typed || BIZ[state.biz].name; };
   var after = $('#after'), before = null, ready = new Set(), looks = 0, seq = 0, split = 50;
   var src = function (s) { return 'site/?embed=1&look=' + s.look + '&biz=' + s.biz + '&mode=' + s.mode; };
 
   function send(frame, s, anim) {
     if (!frame || !ready.has(frame)) return;
-    frame.contentWindow.postMessage({ type: 'look:set', look: s.look, biz: s.biz, mode: s.mode, anim: anim, id: ++seq }, location.origin);
+    frame.contentWindow.postMessage({ type: 'look:set', look: s.look, biz: s.biz, mode: s.mode, name: typed, anim: anim, id: ++seq }, location.origin);
   }
   var beforeState = function () { return { look: 'before', biz: state.biz, mode: 'light' }; };
 
   function apply(changed) {
     var b = BIZ[state.biz];
     /* answer first: every label updates at once, the frame follows */
-    $('#caption').textContent = LOOK[state.look] + ' look for ' + b.name;
+    $('#caption').textContent = LOOK[state.look] + ' look for ' + shopName();
     $('#picked').textContent = LOOK[state.look] + ', for ' + b.a + (state.mode === 'dark' ? ', dark' : '');
-    $('#url').textContent = b.url;
-    after.title = 'Sample design: ' + LOOK[state.look] + ' look for ' + b.name;
+    $('#url').textContent = typed ? (typed.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'your-shop') + '.sample' : b.url;
+    after.title = 'Sample design: ' + LOOK[state.look] + ' look';
     $$('input[name=look]').forEach(function (i) { i.checked = i.value === state.look; });
     $$('input[name=biz]').forEach(function (i) { i.checked = i.value === state.biz; });
     $$('input[name=screen]').forEach(function (i) { i.checked = i.value === state.screen; });
     $('#dark').setAttribute('aria-checked', String(state.mode === 'dark'));
     $('#compare').setAttribute('aria-checked', String(state.compare));
     if (changed === 'biz') $$('[data-thumb]').forEach(function (i) { i.src = 'img/t-' + state.biz + '-' + i.getAttribute('data-thumb') + '.webp'; });
-    if (changed === 'look' || changed === 'biz' || changed === 'mode') {
+    if (changed === 'look' || changed === 'biz' || changed === 'mode' || changed === 'name') {
       var anim = changed === 'look' && ++looks <= 2 ? 'mask' : 'fade';
       send(after, state, anim);
-      if (before && changed === 'biz') send(before, beforeState(), 'fade');
+      if (before && (changed === 'biz' || changed === 'name')) send(before, beforeState(), 'fade');
     }
     var p = new URLSearchParams({ look: state.look, biz: state.biz, mode: state.mode, screen: state.screen });
-    if (changed) history.replaceState(null, '', '?' + p.toString());
+    if (changed && changed !== 'name') history.replaceState(null, '', '?' + p.toString());
   }
 
   window.addEventListener('message', function (e) {
     if (e.origin !== location.origin || !e.data) return;
     var f = [after, before, $('#full-frame')].filter(function (x) { return x && x.contentWindow === e.source; })[0];
     if (!f) return;
-    if (e.data.type === 'look:ready') { ready.add(f); if (f === after) send(f, state, 'fade'); if (f === before) send(f, beforeState(), 'fade'); }
+    if (e.data.type === 'look:ready') { ready.add(f); if (f === after) send(f, state, 'fade'); if (f === before) send(f, beforeState(), 'fade'); if (f !== after && f !== before) send(f, state, ''); }
     if (e.data.type === 'look:escape') closeFull();
     if (e.data.type === 'look:done' && f === after) {
       $('#stage').setAttribute('data-ms', e.data.ms);
@@ -196,16 +199,18 @@
   /* ---------- full preview: grows out of the small one ---------- */
   var dlg = $('#full'), inner = $('#full-in'), opener = null;
   function from() {
-    var r = device.getBoundingClientRect(), w = inner.offsetWidth, h = inner.offsetHeight, b = inner.getBoundingClientRect();
+    var r = (fromStreet ? $('#st-view') : device).getBoundingClientRect(), w = inner.offsetWidth, h = inner.offsetHeight, b = inner.getBoundingClientRect();
     return 'translate(' + (r.left + r.width / 2 - b.left - w / 2) + 'px,' + (r.top + r.height / 2 - b.top - h / 2) + 'px) scale(' + (r.width / w) + ',' + (r.height / h) + ')';
   }
+  var fromStreet = false;
   function openFull(e) {
-    opener = e && e.currentTarget;
+    opener = e && e.currentTarget; fromStreet = !!(opener && opener.closest('#street'));
     var f = document.createElement('iframe');
     f.id = 'full-frame'; f.title = 'Full sample design'; f.src = src(state);
     $('#full-body').replaceChildren(f);
     $('#full-body').className = 'full-body ' + state.screen;
-    $('#full-h').textContent = 'Sample design: ' + LOOK[state.look] + ', ' + BIZ[state.biz].name;
+    $('#full-h').textContent = 'Sample design: ' + LOOK[state.look] + ', ' + shopName();
+    $('#full-tab').hidden = !!typed;      /* a new tab cannot know the name, and it must not travel in a link */
     $('#full-tab').href = 'site/?look=' + state.look + '&biz=' + state.biz + '&mode=' + state.mode;
     dlg.showModal();
     document.documentElement.classList.add('locked');
@@ -237,6 +242,17 @@
     window.addEventListener('pointermove', function (e) { glow.style.setProperty('--gx', (e.clientX / innerWidth * 100).toFixed(1) + '%'); }, { passive: true });
     window.addEventListener('scroll', function () { glow.style.setProperty('--gy', Math.min(60, 20 + scrollY / 20).toFixed(1) + '%'); }, { passive: true });
   }
+
+  /* the street above talks to the playground through these two */
+  window.JTLShowcase = {
+    set: function (o) {
+      typed = o.name; var c = 'name';
+      if (has(BIZ, o.biz) && o.biz !== state.biz) { state.biz = o.biz; c = 'biz'; }
+      if (has(LOOK, o.look || null)) state.look = o.look;
+      apply(c); if (o.look) history.replaceState(null, '', '?' + new URLSearchParams({ look: state.look, biz: state.biz, mode: state.mode, screen: state.screen }));
+    },
+    open: openFull, state: state
+  };
 
   apply();
   if (state.biz !== 'bakery') $$('[data-thumb]').forEach(function (i) { i.src = 'img/t-' + state.biz + '-' + i.getAttribute('data-thumb') + '.webp'; });

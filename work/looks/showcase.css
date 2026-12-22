@@ -32,15 +32,15 @@ em{font-family:var(--font-serif);font-style:italic;font-weight:600;letter-spacin
 .btn-big{min-height:64px;padding:0 40px;font-size:var(--text-lg)}
 
 /* ---------- playground: picture left, controls right, one screen ---------- */
-.play{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,420px);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"stage head" "stage panel";column-gap:var(--space-6);row-gap:var(--space-4);height:calc(100vh - var(--nav-h));height:calc(100svh - var(--nav-h));min-height:640px;max-width:var(--container-max);margin:0 auto;padding:var(--space-5) clamp(16px,3vw,48px)}
+.play{scroll-margin-top:var(--nav-h);position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,420px);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"stage head" "stage panel";column-gap:var(--space-6);row-gap:var(--space-4);height:calc(100vh - var(--nav-h));height:calc(100svh - var(--nav-h));min-height:640px;max-width:var(--container-max);margin:0 auto;padding:var(--space-5) clamp(16px,3vw,48px)}
 .glow{position:absolute;inset:0;pointer-events:none;z-index:-1;--gx:35%;--gy:20%;background:radial-gradient(56% 56% at var(--gx) var(--gy),rgba(252,252,252,.09),transparent 70%);transition:background-position .6s}
 .play-head{grid-area:head;align-self:end}
-.play-head h1{font-family:var(--font-display);font-weight:800;font-size:var(--text-4xl);line-height:1.08;letter-spacing:-.03em;margin-bottom:var(--space-3)}
-.play-head h1 em{display:block}
+.play-head h2{font-family:var(--font-display);font-weight:800;font-size:var(--text-3xl);line-height:1.08;letter-spacing:-.03em;margin-bottom:var(--space-3)}
+.play-head h2 em{display:block}
 .play-head p{color:var(--muted);max-width:40ch}
 .stage-col{grid-area:stage;display:flex;flex-direction:column;gap:var(--space-3);min-width:0;min-height:0}
 .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;scroll-margin-top:calc(var(--nav-h) + 8px)}
-.device{border:1px solid var(--border-strong);background:var(--surface);box-shadow:0 40px 80px -24px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.4)}
+.device{border:1px solid var(--border-strong);background:var(--surface)}
 .device.desktop{border-radius:var(--radius-md);overflow:hidden}
 .bar{height:31px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--border)}
 .bar i{width:10px;height:10px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border-strong)}
@@ -110,7 +110,7 @@ legend+*{clear:both}
 /* ---------- tips ---------- */
 .wrap{max-width:1380px;margin:0 auto;padding:var(--section-y-desktop) clamp(16px,3vw,48px)}
 .tips,.real,.close{border-top:1px solid var(--border)}
-h2{font-family:var(--font-display);font-weight:800;font-size:var(--text-3xl);line-height:1.08;letter-spacing:-.03em;margin-bottom:var(--space-4);max-width:24ch}
+.wrap h2{text-wrap:balance;font-family:var(--font-display);font-weight:800;font-size:var(--text-3xl);line-height:1.08;letter-spacing:-.03em;margin-bottom:var(--space-4);max-width:24ch}
 .lead{color:var(--muted);font-size:var(--text-lg);max-width:60ch;margin-bottom:var(--space-7)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)}
 .tip{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-4);border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--surface);min-width:0}
@@ -227,7 +227,7 @@ dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
 @media (min-width:900px) and (max-height:780px){
   .play{padding-top:var(--space-4);padding-bottom:var(--space-4)}
   .panel{gap:var(--space-3)}
-  .play-head h1{font-size:2rem}
+  .play-head h2{font-size:2rem}
   .look img{aspect-ratio:1}
   .sw,.full-btn{min-height:48px}
 }
@@ -238,8 +238,8 @@ dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
   .look img{aspect-ratio:1}
   .play-head p{font-size:var(--text-base)}
   .play{display:flex;flex-direction:column;height:auto;min-height:0;padding:var(--space-4) 16px var(--space-7)}
-  .play-head h1{font-size:1.75rem;margin-bottom:var(--space-2)}
-  .play-head h1 em{display:inline}
+  .play-head h2{font-size:1.75rem;margin-bottom:var(--space-2)}
+  .play-head h2 em{display:inline}
   .stage-col{flex:none;gap:var(--space-2)}
   .stage{height:45vh;height:45svh;min-height:320px;flex:none}
   .wrap{padding:var(--section-y-phone) 16px}
