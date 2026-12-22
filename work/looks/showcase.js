@@ -258,7 +258,9 @@
   apply();
   if (state.biz !== 'bakery') $$('[data-thumb]').forEach(function (i) { i.src = 'img/t-' + state.biz + '-' + i.getAttribute('data-thumb') + '.webp'; });
   room();
-  after.src = src(state) + '&mini=1';   /* mini: its buttons stay out of the Tab order */
+  /* the small site loads when the playground is close, so it never slows the first screen. mini: its buttons stay out of the Tab order */
+  var near = function () { if (!after.getAttribute('src')) after.src = src(state) + '&mini=1'; };
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e, o) { if (e.some(function (x) { return x.isIntersecting; })) { o.disconnect(); near(); } }, { rootMargin: '600px 0px' }).observe(stage); else near();
 
   /* ---------- nine tips, each with a before and an after ---------- */
   var ico = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };

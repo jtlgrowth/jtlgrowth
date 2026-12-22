@@ -16,8 +16,8 @@ settings: budget=20 (shadows, hairlines and the grey demo blocks, used once each
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="/assets/attribution.js"></script>
-<script src="/assets/tracking.js"></script>
+<script src="/assets/attribution.js" defer></script>
+<script src="/assets/tracking.js" defer></script>
 <title>Website looks you can try: JTL Growth</title>
 <meta name="description" content="Type your business name and walk through five shops, each with its own website look. Then switch looks, light or dark, phone or desktop, before and after.">
 <link rel="canonical" href="https://jtlgrowth.com/work/looks/">
@@ -32,7 +32,8 @@ settings: budget=20 (shadows, hairlines and the grey demo blocks, used once each
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Expanded:wght@700;800&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Expanded:wght@700;800&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Expanded:wght@700;800&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap"></noscript>
 <style>
 /* PROJECT SETTINGS */
 :root{
@@ -137,11 +138,11 @@ const SETTINGS = {"brand": {"name": "JTL Growth", "logo": "/assets/favicon.svg"}
     <form class="panel" id="panel" aria-label="Change the sample website" onsubmit="return false">
       <fieldset class="looks"><legend>Look</legend>
         <div class="strip" id="strip"><div class="track" id="track">
-          <label class="look"><input type="radio" name="look" value="poster" checked><span><img data-thumb="poster" src="img/t-bakery-poster.webp" alt="" width="200" height="260"><b>Poster</b></span></label>
-          <label class="look"><input type="radio" name="look" value="index"><span><img data-thumb="index" src="img/t-bakery-index.webp" alt="" width="200" height="260"><b>Index</b></span></label>
-          <label class="look"><input type="radio" name="look" value="quiet"><span><img data-thumb="quiet" src="img/t-bakery-quiet.webp" alt="" width="200" height="260"><b>Quiet</b></span></label>
-          <label class="look"><input type="radio" name="look" value="catalogue"><span><img data-thumb="catalogue" src="img/t-bakery-catalogue.webp" alt="" width="200" height="260"><b>Catalogue</b></span></label>
-          <label class="look"><input type="radio" name="look" value="friendly"><span><img data-thumb="friendly" src="img/t-bakery-friendly.webp" alt="" width="200" height="260"><b>Friendly</b></span></label>
+          <label class="look"><input type="radio" name="look" value="poster" checked><span><img fetchpriority="low" data-thumb="poster" src="img/t-bakery-poster.webp" alt="" width="200" height="260"><b>Poster</b></span></label>
+          <label class="look"><input type="radio" name="look" value="index"><span><img fetchpriority="low" data-thumb="index" src="img/t-bakery-index.webp" alt="" width="200" height="260"><b>Index</b></span></label>
+          <label class="look"><input type="radio" name="look" value="quiet"><span><img fetchpriority="low" data-thumb="quiet" src="img/t-bakery-quiet.webp" alt="" width="200" height="260"><b>Quiet</b></span></label>
+          <label class="look"><input type="radio" name="look" value="catalogue"><span><img fetchpriority="low" data-thumb="catalogue" src="img/t-bakery-catalogue.webp" alt="" width="200" height="260"><b>Catalogue</b></span></label>
+          <label class="look"><input type="radio" name="look" value="friendly"><span><img fetchpriority="low" data-thumb="friendly" src="img/t-bakery-friendly.webp" alt="" width="200" height="260"><b>Friendly</b></span></label>
         </div></div>
       </fieldset>
       <fieldset><legend>Business</legend>
