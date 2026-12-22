@@ -84,7 +84,7 @@
   function measure() {
     if (!engine) return;
     W = view.clientWidth; H = view.clientHeight; dpr = Math.min(devicePixelRatio || 1, small.matches ? 1.75 : 2) * (slow ? .7 : 1);
-    engine.resize(W, H, dpr);
+    var under = hud.clientHeight ? Math.max(0, H - hud.clientHeight) : 0; engine.resize(W, H, dpr, under); end.classList.toggle('short', H - under < 720);
     var c = getComputedStyle(view), x = parseFloat(c.getPropertyValue('--sx')) || 0, y = parseFloat(c.getPropertyValue('--sy')) || 0;
     engine.setHero(-2 * x / W, -2 * y / H); engine.setZoom(far);
   }

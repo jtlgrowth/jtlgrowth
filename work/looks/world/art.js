@@ -50,7 +50,8 @@
   function round(x, a, b, w, h, r) { x.beginPath(); x.roundRect(a, b, w, h, Math.min(r, w / 2, h / 2)); }
   function photo(x, img, a, b, w, h, r, filter) {
     if (!img) return; x.save(); if (r) { round(x, a, b, w, h, r); x.clip(); }
-    var s = Math.max(w / img.width, h / img.height), iw = w / s, ih = h / s; x.drawImage(img, (img.width - iw) / 2, (img.height - ih) / 2, iw, ih, a, b, w, h);
+    var s = Math.max(w / img.width, h / img.height), iw = Math.min(w / s, img.width), ih = Math.min(h / s, img.height);      /* Safari draws nothing when the crop is a hair larger than the picture */
+    x.drawImage(img, Math.max(0, (img.width - iw) / 2), Math.max(0, (img.height - ih) / 2), iw, ih, a, b, w, h);
     if (filter) filter(); x.restore();
   }
   function para(x, text, a, b, w, px, lead, font, n) { x.font = f(font[0], px, font[1]); var l = lines(x, text, w, 99) || [text]; l.slice(0, n || 9).forEach(function (t, i) { x.fillText(t, a, b + i * px * lead); }); return b + Math.min(l.length, n || 9) * px * lead; }

@@ -130,7 +130,7 @@
     function setPhoto(n, img) { art.photo[n] = { t: texture(img, art.photo[n] && art.photo[n].t), a: img.width / img.height }; }
 
     /* ---- the walk ---- */
-    var fov = 1, dFill = 4, GAP = 3.6, START = tall ? 17.5 : 15.5, path = null, open = tall ? [2.4, 4.7, .3] : [4.8, 3, .3], END = 0, FIT = 30;
+    var fov = 1, dFill = 4, GAP = 3.6, START = tall ? 17.5 : 15.5, path = null, open = tall ? [2.4, 4.7, .3] : [4.8, 3, .3], END = 0, FIT = 30, bars = 0, AIM = 5.6;
     var EYE = open[2] + open[1] / 2;
     var KEYS = [0, .4, .66, 1];
     var ROW = tall ? [[-6.1, 13.2, -3], [0, 13.2, -4], [6.1, 13.2, -3], [-3.2, 0, 1], [3.2, 0, 1]] : [[-11.6, 7.4, -7], [-6.3, 0, 2], [0, 7.4, -8], [6.3, 0, 2], [11.6, 7.4, -7]];
@@ -140,7 +140,10 @@
       dFill = Math.min(open[1] / 2 / th, open[0] / 2 / (th * a)) - .06;
       var L = START + GAP, xs = [], ys = [];
       for (var i = 0; i < 5; i++) [START, dFill, dFill * .9].forEach(function (d, k) { xs.push(i + KEYS[k]); ys.push(-i * L + d); });
-      FIT = tall ? Math.max(9.6 / (th * a), 14.4 / th) : Math.max(18.6 / (th * a), 9.6 / th);
+      /* on a phone the two rows (25 units high) sit between the top buttons and the question under them */
+      var head = 64, foot = (H - bars < 720 ? 158 : 240) + bars, room = Math.max(.3, 1 - (head + foot) / H);
+      FIT = tall ? Math.max(9.6 / (th * a), 12.5 / (th * room)) : Math.max(18.6 / (th * a), 9.6 / th);
+      AIM = tall ? 12 - (foot - head) / H * th * FIT : 5.6;
       END = -5 * L + START - 5;
       xs.push(5, 6); ys.push(-5 * L + START, END);
       path = curve(xs, ys); out.L = L;
@@ -160,8 +163,8 @@
         if (pass > 0) eye[1] = mix(EYE, EYE + (tall ? .3 : .7), pass);
       } else {
         var e = smooth(u);
-        eye = [0, mix(EYE + (tall ? .3 : .7), tall ? 11 : 8, e), z];
-        at = [0, mix(tall ? 4 : 2.75, tall ? 9.2 : 5.6, e), mix(-5 * L, END - FIT, e)];
+        eye = [0, mix(EYE + (tall ? .3 : .7), tall ? AIM + 1.8 : 8, e), z];
+        at = [0, mix(tall ? 4 : 2.75, AIM, e), mix(-5 * L, END - FIT, e)];
       }
       return { eye: eye, at: at };
     }
@@ -275,7 +278,8 @@
       var w = tall ? 2.5 : 4.4, h = tall ? 9.4 : 7;
       return ROW.map(function (p) { var z = END - FIT + p[2], a = project([p[0] - w, p[1] + h, z]), b = project([p[0] + w, p[1], z]); return { x: a[0], y: a[1], w: b[0] - a[0], h: b[1] - a[1] }; });
     }
-    function resize(w, h, dpr) { W = w; H = h; ratio = dpr; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); geometry(); }
+    function resize(w, h, dpr, under) { W = w; H = h; bars = under || 0;      /* bars: what the browser's own bar may cover at the bottom */
+      ratio = dpr; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); geometry(); }
     canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (!dead) { dead = true; if (opt.lost) opt.lost(); } });
     geometry();
     return {

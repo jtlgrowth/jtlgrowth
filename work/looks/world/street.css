@@ -111,3 +111,5 @@ html.walking #jtl-consent{visibility:hidden}      /* waits at the door: nothing 
   .st-quiet:hover{border-color:var(--fg)}
   .st-dots button:hover i{background:#8A8A8A}
 }
+@media (max-width:899px){.short .st-ask p{display:none}.short .st-ask{gap:10px}.short .st-ask h2{font-size:1.75rem}.short .st-picks span{font-size:var(--text-sm);padding:2px 8px}}
+.street[data-state=walk] .st-view{min-height:0}      /* the walk is exactly one screen, whatever the phone */
