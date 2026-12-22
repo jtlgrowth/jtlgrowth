@@ -262,3 +262,5 @@ html[data-mode=dark] .po-gem img{filter:brightness(.62)}
   button:active{transform:none}
 }
 html[data-anim=off] *,html[data-anim=off] *::before,html[data-anim=off] *::after{animation:none!important;transition:none!important}
+/* the small preview on a short phone screen: the poster headline fits above the tap button */
+@media (max-width:700px) and (max-height:560px){.mini .po-hero{min-height:0;padding:44px 0 52px}.mini .po-base{display:none}.mini .po-gem{top:50%}}

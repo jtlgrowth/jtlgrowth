@@ -122,6 +122,7 @@
   var q = new URLSearchParams(location.search);
   var embed = q.get('embed') === '1';
   var mini = q.get('mini') === '1';
+  if (mini) document.documentElement.classList.add('mini');
   var pick = function (v, set, d) { return Object.prototype.hasOwnProperty.call(set, v) ? v : d; };
   var state = { look: pick(q.get('look'), LOOKS, 'poster'), biz: pick(q.get('biz'), BIZ, 'bakery'), mode: q.get('mode') === 'dark' ? 'dark' : 'light' };
 
