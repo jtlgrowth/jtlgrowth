@@ -202,7 +202,7 @@
     var r = (fromStreet ? $('#st-view') : device).getBoundingClientRect(), w = inner.offsetWidth, h = inner.offsetHeight, b = inner.getBoundingClientRect();
     return 'translate(' + (r.left + r.width / 2 - b.left - w / 2) + 'px,' + (r.top + r.height / 2 - b.top - h / 2) + 'px) scale(' + (r.width / w) + ',' + (r.height / h) + ')';
   }
-  var fromStreet = false;
+  var fromStreet = false, streetY = 0;
   function openFull(e) {
     opener = e && e.currentTarget; fromStreet = !!(opener && opener.closest('#street'));
     var f = document.createElement('iframe');
@@ -213,7 +213,8 @@
     $('#full-tab').hidden = !!typed;      /* a new tab cannot know the name, and it must not travel in a link */
     $('#full-tab').href = 'site/?look=' + state.look + '&biz=' + state.biz + '&mode=' + state.mode;
     dlg.showModal();
-    document.documentElement.classList.add('locked');
+    /* Safari loses the pinned walk when the page is locked, so from the walk the spot is kept and put back instead */
+    if (fromStreet) streetY = window.scrollY; else document.documentElement.classList.add('locked');
     if (!still.matches) inner.animate([{ transform: from(), opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)' });
   }
   var closing = false;
@@ -233,7 +234,7 @@
   $('#tap').addEventListener('click', openFull);
   $('#full-x').addEventListener('click', closeFull);
   dlg.addEventListener('cancel', function (e) { e.preventDefault(); closeFull(); });
-  dlg.addEventListener('close', function () { document.documentElement.classList.remove('locked'); });   /* the browser can force it shut: never leave the page scroll-locked */
+  dlg.addEventListener('close', function () { document.documentElement.classList.remove('locked'); if (fromStreet && Math.abs(window.scrollY - streetY) > 1) window.scrollTo(0, streetY); });   /* the browser can force it shut: never leave the page scroll-locked */
   dlg.addEventListener('click', function (e) { if (e.target === dlg) closeFull(); });
 
   /* background light follows the pointer and the scroll: it moves only when you do */

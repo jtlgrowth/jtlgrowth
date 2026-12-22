@@ -167,7 +167,8 @@
     var go = function () { paint(); if (sameLook && !renamed) return; window.scrollTo(0, 0); };
     if (!anim || still || !document.startViewTransition) { go(); return; }
     document.documentElement.setAttribute('data-anim', anim);
-    document.startViewTransition(go);
+    var v = document.startViewTransition(go), skip = function () {};      /* a newer change cuts the older one short: fine, not an error */
+    v.ready.catch(skip); v.finished.catch(skip);
   }
 
   window.addEventListener('message', function (e) {

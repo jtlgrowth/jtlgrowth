@@ -212,7 +212,7 @@ legend+*{clear:both}
 .foot a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;text-decoration:none}
 
 /* ---------- full preview ---------- */
-dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;padding:var(--space-5);background:transparent;color:var(--fg);overflow:hidden}
+dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;padding:var(--space-5);background:transparent;color:var(--fg);overflow:hidden;overscroll-behavior:contain}
 dialog:not([open]){display:none}
 dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
 .full-in{height:100%;display:flex;flex-direction:column;border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--border-strong);background:var(--surface)}
