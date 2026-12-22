@@ -100,3 +100,14 @@ html.walking #jtl-consent{visibility:hidden}      /* waits at the door: nothing 
   .st-picks span{padding:2px 10px}
 }
 @media (prefers-reduced-motion:reduce){.st-hint svg{animation:none}}
+
+@media (hover:hover){
+  .st-input:hover{box-shadow:0 0 0 2px var(--st-ink)}
+  .street .seg label:hover input:not(:checked)+span{color:var(--st-ink);background:rgba(18,18,18,.1)}
+  .st-go:hover{background:#2B2B2B}
+  .street p a:hover,.street a:not(.btn):hover{color:inherit;text-decoration-thickness:3px}
+  .st-x:hover{background:#3A3A3A}
+  .st-open:hover,.st-end .btn:hover,.st-picks button:hover span{background:var(--accent-hover)}
+  .st-quiet:hover{border-color:var(--fg)}
+  .st-dots button:hover i{background:#8A8A8A}
+}

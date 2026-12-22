@@ -260,3 +260,17 @@ html[data-anim=off] *,html[data-anim=off] *::before,html[data-anim=off] *::after
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* every control answers the pointer. Only where there is one: a tap must not leave a control lit */
+@media (hover:hover){
+  .btn-line:hover,.sw:hover,.look:hover input:not(:checked)+span,.full-bar button:hover{border-color:var(--fg)}
+  .seg label:hover input:not(:checked)+span,.seg button:not([aria-pressed=true]):hover{color:var(--fg);background:var(--surface-2)}
+  .look:hover b{color:var(--fg)}
+  .look:hover input:checked+span b{color:var(--accent-on)}
+  .tap:hover,.skip:hover{filter:brightness(1.3)}
+  .brand:hover{opacity:.8}
+  main p a:hover,footer a:hover,summary:hover,.full-bar a:hover,dialog a:hover{color:var(--fg);text-decoration-thickness:2px}
+  .tip [data-act]:hover,.tip .d-ask button:hover,.tip .d-btn:hover,.tip .d-wide:hover,.tip .d-small:hover{filter:brightness(1.25)}
+  .tip .d-card:hover,.tip .d-icon:hover,.tip .d-x:hover,.tip .d-like:hover,.tip .d-photo:hover{filter:brightness(.94)}
+}
+.seg label:active span,.look:active span,.st-x:active,.st-picks button:active span,.st-dots button:active i{transform:scale(.95)}
