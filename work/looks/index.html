@@ -1,0 +1,175 @@
+<!doctype html>
+<!-- template: 03-keynote "Launch Night" (jtl-redesign-2026-09-28) -->
+<!-- brief: ops/reports/jtl-showcase-2026-12-22/BRIEF.md -->
+<!--
+QUICK SETTINGS
+  colours, type, radius      -> :root tokens between PROJECT SETTINGS and END SETTINGS
+  booking link, call button  -> SETTINGS.content.bookHref, SETTINGS.content.cta
+  motion on/off              -> SETTINGS.behavior.animations
+  sample businesses, looks   -> site/site.js (BIZ, LOOKS) and site/site.css
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/assets/attribution.js"></script>
+<script src="/assets/tracking.js"></script>
+<title>Website looks you can try: JTL Growth</title>
+<meta name="description" content="One sample business, five website looks. Switch the business, the look, light or dark, phone or desktop, and compare it with a usual template page.">
+<link rel="canonical" href="https://jtlgrowth.com/work/looks/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#121212">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Website looks you can try: JTL Growth">
+<meta property="og:description" content="One sample business, five website looks. Switch them and see which one is yours.">
+<meta property="og:url" content="https://jtlgrowth.com/work/looks/">
+<meta property="og:image" content="https://jtlgrowth.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Expanded:wght@700;800&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap">
+<style>
+/* PROJECT SETTINGS */
+:root{
+  --bg:#121212; --surface:#1A1A1A; --surface-2:#242424; --fg:#ECECEC; --muted:#A8A8A8;
+  --border:rgba(252,252,252,.14); --border-strong:rgba(252,252,252,.34);
+  --accent:#FCFCFC; --accent-on:#121212; --accent-hover:#E2E2E2;
+  --success:#FCFCFC; --warn:#E5B94A; --danger:#E5484D;
+  --font-display:'Archivo Expanded','Archivo',ui-sans-serif,system-ui,sans-serif;
+  --font-body:'Archivo',ui-sans-serif,system-ui,sans-serif;
+  --font-serif:'Fraunces',Georgia,serif;
+  --font-mono:ui-monospace,Menlo,monospace;
+  --text-xs:.8125rem; --text-sm:.9375rem; --text-base:1rem; --text-lg:1.125rem; --text-xl:1.5rem; --text-2xl:2rem; --text-3xl:clamp(1.75rem,3.2vw,3rem); --text-4xl:clamp(1.75rem,2.6vw,2.5rem);
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px; --space-9:96px; --space-10:128px; --space-11:160px; --space-12:192px;
+  --section-y-desktop:96px; --section-y-tablet:64px; --section-y-phone:48px;
+  --container-max:1720px; --nav-h:56px;
+  --radius-sm:8px; --radius-md:14px; --radius-lg:24px; --radius-pill:999px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+/* END SETTINGS */
+</style>
+<link rel="stylesheet" href="showcase.css">
+<script>
+const SETTINGS = {"brand": {"name": "JTL Growth", "logo": "/assets/favicon.svg"}, "content": {"cta": "Book a free 30-min call", "bookHref": "https://book.jtlgrowth.com/"}, "behavior": {"animations": true}, "integration": {"analyticsId": ""}};
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="/" aria-label="JTL Growth home"><svg viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg><span>JTL Growth</span></a>
+  <nav class="nav-links" aria-label="Pages"><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/" aria-current="page">Work</a><a href="/blog/">Blog</a></nav>
+  <a class="btn btn-line nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener" data-setting="content.bookHref" data-attr="href">Book a call</a>
+</header>
+
+<main id="main">
+  <section class="play" aria-labelledby="play-h">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="play-head">
+      <h1 id="play-h">Try a look on <em>before we build it.</em></h1>
+      <p>One sample business, five website looks. The same words, a different design each time.</p>
+    </div>
+
+    <div class="stage-col">
+      <div class="stage" id="stage">
+        <div class="device" id="device">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span id="url">marias-bakery.sample</span></div>
+          <div class="screen" id="screen">
+            <iframe id="after" title="Sample website preview"></iframe>
+            <div class="cmp" id="cmp" hidden>
+              <span class="cmp-tag cmp-l">Before</span><span class="cmp-tag cmp-r">After</span>
+              <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Before and after divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg></span></div>
+            </div>
+            <button type="button" class="tap" id="tap" aria-label="Open the full preview"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg>Tap to open</span></button>
+          </div>
+        </div>
+      </div>
+      <p class="caption" role="status"><svg class="ok" id="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="caption">Poster look for Maria's Bakery</span><span class="tag">Sample design</span></p>
+    </div>
+
+    <form class="panel" id="panel" aria-label="Change the sample website" onsubmit="return false">
+      <fieldset class="looks"><legend>Look</legend>
+        <div class="strip" id="strip"><div class="track" id="track">
+          <label class="look"><input type="radio" name="look" value="poster" checked><span><img data-thumb="poster" src="img/t-bakery-poster.webp" alt="" width="200" height="260"><b>Poster</b></span></label>
+          <label class="look"><input type="radio" name="look" value="index"><span><img data-thumb="index" src="img/t-bakery-index.webp" alt="" width="200" height="260"><b>Index</b></span></label>
+          <label class="look"><input type="radio" name="look" value="quiet"><span><img data-thumb="quiet" src="img/t-bakery-quiet.webp" alt="" width="200" height="260"><b>Quiet</b></span></label>
+          <label class="look"><input type="radio" name="look" value="catalogue"><span><img data-thumb="catalogue" src="img/t-bakery-catalogue.webp" alt="" width="200" height="260"><b>Catalogue</b></span></label>
+          <label class="look"><input type="radio" name="look" value="friendly"><span><img data-thumb="friendly" src="img/t-bakery-friendly.webp" alt="" width="200" height="260"><b>Friendly</b></span></label>
+        </div></div>
+      </fieldset>
+      <fieldset><legend>Business</legend>
+        <div class="seg seg3">
+          <label><input type="radio" name="biz" value="bakery" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 18H4.774a1.5 1.5 0 0 1-1.352-.97 11 11 0 0 1 .132-6.487"/><path d="M18 10.2V4.774a1.5 1.5 0 0 0-.97-1.352 11 11 0 0 0-6.486.132"/><path d="M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42"/><path d="M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14"/><path d="M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676"/></svg>Bakery</span></label>
+          <label><input type="radio" name="biz" value="dental"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 10V9"/><path d="M16.472 15a6 6 0 0 1-8.943 0"/><path d="M9 10V9"/><circle cx="12" cy="12" r="10"/></svg>Dental</span></label>
+          <label><input type="radio" name="biz" value="aircon"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>Aircon</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="screenset"><legend>Screen</legend>
+        <div class="seg seg2">
+          <label><input type="radio" name="screen" value="desktop" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>Desktop</span></label>
+          <label><input type="radio" name="screen" value="phone"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>Phone</span></label>
+        </div>
+      </fieldset>
+      <div class="switches">
+        <button type="button" class="sw" id="dark" role="switch" aria-checked="false">
+          <span class="ico" aria-hidden="true"><svg class="i-a" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="i-b" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>
+          Dark</button>
+        <button type="button" class="sw" id="compare" role="switch" aria-checked="false">
+          <span class="ico" aria-hidden="true"><svg class="i-a" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg><svg class="i-b" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+          Before / after</button>
+      </div>
+      <button type="button" class="btn btn-solid full-btn" id="open">Open full preview</button>
+    </form>
+  </section>
+
+  <section class="tips" aria-labelledby="tips-h">
+    <div class="wrap">
+      <h2 id="tips-h">Nine small things that make a site <em>feel good.</em></h2>
+      <p class="lead">Switch each one between before and after, then tap the demo. The controls above use all nine.</p>
+      <div class="grid" id="tips"></div>
+      <p class="credit">The list of tips is from <a href="https://www.instagram.com/theecommguy/" target="_blank" rel="noopener">theecommguy on Instagram</a>. The demos and the words are ours. One more rule from the same video that we follow: the more often something is used, the less it should move.</p>
+    </div>
+  </section>
+
+  <section class="real" aria-labelledby="real-h">
+    <div class="wrap">
+      <h2 id="real-h">The ones that are <em>real.</em></h2>
+      <p class="lead">Above are sample designs for made-up businesses. These are built and live.</p>
+      <ul class="cards">
+        <li><a href="/work/fwib/"><img src="img/real-fwib.webp" alt="The Filipina Women in Business home page" width="720" height="450" loading="lazy"><span class="solid">Live build</span><h3>FWIB</h3><p>Community platform for Filipina founders.</p><b>Read the case study</b></a></li>
+        <li><a href="/work/jtl-growth/"><img src="img/real-jtl.webp" alt="The JTL Growth home page" width="720" height="450" loading="lazy"><span class="solid">Our own</span><h3>JTL Growth</h3><p>This site. Hand-coded, no page builder.</p><b>Read the case study</b></a></li>
+        <li><a href="/work/avas-night-shift/"><img src="img/real-avas.webp" alt="The AVAS home page" width="720" height="450" loading="lazy"><span class="solid">Sister agency</span><h3>AVAS Night Shift</h3><p>Six-page brand site. No template.</p><b>Read the case study</b></a></li>
+        <li><a href="/work/robots-and-coffee/"><img src="img/real-rnc.webp" alt="The Robots and Coffee workshop page" width="720" height="450" loading="lazy"><span class="solid">Live build</span><h3>Robots &amp; Coffee</h3><p>A workshop page told in scroll scenes.</p><b>Read the case study</b></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <div class="wrap">
+      <h2 id="close-h">Like one of these? <em>We build yours.</em></h2>
+      <p class="lead">Tell us on the call which one you picked: <b id="picked">Poster, for a bakery</b>.</p>
+      <a class="btn btn-solid btn-big" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener" data-setting="content.bookHref" data-attr="href"><span data-setting="content.cta">Book a free 30-min call</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>&copy; 2026 JTL Growth · Metro Manila, PH · DTI BN 8378934</p>
+  <nav aria-label="Footer"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/privacy/#cookies">Cookies</a><a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a></nav>
+</footer>
+
+<dialog id="full" aria-labelledby="full-h">
+  <div class="full-in" id="full-in">
+    <div class="full-bar">
+      <p id="full-h">Sample design</p>
+      <a id="full-tab" href="site/" target="_blank" rel="noopener">New tab<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      <button type="button" id="full-x" aria-label="Close preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="full-body" id="full-body"></div>
+  </div>
+</dialog>
+
+<script src="showcase.js"></script>
+<script src="/assets/visit.js" defer></script>
+</body>
+</html>
