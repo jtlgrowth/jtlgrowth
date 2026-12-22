@@ -92,11 +92,6 @@
     }
     var none = texture(null);
 
-    /* decoded off the main thread where the browser can, so a shop arriving never stops the walk */
-    function image(url) {
-      if (!window.createImageBitmap) return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = url; });
-      return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.blob(); }).then(function (b) { return createImageBitmap(b); });
-    }
     function load(look) {
       if (A[look]) return A[look];
       var f = base + look + '-' + variant;
@@ -294,5 +289,10 @@
       destroy: function () { dead = true; var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
     };
   }
-  window.JTLStreet = { create: create, LOOKS: LOOKS, SKY: SKY };
+  /* decoded off the main thread where the browser can, so a shop arriving never stops the walk */
+  function image(url) {
+    if (!window.createImageBitmap) return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = url; });
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.blob(); }).then(function (b) { return createImageBitmap(b); });
+  }
+  window.JTLStreet = { create: create, image: image, LOOKS: LOOKS, SKY: SKY };
 })();

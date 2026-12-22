@@ -55,6 +55,7 @@ html.walking #jtl-consent{visibility:hidden}      /* waits at the door: nothing 
 .st-hint svg{animation:st-nod 1.8s ease-in-out infinite}
 @keyframes st-nod{50%{transform:translateY(4px)}}
 .st-end{position:absolute;inset:0;color:var(--fg);animation:st-in .7s both}
+.st-end p{text-wrap:balance}
 .st-picks button{position:absolute;display:flex;align-items:flex-end;justify-content:center;border-radius:var(--radius-md)}
 .st-picks span{position:absolute;top:100%;margin-top:4px;padding:4px 14px;border-radius:var(--radius-pill);background:var(--accent);color:var(--accent-on);font-weight:700;white-space:nowrap}
 .st-ask{position:absolute;left:0;right:0;bottom:20px;display:flex;align-items:center;justify-content:center;gap:12px 32px;padding:0 16px}

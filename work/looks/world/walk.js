@@ -25,7 +25,7 @@
   function photo(b) {
     if (photos[b]) return photos[b];
     var set = {};
-    return (photos[b] = Promise.all(['hero', 1, 2, 3, 4].map(function (n) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { set[n] = i; ok(); }; i.onerror = no; i.src = 'img/' + b + '-' + n + '.webp'; }); })).then(function () { return set; }));
+    return (photos[b] = getTools().then(function () { return Promise.all(['hero', 1, 2, 3, 4].map(function (n) { return JTLStreet.image('img/' + b + '-' + n + '.webp').then(function (i) { set[n] = i; }); })); }).then(function () { return set; }));
   }
 
   /* ---------- load: first shop when the page is quiet, the rest once someone shows interest ---------- */
@@ -37,8 +37,8 @@
       tall = innerWidth < innerHeight;
       engine = JTLStreet.create(canvas, { base: 'world/shops/', variant: tall ? 'tall' : 'wide', small: small.matches, anyGpu: /[?&]anygpu/.test(location.search), lost: function () { fail(); } });
       if (!engine) throw new Error('no 3D here');
-      S = r[1]; usePhotos(); measure();
-      return engine.load('poster');
+      S = r[1]; measure();
+      return usePhotos().then(function () { return engine.load('poster'); }).then(breath);
     }).then(function () { dress('poster'); T = 0; engine.draw(0); box.setAttribute('data-gl', 'on'); setTimeout(function () { box.setAttribute('data-drawn', ''); }, 600); }).catch(function (e) { fail(); throw e; }));
   }
   function more() {
@@ -57,7 +57,12 @@
   }
   function fail() { failed = true; engine = null; box.removeAttribute('data-gl'); box.removeAttribute('data-drawn'); if (box.dataset.state === 'walk') calm(); }
 
-  function usePhotos() { Object.keys(S).forEach(function (n) { engine.setPhoto(n, S[n]); }); }
+  /* one picture to the graphics chip at a time, so typing never waits for all of them */
+  function breath() { return new Promise(function (ok) { setTimeout(ok, 20); }); }
+  function usePhotos() {
+    var mine = engine, set = S;
+    return Object.keys(set).reduce(function (p, n) { return p.then(breath).then(function () { if (engine === mine && S === set) mine.setPhoto(n, set[n]); }); }, Promise.resolve());
+  }
   function dress(l) {      /* put the name and the site on one shop */
     var j = engine.shop(l); if (!j) return;
     var g = j.planes.filter(function (p) { return p.kind === 'sign'; })[0], big = small.matches ? 1.0 : 1.25;
@@ -189,7 +194,7 @@
   input.addEventListener('focus', function () { if (!off()) more().catch(function () {}); }, { once: true });
   box.addEventListener('change', function (e) {
     if (e.target.name !== 'st-biz') return; biz = e.target.value; tell();
-    if (engine) photo(biz).then(function (s) { S = s; if (engine) { usePhotos(); redress(); } });
+    if (engine) photo(biz).then(function (s) { S = s; if (engine) usePhotos().then(redress); }).catch(function () {});      /* no photos: the words still change */
   });
   $('#st-open').addEventListener('click', function (e) { tell(LOOKS[Math.min(4, Math.max(0, shown))][0]); JTLShowcase.open(e); });
   $('#st-x').addEventListener('click', function () { leave($('#try')); $('#play-h').tabIndex = -1; $('#play-h').focus({ preventScroll: true }); });
@@ -212,7 +217,11 @@
   function has(k) { return k !== null && Object.prototype.hasOwnProperty.call(BIZ, k); }
   hero(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (box.dataset.state === 'idle') { hero(); if (engine) { measure(); wake(); } } });
   var idle = window.requestIdleCallback || function (f) { setTimeout(f, 600); };
-  function quiet() { if (off() || (navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')))) return; idle(function () { start3d().catch(function () {}); }); }
+  function quiet() { if (off() || (navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')))) return;
+    /* the first picture and the fonts are on screen first, then the 3D gets ready. Pressing "Walk in" never waits for this */
+    var go = function () { requestAnimationFrame(function () { setTimeout(function () { idle(function () { start3d().catch(function () {}); }); }, 900); }); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+  }
   if (document.readyState === 'complete') quiet(); else addEventListener('load', quiet);
   window.JTLWalk = { at: function () { return T; }, engine: function () { return engine; }, to: walkTo };
 })();
