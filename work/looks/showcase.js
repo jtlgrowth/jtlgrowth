@@ -228,6 +228,7 @@
   $('#tap').addEventListener('click', openFull);
   $('#full-x').addEventListener('click', closeFull);
   dlg.addEventListener('cancel', function (e) { e.preventDefault(); closeFull(); });
+  dlg.addEventListener('close', function () { document.documentElement.classList.remove('locked'); });   /* the browser can force it shut: never leave the page scroll-locked */
   dlg.addEventListener('click', function (e) { if (e.target === dlg) closeFull(); });
 
   /* background light follows the pointer and the scroll: it moves only when you do */
@@ -240,7 +241,7 @@
   apply();
   if (state.biz !== 'bakery') $$('[data-thumb]').forEach(function (i) { i.src = 'img/t-' + state.biz + '-' + i.getAttribute('data-thumb') + '.webp'; });
   room();
-  after.src = src(state);
+  after.src = src(state) + '&mini=1';   /* mini: its buttons stay out of the Tab order */
 
   /* ---------- nine tips, each with a before and an after ---------- */
   var ico = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
@@ -287,7 +288,7 @@
       html: '<button type="button" class="d-like" data-act aria-pressed="false">' + ico(HEART) + '<span>Like</span></button><output class="d-ms" aria-live="polite"></output>',
       act: function (card, b) {
         var t = performance.now(), on = b.getAttribute('aria-pressed') !== 'true', out = $('.d-ms', card);
-        var show = function () { b.setAttribute('aria-pressed', String(on)); b.classList.remove('wait'); requestAnimationFrame(function () { out.textContent = 'Answered in ' + Math.round(performance.now() - t) + ' ms'; }); };
+        var show = function () { b.setAttribute('aria-pressed', String(on)); b.classList.remove('wait'); requestAnimationFrame(function () { requestAnimationFrame(function () { out.textContent = 'Answered in ' + Math.max(1, Math.round(performance.now() - t)) + ' ms'; }); }); };   /* up to the painted frame */
         if (card.dataset.mode === 'before') { b.classList.add('wait'); out.textContent = 'Waiting for the server'; later(b, 1200, show); } else show();
       } }
   ];
@@ -298,11 +299,16 @@
     card.innerHTML = '<h3>' + tip.h + '</h3><p>' + tip.p + '</p><div class="demo">' + tip.html + '</div>' +
       '<div class="seg seg2 ba" role="group" aria-label="' + tip.h + ': version"><button type="button" aria-pressed="false" data-v="before">Before</button><button type="button" aria-pressed="true" data-v="after">After</button></div>';
     host.appendChild(card);
-    $$('[data-act]', card).forEach(function (b) { b.addEventListener('click', function () { tip.act(card, b); }); });
-    if (tip.wire) tip.wire(card);
+    var mount = function () {
+      $$('[data-act]', card).forEach(function (b) { b.addEventListener('click', function () { tip.act(card, b); }); });
+      if (tip.wire) tip.wire(card);
+    };
+    mount();
     $$('[data-v]', card).forEach(function (v) {
       v.addEventListener('click', function () {
+        if (card.dataset.mode === v.dataset.v) return;
         card.dataset.mode = v.dataset.v;
+        card.classList.remove('open'); $('.demo', card).innerHTML = tip.html; mount();   /* each version starts clean */
         $$('[data-v]', card).forEach(function (o) { o.setAttribute('aria-pressed', String(o === v)); });
       });
     });

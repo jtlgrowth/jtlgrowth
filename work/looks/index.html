@@ -7,6 +7,8 @@ QUICK SETTINGS
   booking link, call button  -> SETTINGS.content.bookHref, SETTINGS.content.cta
   motion on/off              -> SETTINGS.behavior.animations
   sample businesses, looks   -> site/site.js (BIZ, LOOKS) and site/site.css
+settings: host-ok=book.jtlgrowth.com
+settings: budget=20 (shadows, hairlines and the grey demo blocks, used once each)
 -->
 <html lang="en">
 <head>
@@ -46,6 +48,7 @@ QUICK SETTINGS
   --container-max:1720px; --nav-h:56px;
   --radius-sm:8px; --radius-md:14px; --radius-lg:24px; --radius-pill:999px;
   --ease:cubic-bezier(.2,.7,.2,1);
+  --demo-bg:#F1F1EF; --demo-card:#FFFFFF; --demo-ink:#141414; --demo-mute:#555555; --chip:#111111;
 }
 /* END SETTINGS */
 </style>
@@ -59,7 +62,7 @@ const SETTINGS = {"brand": {"name": "JTL Growth", "logo": "/assets/favicon.svg"}
 <header class="nav">
   <a class="brand" href="/" aria-label="JTL Growth home"><svg viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg><span>JTL Growth</span></a>
   <nav class="nav-links" aria-label="Pages"><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/" aria-current="page">Work</a><a href="/blog/">Blog</a></nav>
-  <a class="btn btn-line nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener" data-setting="content.bookHref" data-attr="href">Book a call</a>
+  <a class="btn btn-line nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener" data-setting="content.bookHref" data-attr="href">Book a free 30-min call</a>
 </header>
 
 <main id="main">

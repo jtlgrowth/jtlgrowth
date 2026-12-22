@@ -261,3 +261,4 @@ html[data-mode=dark] .po-gem img{filter:brightness(.62)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   button:active{transform:none}
 }
+html[data-anim=off] *,html[data-anim=off] *::before,html[data-anim=off] *::after{animation:none!important;transition:none!important}

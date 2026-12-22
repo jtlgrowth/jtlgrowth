@@ -118,8 +118,10 @@
   };
 
   var root = document.getElementById('root'), toast = document.getElementById('toast');
+  if (typeof SETTINGS !== 'undefined' && !SETTINGS.behavior.animations) document.documentElement.setAttribute('data-anim', 'off');
   var q = new URLSearchParams(location.search);
   var embed = q.get('embed') === '1';
+  var mini = q.get('mini') === '1';
   var pick = function (v, set, d) { return Object.prototype.hasOwnProperty.call(set, v) ? v : d; };
   var state = { look: pick(q.get('look'), LOOKS, 'poster'), biz: pick(q.get('biz'), BIZ, 'bakery'), mode: q.get('mode') === 'dark' ? 'dark' : 'light' };
 
@@ -149,6 +151,7 @@
     document.documentElement.setAttribute('data-mode', state.look === 'before' ? 'light' : state.mode);
     document.documentElement.setAttribute('data-look', state.look);
     root.innerHTML = LOOKS[state.look](b, state.biz);
+    if (mini) Array.prototype.forEach.call(root.querySelectorAll('button,a'), function (el) { el.tabIndex = -1; });
     document.title = 'Sample design: ' + b.name + ', ' + state.look + ' look';
     fit();
     var back = document.getElementById('ribbon-back');
