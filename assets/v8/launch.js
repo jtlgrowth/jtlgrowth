@@ -86,7 +86,7 @@
   });
 
   /* ---------- reveal once (rises into place, never returns) ---------- */
-  const rv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: 0.12 });
+  const rv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px 18% 0px' });
   $$('[data-reveal]').forEach((el) => (rm ? el.classList.add('in') : rv.observe(el)));
 
   /* ---------- frame sequences on canvas (cover fit, nearest loaded frame) ---------- */

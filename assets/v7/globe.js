@@ -107,7 +107,7 @@
     });
     /* v8.1: the "Running in <city>" caption and the Caloocan clock line are gone (Owner, 2026-09-07:
        they collided with the panel nav). The pills name the cities now; the counter stays. */
-    var booted = false, visible = false, timer = 0;
+    var booted = false, visible = false, timer = 0, api = null;
     var state = { phi: 0, theta: 0.25, c: 0, live: [], last: VISITOR };
     var slot = 0, holdUntil = 0;
     var AMBIENT = ['Caloocan', 'Taguig'].concat(LINE);
@@ -287,7 +287,7 @@
       function placePins(ph) {
         pins.forEach(function (P) { var q = clip(P.v, 1, ph); place(P, q, clamp((q[2] + 0.02) / 0.16, 0, 1)); });
       }
-      createGlobe(canvas, {
+      api = createGlobe(canvas, {
         devicePixelRatio: 2, width: c * 2, height: c * 2, phi: 0, theta: theta, dark: dark ? 1 : 0,
         diffuse: dark ? 1.6 : 1.2, mapSamples: 16000, mapBrightness: dark ? 6 : 1.2,
         baseColor: dark ? [0.2, 0.2, 0.2] : [1, 1, 1], markerColor: dark ? [0.886, 0.886, 0.886] : [0.094, 0.094, 0.094],
@@ -312,6 +312,7 @@
         }
       });
       canvas.classList.add('on');
+      if (!visible && api && api.toggle) api.toggle(false);
       function down(e) { dragging = true; canvas.classList.add('dragging'); last = e.clientX; samples = []; vel = 0; }
       function move(e) { if (!dragging) return; var dx = e.clientX - last; last = e.clientX; phi += dx / c * Math.PI; samples.push({ t: performance.now(), dx: dx }); }
       function up() {
@@ -319,15 +320,18 @@
         var now = performance.now(), rec = samples.filter(function (s) { return now - s.t < 100; });
         vel = clamp(rec.reduce(function (a, s) { return a + s.dx; }, 0) / c * 0.06, -0.08, 0.08);
       }
-      canvas.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up);
+      canvas.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
       addEventListener('resize', function () { c = size(); fitArcCanvas(); });
       timer = setTimeout(ambient, 500);
       el.__globe = { state: state, project: project, land: land, arcs: arcs, pins: pins, mode: mode, getPhi: function () { return phi; }, setPhi: function (v) { phi = v; vel = 0; nightAt = 0; } };
     }
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { visible = e.isIntersecting; if (visible) boot(); });
-    }, { threshold: 0.15 });
+      es.forEach(function (e) { visible = e.isIntersecting; if (visible) boot(); if (api && api.toggle) api.toggle(visible); });
+    }, { rootMargin: '10% 0px' });
     io.observe(el);
+    /* the build costs one long frame: spend it while the visitor reads the first screen, not in the middle of a scroll */
+    var early = function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(boot, { timeout: 4000 }); else boot(); }, 6500); };
+    if (document.readyState === 'complete') early(); else addEventListener('load', early);
   }
 
   window.JTLGlobe = { CITY: CITY, HUB: HUB, REACH: REACH, VISITOR: VISITOR, sun: sun, vec: vec, init: globe };

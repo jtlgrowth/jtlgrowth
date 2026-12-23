@@ -1,9 +1,11 @@
-<!DOCTYPE html>
-<html lang="en" data-hdr="A">
+<!doctype html>
+<!-- template: "Launch Night" (assets/v8), Home composition 2026-12-24 (Owner pick A). Replaces the sideways panel deck:
+     the page scrolls with the browser, nothing is pinned. Older versions live in git history. -->
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- intro (2026-11-03, Owner pick A "Draw", replaces the v10 film preloader): styled at the first paint -->
+<!-- intro (2026-11-03, Owner pick A "Draw"): styled at the first paint -->
 <style>
 /* Draw intro (Owner pick A, 2026-11-03). The lockup is the nav logo drawn --s times bigger, so the
    flight into the nav lands pixel for pixel. Brand tokens on #boot; source HQ ops/runs/intro-ref-2026-11-03/ship. */
@@ -25,38 +27,11 @@
 #boot{--bd-bg:#111;--bd-mark:#E2E2E2;--bd-word:#E2E2E2;--bd-tag:#9a9a9a;--mw:46.203125px;--mh:22px;--s:3}
 #boot .bd-word{font:700 30px/1 'Archivo Expanded',Archivo,sans-serif;letter-spacing:.06em;margin-left:26px}
 @media (max-width:600px){#boot{--s:2}#boot .bd-word{font-size:19px;margin-left:16px}}
-html.bd-on a.logo .lmark{visibility:hidden}
+html.bd-on a.brand .mark{visibility:hidden}
 </style>
-<!-- template: v2-mono (own, 2026-07-23) + v3.1 grafts + v4 "clean filmstrip"
-     2026-08-20 (Owner directive, Saturday presentation): 8 panels -> 3
-     (Hero / Proof / Contact), light with one dark accent panel. v4.1 quiet-hero
-     pass (Owner review): floaters + crystal removed, hero = bare centered type
-     with slow gradient drift, greetpill = top-attached half-pill readout,
-     visible MENU dropdown replaces the hidden ⌘K affordance (palette still
-     works for keyboard users), MS Clarity loader in tracking.js. WCAG 2.2 AA
-     held (reduced-motion = vertical fallback). History: git + drafts/. -->
-<!-- v5 (2026-08-20, Owner directive): v31-light draft absorbed — ladder pyramid
-     panel (02 WHAT WE BUILD), dark mode toggle, mind-atlas background canvas.
-     Draft's blue system discarded; everything recolored to the mono register.
-     drafts/v31-light.html deleted after absorb (git history keeps it). -->
-<!-- v6 (2026-08-20, Owner directive, sahni.ai as the structural reference):
-     home cut to 3 panels — Hero / About Me / Contact. The four-tier ladder moved
-     to /services/ (with the Mind Atlas as a fixed WebGL background) and the
-     laptop proof gallery to /work/; /products/ and /workshop/ are new. Nav is now
-     a visible inline row (SERVICES · PRODUCTS · WORKSHOP · WORK) with the MENU
-     dropdown kept for the long tail. Hero stats strip removed. The [ NN / LABEL ]
-     bracket chip is retired site-wide — .eyebrow is its plain replacement.
-     Subpages extract from _template/page-v6.html. -->
-<!-- Tracking: GA4 + consent default + conversion events. See deliverables/tracking/ -->
+<!-- Tracking: GA4 + consent default + conversion events -->
 <script src="/assets/attribution.js"></script>
 <script src="/assets/tracking.js"></script>
-<script>
-/* theme boot — pre-paint, no flash */
-(function(){try{var t=localStorage.getItem('jtl-theme');
-if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
-</script>
-
 <title>JTL Growth · We build apps, websites and systems that grow businesses · Philippines</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="theme-color" content="#121212">
@@ -159,367 +134,44 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 <meta name="twitter:title" content="JTL Growth · Apps, websites and growth systems">
 <meta name="twitter:description" content="You name the outcome, we quote the build.">
 <meta name="twitter:image" content="https://jtlgrowth.com/og-image.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Expanded:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,650;1,9..144,650&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does JTL Growth build?", "acceptedAnswer": {"@type": "Answer", "text": "Apps, websites and growth systems, including CRM automation and AI agents."}}, {"@type": "Question", "name": "Can you build a website for a new business?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tell us what your business does and we quote the site in writing."}}, {"@type": "Question", "name": "How much does a website cost?", "acceptedAnswer": {"@type": "Answer", "text": "There is no flat price. Each website is quoted in writing within two business days, no call needed."}}, {"@type": "Question", "name": "Who writes the words on the website?", "acceptedAnswer": {"@type": "Answer", "text": "We do, as part of the build. The copy is written around your offer, not around a template."}}, {"@type": "Question", "name": "Do you work with businesses outside the Philippines?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We are in Metro Manila and serve the PH, the US, Europe and Australia."}}]}</script>
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fraunces-italic-650.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<script>document.documentElement.classList.add('js')</script>
 <style>
+/* PROJECT SETTINGS */
 :root{
-  /* v2.2 (2026-07-23): brown removed entirely. --wood/--wood-warm still carry every
-     accent touchpoint in the file (h1 accent, cta hover, dots, kicker brackets,
-     stats, tags) but are now neutral black/silver/gray, no warm hues anywhere */
-  --cement:#E2E2E2;      /* white cement base */
-  --cement-deep:#D5D5D5;
-  --navy:#181818;        /* ink: dark surfaces + text on light */
-  --navy-deep:#121212;
-  --blue:#575757;        /* satin: kickers, support accents on light */
-  --blue-soft:#9E9E9E;   /* mist: text accents on dark */
-  --wood:#1A1A1A;        /* mono accent: near-black */
-  --wood-deep:#0D0D0D;   /* mono accent deep: gradient stop, deep panel tint */
-  --wood-warm:#B9B9B9;   /* silver accent: rare thread, dark-context accents, hover glow */
-  --ink:#121212;
-  --gray:#616161;   /* v4 a11y: was #838383 (3.2:1 on cement) -> 4.9:1 AA */
-  --gray-light:#AFAFAF;
-  --line:rgba(24,24,24,.14);
-  --brown-glow:rgba(255,255,255,.06);
-  /* v5 ladder ramp — grayscale, no hue (draft's blue ramp discarded) */
-  --t1:#C9C9C9; --t2:#969696; --t3:#616161; --t4:#181818;
-  /* v5 panel grounds — the JS bg morph reads these (theme-aware) */
-  --bg-hero:#E2E2E2; --bg-about:#DBDBDB; --bg-globe:#101010; --bg-contact:#E2E2E2;
+  --ink:#121212; --ink-2:#181818; --ink-3:#232323; --cement:#E2E2E2; --white:#FCFCFC; --paper:#F4F4F4;
+  --grey-1:#A3A3A3; --grey-2:#7A7A7A; --grey-3:#4E4E4E; --silver-2:#8C8C8C;
+  --alu-1:#DADADA; --alu-2:#BEBEBE; --alu-3:#8F8F8F; --alu-4:#5C5C5C; --ti-1:#6E6E6E; --ti-2:#3A3A3A;
+  --bezel:#0B0B0B; --bezel-edge:#2B2B2B; --cam:#1E1E1E; --screen-off:#050505; --island:#030303;
+  --kb-top:#242424; --kb-body:#1A1A1A; --kb-edge:#3A3A3A; --key:#2A2A2A; --key-edge:#161616; --key-lit:#F6F6F6; --key-text:#9A9A9A;
+  --line:rgba(252,252,252,.12); --line-strong:rgba(252,252,252,.26); --glow:rgba(252,252,252,.5); --glare:rgba(255,255,255,.06);
+  --scrim:rgba(0,0,0,.62); --scrim-deep:rgba(0,0,0,.84); --scrim-soft:rgba(0,0,0,.38); --nav-bg:rgba(18,18,18,.9); --ghost-bg:rgba(18,18,18,.55); --ghost-hover:rgba(252,252,252,.08);
+  --floor-shadow:rgba(0,0,0,.72); --vignette:rgba(0,0,0,.85); --scrim-max:rgba(0,0,0,.9); --pill-bg:rgba(8,8,8,.82);
+  /* roles (venice-base names) */
+  --bg:var(--ink); --surface:var(--ink-2); --fg:var(--cement); --muted:var(--grey-1); --border:var(--line); --border-strong:var(--line-strong);
+  --accent:var(--white); --accent-on:var(--ink); --accent-hover:var(--cement);
+  --success:#7BC47F; --warn:#E5B94A; --danger:#E5484D;
+  --font-display:'Archivo',ui-sans-serif,system-ui,sans-serif;
+  --font-expanded:'Archivo Expanded','Archivo',ui-sans-serif,system-ui,sans-serif;
+  --font-body:'Archivo',ui-sans-serif,system-ui,sans-serif;
+  --font-serif:'Fraunces',Georgia,serif;
+  --font-mono:'Space Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --t-mega:clamp(52px,10.4vw,188px); --t-super:clamp(44px,7vw,124px); --t-h2:clamp(32px,4.2vw,68px); --t-h3:clamp(22px,2vw,32px); --t-lead:clamp(20px,1.9vw,30px); --t-body:19px; --t-label:12px;
+  --radius-sm:8px; --radius-md:14px; --radius-lg:28px; --radius-pill:999px;
+  --container-max:1380px; --gutter:16px; --nav-h:52px;
+  --motion-fast:150ms; --motion-base:220ms; --ease:cubic-bezier(.2,.7,.2,1);
 }
-/* v5 dark register: same mono system, inverted. Dark-panel chrome (.on-dark,
-   menu panel, phone, boot, gift box) is constant-dark and stays literal. */
-[data-theme="dark"]{
-  --cement:#121212;
-  --cement-deep:#1A1A1A;
-  --navy:#E2E2E2;
-  --navy-deep:#EDEDED;
-  --blue:#9E9E9E;
-  --blue-soft:#8A8A8A;
-  --wood:#D5D5D5;
-  --wood-deep:#FFFFFF;
-  --ink:#E2E2E2;
-  --gray:#A6A6A6;
-  --gray-light:#5A5A5A;
-  --line:rgba(226,226,226,.15);
-  --t1:#2E2E2E; --t2:#555555; --t3:#8F8F8F; --t4:#E2E2E2;
-  --bg-hero:#121212; --bg-about:#171717; --bg-globe:#101010; --bg-contact:#121212;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;overflow:hidden;background:var(--cement)}
-body{font-family:'Archivo',sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased}
-::selection{background:var(--navy);color:var(--cement)}
-
-/* ---------- shell ---------- */
-#viewport{position:fixed;inset:0;overflow:hidden}
-#track{display:flex;height:100%;width:max-content;will-change:transform}
-.panel{width:100vw;height:100vh;flex:none;position:relative;display:flex;align-items:center;overflow:hidden}
-.inner{width:min(1380px,90vw);margin:0 auto;position:relative;z-index:2}
-
-/* ---------- type ---------- */
-h1,.h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:650;line-height:1.05;letter-spacing:-.01em}
-h1 .accent,.h1 .accent,h2 .accent{font-style:italic;color:inherit}
-h1,.h1{font-size:clamp(48px,6.6vw,104px)}
-h2{font-size:clamp(36px,4.8vw,72px)}
-.lead{font-size:clamp(16px,1.35vw,20px);line-height:1.6;color:var(--gray);max-width:52ch;font-weight:400}
-
-/* ---------- nav ---------- */
-header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:28px min(5vw,68px);mix-blend-mode:normal}
-.logo .lmark{height:22px;width:auto;display:inline-block;color:inherit}
-.logo{display:inline-flex;align-items:center;font-family:'Archivo Expanded',sans-serif;font-weight:700;font-size:17px;letter-spacing:.02em;color:var(--navy);text-decoration:none;transition:color .5s}
-.logo span{color:var(--wood)}
-.nav-cta{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cement);background:var(--navy);border:none;padding:13px 26px;cursor:pointer;transition:background .3s,color .5s;font-family:inherit;text-decoration:none}
-.nav-cta:hover{background:var(--wood)}
-header.on-dark .logo,header.on-dark .logo span{color:#E2E2E2}
-header.on-dark .nav-cta{background:#E2E2E2;color:#181818}
-/* ---- v4.1 visible MENU (Windows-friendly, replaces the hidden ⌘K affordance) ---- */
-.hdr-right{display:flex;align-items:center;gap:12px}
-.menu-wrap{position:relative}
-.menu-btn{display:inline-flex;align-items:center;gap:9px;font:700 11px 'Space Mono',monospace;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1px solid rgba(24,24,24,.35);color:var(--navy);padding:12px 18px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.menu-btn:hover,.menu-btn[aria-expanded="true"]{background:var(--navy);color:var(--cement);border-color:var(--navy)}
-.menu-btn .mcaret{font-size:9px;transition:transform .25s}
-.menu-btn[aria-expanded="true"] .mcaret{transform:rotate(180deg)}
-header.on-dark .menu-btn{color:#E2E2E2;border-color:rgba(226,226,226,.4)}
-header.on-dark .menu-btn:hover,header.on-dark .menu-btn[aria-expanded="true"]{background:#E2E2E2;color:#181818;border-color:#E2E2E2}
-/* v5 dark-theme chrome on light-token rules that hardcode ink rgba */
-[data-theme="dark"] .menu-btn{color:var(--navy);border-color:rgba(226,226,226,.4)}
-[data-theme="dark"] #dots button.active{border-color:rgba(226,226,226,.3)}
-[data-theme="dark"] .hub-chip{border-color:rgba(226,226,226,.3)}
-/* v5 theme toggle */
-.tgl{width:41px;height:41px;border:1px solid rgba(24,24,24,.35);background:transparent;color:var(--navy);cursor:pointer;display:inline-grid;place-items:center;transition:background .25s,color .25s,border-color .25s;padding:0}
-.tgl svg{width:16px;height:16px}
-.tgl:hover{background:var(--navy);color:var(--cement);border-color:var(--navy)}
-[data-theme="light"] .tgl .moon{display:none}
-[data-theme="dark"] .tgl .sun{display:none}
-[data-theme="dark"] .tgl{border-color:rgba(226,226,226,.4)}
-header.on-dark .tgl{color:#E2E2E2;border-color:rgba(226,226,226,.4)}
-header.on-dark .tgl:hover{background:#E2E2E2;color:#181818;border-color:#E2E2E2}
-.menu-panel{position:absolute;top:calc(100% + 10px);right:0;min-width:min(300px,86vw);background:#121212;border:1px solid rgba(226,226,226,.16);box-shadow:0 24px 64px rgba(0,0,0,.45);padding:10px;z-index:130}
-.menu-panel .mlabel{font:700 9px 'Space Mono',monospace;letter-spacing:.24em;text-transform:uppercase;color:#A3A3A3;padding:8px 12px 6px}
-.menu-panel a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:11px 12px;color:#D6D6D6;font:500 14px/1.3 'Archivo',sans-serif;text-decoration:none;transition:background .18s,color .18s}
-.menu-panel a:hover,.menu-panel a:focus-visible{background:rgba(226,226,226,.1);color:#FFF}
-.menu-panel .mk{font:700 9.5px 'Space Mono',monospace;letter-spacing:.14em;color:#9E9E9E}
-.mgroup + .mgroup{border-top:1px solid rgba(226,226,226,.14);margin-top:8px;padding-top:8px}
-
-/* ---------- dots + progress ---------- */
-#dots{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:8px;align-items:center}
-/* v4: named, clickable section markers (24px+ targets, WCAG 2.2 target-size) */
-#dots button{font:700 9.5px 'Space Mono',monospace;letter-spacing:.18em;text-transform:uppercase;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--gray);cursor:pointer;padding:8px 14px;transition:color .45s cubic-bezier(.6,0,.2,1),border-color .45s cubic-bezier(.6,0,.2,1);display:inline-flex;align-items:center;gap:8px}
-#dots button::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gray-light);transition:background .45s}
-#dots button.active{color:var(--navy);border-color:rgba(24,24,24,.25)}
-#dots button.active::before{background:var(--wood)}
-#dots.on-dark button{color:rgba(228,228,228,.72)}
-#dots.on-dark button::before{background:rgba(228,228,228,.3)}
-#dots.on-dark button.active{color:var(--cement);border-color:rgba(228,228,228,.35)}
-#dots.on-dark button.active::before{background:var(--cement)}
-#counter{position:fixed;bottom:30px;right:min(5vw,68px);z-index:50;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--gray);font-weight:400;transition:color .5s}
-#counter.on-dark{color:rgba(228,228,228,.65)}
-#hint{position:fixed;bottom:30px;left:min(5vw,68px);z-index:50;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gray);display:flex;align-items:center;gap:10px;transition:color .5s,opacity .8s}
-#hint.on-dark{color:rgba(228,228,228,.65)}
-#hint .arrow{display:inline-block;animation:nudge 2.2s ease-in-out infinite}
-@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
-
-/* ---------- gift copy box (stolen: copy-command) ---------- */
-.gift{margin-top:56px;max-width:430px;opacity:.85}
-.gift .glabel{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:400;margin-bottom:12px}
-.gift .box{display:flex;align-items:center;gap:10px;background:transparent;border:1px solid rgba(24,24,24,.3);border-radius:0;padding:11px 11px 11px 15px}
-.gift .cmd{font-family:'Space Mono',ui-monospace,monospace;color:var(--navy);font-size:12px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gift .cmd .d{color:var(--gray)}
-.gift .copy{display:flex;align-items:center;gap:6px;background:var(--wood);color:#EDEDED;border:0;border-radius:8px;padding:8px 12px;font:600 10.5px 'Archivo';letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.18s}
-.gift .copy:hover{background:var(--wood-warm);color:#161616}
-.gift .copy.done{color:#CBCBCB}
-
-/* ---------- reveals ---------- */
-.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.panel.in .rv,.rv.shown{opacity:1;transform:none}
-.panel.in .rv.d1{transition-delay:.08s}.panel.in .rv.d2{transition-delay:.18s}.panel.in .rv.d3{transition-delay:.28s}.panel.in .rv.d4{transition-delay:.4s}.panel.in .rv.d5{transition-delay:.52s}
-
-/* panel backgrounds are painted by the JS color morph on #viewport;
-   panels stay transparent on desktop, solid on mobile (media query below) */
-/* ================= P1 HERO ================= */
-#p1,#p1clone{background:transparent}
-#p1 .bignum,#p1clone .bignum{position:absolute;right:-2vw;bottom:-14vh;font-family:'Archivo Expanded',sans-serif;font-weight:700;font-size:46vh;color:transparent;-webkit-text-stroke:1px rgba(41,41,41,.10);user-select:none;z-index:1;line-height:1}
-#p1 .grid-lines,#p1clone .grid-lines{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:120px 120px;opacity:.35;mask-image:radial-gradient(ellipse at 50% 45%,black 20%,transparent 75%)}
-#p1 .hero-glow,#p1clone .hero-glow{position:absolute;inset:-6%;z-index:1;pointer-events:none;background:
-  radial-gradient(38% 34% at 22% 22%,rgba(255,255,255,.09),transparent 65%),
-  radial-gradient(34% 30% at 80% 62%,rgba(255,255,255,.07),transparent 65%),
-  radial-gradient(26% 24% at 60% 18%,rgba(24,24,24,.05),transparent 70%);
-  animation:heroDrift 26s ease-in-out infinite alternate;will-change:transform}
-@keyframes heroDrift{from{transform:translate3d(-1.5%,-1%,0) scale(1)}to{transform:translate3d(1.5%,1.2%,0) scale(1.05)}}
-.hero-center{text-align:center}
-.hero-center .lead{margin-left:auto;margin-right:auto}
-#p1 h1 .accent,#p1clone .h1 .accent{color:var(--wood)}
-#p1 h1 .thin,#p1clone .h1 .thin{color:var(--blue);font-weight:500}
-
-.split{display:grid;gap:clamp(24px,3.5vw,56px);align-items:center;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
-@media (max-width:960px){.split{grid-template-columns:1fr}}
-
-/* ================= v6.1 ABOUT: two founders, one panel. The proof card and the
-   small round portrait are gone (Owner: the face was on this panel three times).
-   The founder chips are now real tabs — click Gwen and the copy AND the portrait
-   swap to Gwen. ================= */
-#about{background:transparent}
-#about .split{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);align-items:center}
-#about h2{font-size:clamp(30px,3.6vw,54px);margin-top:8px}
-.about-copy .lead{margin-top:16px;max-width:52ch}
-.about-links{margin-top:clamp(20px,2.4vw,32px);justify-content:flex-start}
-
-/* v7 About, Owner pick C (2026-09-28): statement left, portrait bleeding off the right edge */
-#about .about-c{display:flex;align-items:center}
-.about-copy{width:min(48vw,720px);position:relative;z-index:2}
-#about .kick{font:700 11px 'Space Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
-#about h2{font-size:clamp(46px,4.9vw,84px);line-height:.98;max-width:12ch;margin-top:16px}
-.about-copy .lead{margin-top:28px;max-width:52ch}
-#about .sig{margin-top:28px;display:flex;gap:10px 26px;flex-wrap:wrap;font:700 11px 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
-#about .about-links{margin-top:34px;justify-content:flex-start}
-#about .lead a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-.pane:focus-visible{outline:2px solid var(--wood);outline-offset:8px}
-.about-face{position:absolute;top:0;right:0;bottom:0;width:44vw;z-index:1}
-.about-face a{display:block;position:absolute;inset:0}
-.about-face .face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.04);opacity:0;transition:opacity .5s cubic-bezier(.2,.7,.2,1)}
-.about-face .face.is-on{opacity:1}
-/* left edge melts into the page; a soft top band keeps the header controls readable over a dark photo */
-.about-face::after{content:"";position:absolute;inset:0 0 0 -2px;background:linear-gradient(90deg,var(--cement) 0,rgba(0,0,0,0) 22%),linear-gradient(180deg,color-mix(in srgb,var(--cement) 88%,transparent) 0,rgba(0,0,0,0) 130px);pointer-events:none}
-.who-next{position:absolute;right:min(5vw,68px);bottom:max(11vh,84px);z-index:3;display:flex;align-items:center;gap:12px;min-height:44px;border:0;cursor:pointer;background:rgba(18,18,18,.86);color:#E2E2E2;padding:8px 16px 8px 8px;font:700 11px 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;transition:background .3s}
-.who-next:hover{background:#121212}
-#about .hub-chip.solid{background:var(--navy);color:var(--cement);border-color:var(--navy)}
-.who-next:focus-visible{outline:2px solid #E2E2E2;outline-offset:3px}
-.who-next img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:top;filter:grayscale(1)}
-@media (prefers-reduced-motion:reduce){.about-face .face{transition:none}}
-@media (max-width:860px){
-  #about{flex-direction:column;align-items:stretch}
-  .about-face{position:relative;top:auto;right:auto;bottom:auto;width:100%;height:52vh;order:-1;margin-top:-84px}
-  .about-face::after{inset:0;background:linear-gradient(0deg,var(--cement) 0,rgba(0,0,0,0) 30%)}
-  .about-copy{width:100%}
-  #about h2{font-size:clamp(38px,10vw,52px)}
-  .who-next{position:relative;right:auto;bottom:auto;margin:22px 5vw 0 auto;align-self:flex-end}
-}
-
-/* ---- v6 visible primary nav (sahni.ai shape). MENU stays for the long tail;
-     this row hides at the mobile breakpoint where MENU takes over. ---- */
-.nav-row{display:flex;align-items:center;gap:clamp(14px,1.9vw,30px);margin-left:clamp(20px,3vw,52px);margin-right:auto}
-.nav-row a{font:700 11px 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .25s,opacity .25s;opacity:.72}
-.nav-row a:hover,.nav-row a:focus-visible{opacity:1;border-bottom-color:currentColor}
-header.on-dark .nav-row a{color:#E2E2E2}
-[data-theme="dark"] .nav-row a{color:var(--navy)}
-/* ================= v5 mind-atlas canvas: far background, under the panels ================= */
-#universe{position:absolute;inset:0;z-index:0;pointer-events:none}
-#track{position:relative;z-index:1}
-@media (max-width:860px), (prefers-reduced-motion: reduce){
-  #universe{display:none} /* vertical fallback: solid panel grounds, no field */
-}
-
-/* ================= P6 CONTACT ================= */
-#p5{background:transparent}
-#p5 .inner{text-align:left}
-#p5 h2{font-size:clamp(46px,6.6vw,104px)}
-.contact-row{display:flex;align-items:flex-end;justify-content:space-between;gap:6vw;flex-wrap:wrap}
-.cta-micro{margin-top:16px;font-size:12.5px;letter-spacing:.02em;color:var(--gray);max-width:44ch}
-.contact-side{font-size:13.5px;line-height:2;color:var(--gray);letter-spacing:.03em}
-.contact-side a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--wood-warm)}
-.footline{position:absolute;bottom:96px;left:0;right:0}
-.footline .inner{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
-.footline .inner{flex-wrap:wrap;gap:10px 32px;line-height:1.7}
-.footline .inner>span{min-width:0}
-.footline a{color:inherit;text-decoration:none;border-bottom:1px solid var(--wood-warm);transition:color .2s}
-.footline a:hover,.footline a:focus-visible{color:var(--navy);border-bottom-color:var(--navy)}
-
-/* ---------- vertical fallback: mobile AND prefers-reduced-motion (a11y) ----------
-   One shared static mode: native vertical scroll, no filmstrip hijack, no canvas
-   morph, no marquee. JS mobile() mirrors this exact condition. */
-@media (max-width:860px), (prefers-reduced-motion: reduce){
-  html,body{overflow:auto;height:auto}
-  header{background:#111;padding:14px 5vw}
-  header .logo,header .logo span,header.on-dark .logo,header.on-dark .logo span{color:#E2E2E2}
-  header .nav-cta,header.on-dark .nav-cta{background:#E2E2E2;color:#111;padding:10px 16px;font-size:11px}
-  .nav-row{display:none}
-  .menu-btn,header.on-dark .menu-btn{color:#E2E2E2;border-color:rgba(226,226,226,.5);padding:10px 14px;font-size:10px}
-  .tgl,header.on-dark .tgl{color:#E2E2E2;border-color:rgba(226,226,226,.5);width:37px;height:37px}
-  #greetpill{display:none!important} /* !important: the island rule is declared later and would win otherwise */
-  #p1 .hero-glow,#p1clone .hero-glow{animation:none}
-  #p1,#about,#p5{background:var(--cement)}
-  #globe{background:#101010}
-  #viewport{position:static;overflow:visible}
-  #track{display:block;width:100%;transform:none!important}
-  .panel-clone{display:none}
-  .panel{width:100%;height:auto;min-height:92svh;padding:84px 0 70px}
-  .panel .rv{opacity:1;transform:none}
-  #dots,#counter,#hint{display:none}
-  #p5{flex-direction:column;justify-content:center}
-  #p5>.inner{flex:none}
-  .footline{position:static;margin-top:70px;width:100%;flex:none}
-  .footline .inner{flex-direction:column;gap:14px;letter-spacing:.14em}
-  #p1 .bignum{font-size:24vh}
-  .hub-row{justify-content:center}
-}
-@media (max-width:860px){
-  .hub-chip{width:100%;justify-content:space-between}
-  .menu-panel{position:fixed;left:5vw;right:5vw;top:64px;min-width:0}
-}
-
-/* ---- v4 hub chips: buttons out to the landing pages ---- */
-.hub-row{display:flex;gap:14px;margin-top:48px;flex-wrap:wrap;justify-content:center}
-.hub-chip{display:inline-flex;align-items:center;gap:14px;border:1px solid rgba(24,24,24,.25);padding:15px 22px;text-decoration:none;color:var(--navy);font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:background .3s,color .3s,border-color .3s;will-change:transform}
-.hub-chip .arr{font-family:'Archivo',sans-serif;font-weight:400;transition:transform .3s}
-.hub-chip:hover{background:var(--navy);color:var(--cement);border-color:var(--navy)}
-.hub-chip:hover .arr{transform:translate(3px,-3px)}
-
-
-
-
-/* ---- finale split: big phone left, leak + gift right ---- */
-.cta-split{display:grid;grid-template-columns:auto 1fr;gap:clamp(48px,6vw,96px);align-items:center;max-width:1180px;margin:10px auto 0;text-align:left}
-.cta-copycol h2{font-size:clamp(44px,5.4vw,88px);margin:0 0 30px}
-.cta-copycol .gift{margin:0 0 34px;max-width:560px;opacity:1}
-.cta-copycol .glabel{text-align:left;margin-bottom:12px}
-.cta-copycol .gift .box{background:#141414;border:1px solid #3A3A3A;border-radius:13px;padding:13px 13px 13px 17px;box-shadow:0 14px 34px -18px rgba(0,0,0,.4)}
-.cta-copycol .gift .cmd{color:#E3E3E3}
-.cta-copycol .gift .cmd .d{color:#8A8A8A}
-.cta-copycol .gift .copy{background:#3A3A3A;color:#EDEDED}
-.cta-copycol .gift .copy:hover{background:#555}
-.cta-contact{font-size:14.5px;color:var(--gray);display:flex;flex-direction:column;gap:7px}
-.cta-contact a{color:var(--navy)}
-@media (max-width:860px){
-.cta-split{grid-template-columns:1fr;text-align:center;gap:34px}
-.cta-copycol{min-width:0;width:100%}
-.cta-copycol h2{font-size:clamp(38px,11vw,52px)}
-.cta-copycol .glabel{text-align:center}
-.cta-copycol .gift{max-width:100%}
-.cta-copycol .gift .box{max-width:100%}
-.cta-copycol .gift .cmd{min-width:0}
-.cta-contact{align-items:center}
-.phone-stage{margin-bottom:10px}
-.phone{width:min(78vw,300px)}
-}
-/* ---- finale phone: the CTA is a call (mouse-tilt 3D, ported from 3d-tilt-scroll-card) ---- */
-.phone-stage{perspective:1200px;display:flex;align-items:center;justify-content:center}
-.phone{display:block;width:min(64vw,380px);background:#0A0A0A;border:1px solid #2E2E2E;border-radius:38px;padding:14px;text-decoration:none;transform-style:preserve-3d;transition:transform .15s ease-out;box-shadow:0 44px 80px -34px rgba(0,0,0,.55);position:relative}
-.p-notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:86px;height:20px;background:#000;border-radius:12px;z-index:2}
-.p-screen{background:linear-gradient(175deg,#161616,#0C0C0C);border-radius:26px;padding:58px 28px 30px;text-align:center;min-height:470px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-.p-eyebrow{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(228,228,228,.68)}
-.p-avatar{width:96px;height:96px;border-radius:50%;overflow:hidden;border:1px solid rgba(228,228,228,.25);margin-top:6px}
-.p-avatar img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
-.p-name{font-family:'Archivo Expanded',sans-serif;font-weight:700;font-size:23px;color:#EDEAE6}
-.p-sub{font-size:12.5px;line-height:1.6;color:rgba(228,228,228,.55);max-width:30ch}
-.p-accept{margin-top:10px;background:#E2E2E2;color:#111;font:600 12px 'Archivo';letter-spacing:.06em;text-transform:uppercase;padding:14px 26px;border-radius:999px;transition:background .25s}
-.phone:hover .p-accept{background:#fff}
-.p-decline{font-size:10.5px;color:rgba(228,228,228,.62)}
-@media (max-width:860px){.phone-stage{margin:0 auto}}
-/* v5: short desktop viewports — shrink the phone + tighten so the footline
-   clears the hub chips (pre-existing v4 overlap at ~800px heights) */
-@media (min-width:861px) and (max-height:900px){
-  .phone{width:min(40vw,270px)}
-  .p-screen{min-height:380px;padding:42px 22px 22px;gap:9px}
-  .p-avatar{width:76px;height:76px}
-  .hub-row{margin-top:26px}
-  .cta-copycol h2{font-size:clamp(40px,4.6vw,72px);margin-bottom:22px}
-  .cta-copycol .gift{margin-bottom:24px}
-  .footline{bottom:84px}
-}
-/* ---- v2 DRAFT overrides (2026-07-23): centered finale ---- */
-#p5 .contact-row{flex-direction:column;align-items:center;justify-content:center;gap:40px}
-#p5 .contact-side{text-align:center}
-#p5 .cta-micro{margin-left:auto;margin-right:auto}
-/* ---- v4.1 half-pill greetpill: attached to the top edge (flat top, rounded
-   bottom), decorative readout — greeting at rest, section while scrolling,
-   stats rotate on hover. Not interactive. ---- */
-#greetpill{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:99;display:inline-flex;align-items:center;font:700 10px 'Space Mono',monospace;letter-spacing:.26em;padding:10px 30px 11px;background:#111;color:#EEE;border-radius:0 0 14px 14px;white-space:nowrap;text-transform:uppercase;box-shadow:0 12px 28px -14px rgba(0,0,0,.45);transition:background .3s;-webkit-user-select:none;user-select:none}
-#greetpill:hover{background:#000}
-[data-theme="dark"] #greetpill{border:1px solid rgba(226,226,226,.18);border-top:0}
-#greetpill .gp-txt{transition:opacity .22s;pointer-events:none}
-#greetpill.swap .gp-txt{opacity:0}
-.skip-link{position:fixed;top:-60px;left:16px;z-index:200;background:var(--navy);color:var(--cement);padding:12px 18px;font:600 12px 'Archivo',sans-serif;letter-spacing:.06em;text-decoration:none;transition:top .2s}
-.skip-link:focus-visible{top:12px}
-
-:focus-visible{outline:2px solid #8A8A8A;outline-offset:3px;border-radius:0}
-header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
+/* END SETTINGS */
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap">
-<link rel="stylesheet" href="assets/v7/home.css">
-<link rel="stylesheet" href="assets/v7/signature-hero.css">
-<style id="v7-glue">
-/* v7 glue: panels stay transparent on desktop so the viewport morph shows through; static mode paints them */
-#globe{background:transparent}
-@media (max-width:860px), (prefers-reduced-motion: reduce){#globe{background:#101010}}
-</style>
-<script src="/assets/visit.js" defer></script><style id="tap-targets">/* 44x44 tap floor on phones (WCAG 2.5.8, Apple HIG). Layout kept: small text links grow their hit box with padding and give it back with negative margin. 2026-11-14 */
-@media (max-width:900px){
-  .skip-link{min-height:44px;display:inline-flex;align-items:center}
-  .logo{min-width:44px;padding-block:11px;margin-block:-11px}
-  .tgl,header.on-dark .tgl{width:44px;height:44px}
-  .menu-btn,header.on-dark .menu-btn{min-height:44px}
-  header .nav-cta,header.on-dark .nav-cta{min-height:44px;display:inline-flex;align-items:center}
-  .sg .sg-alt{display:inline-flex;align-items:center;min-height:44px;padding-block:0;border-bottom:0;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:6px}
-  .gift .copy{min-height:44px;min-width:44px}
-  .cta-contact a{display:inline-block;padding-block:14px;margin-block:-14px}
-  .footline .inner>span:has(a){line-height:44px}
-  .footline a{display:inline-block;min-width:44px;text-align:center;border-bottom:0;text-decoration:underline;text-decoration-color:var(--wood-warm);text-underline-offset:3px}
-}
-</style>
+<link rel="stylesheet" href="/assets/v8/launch.css">
+<link rel="stylesheet" href="/assets/v8/home.css">
+<script src="/assets/visit.js" defer></script>
 </head>
 <body>
-<!-- intro (2026-11-03, Owner pick A "Draw"): static markup + inline script so the curtain is in the first paint.
-     Contract kept from v8-v10: #boot, sessionStorage jtlboot, .off, node removed 700 ms later, Esc skips, reduced motion skips. -->
-<div id="boot" data-key="jtlboot" data-nav="a.logo" data-draw="stroke" data-fade="1" data-step="40" aria-hidden="true"><div class="bd-cur"></div><div class="bd-stage"><div class="bd-box"><div class="bd-row"><div class="bd-lk"><svg viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5" stroke-linecap="butt"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg></div><div class="bd-word"><i>J</i><i>T</i><i>L</i><i>&nbsp;</i><i>G</i><i>R</i><i>O</i><i>W</i><i>T</i><i>H</i></div></div><p class="bd-tag">Growth, engineered.</p></div></div></div>
+<div id="boot" data-key="jtlboot" data-nav="a.brand" data-draw="stroke" data-fade="1" data-step="40" aria-hidden="true"><div class="bd-cur"></div><div class="bd-stage"><div class="bd-box"><div class="bd-row"><div class="bd-lk"><svg viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5" stroke-linecap="butt"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg></div><div class="bd-word"><i>J</i><i>T</i><i>L</i><i>&nbsp;</i><i>G</i><i>R</i><i>O</i><i>W</i><i>T</i><i>H</i></div></div><p class="bd-tag">Growth, engineered.</p></div></div></div>
 <script>
 /* Draw intro (Owner pick A, 2026-11-03): the mark is drawn, the wordmark rises letter by letter, the
    tagline settles, then the lockup flies into the nav logo while the curtain lifts like a blind.
@@ -584,34 +236,15 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
   window.BOOTDRAW = { finish: finish, land: land };
 })();
 </script>
-
-<a class="skip-link" href="#p5">Skip to contact</a>
-<div id="greetpill" aria-hidden="true"><span class="gp-txt"></span></div>
-<header id="hdr">
-  <a class="logo" href="#" data-go="0" aria-label="JTL Growth, back to the start"><svg class="lmark" viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5" stroke-linecap="butt"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg></a>
-  <nav class="nav-row" aria-label="Primary">
-    <a href="/services/">Services</a>
-    <a href="/quote/">Quote</a>
-    <a href="/products/">Products</a>
-    <a href="/workshop/">Workshop</a>
-    <a href="/work/">Work</a> <a href="/blog/">Blog</a>
-    <a href="/shop/">Shop</a>
-    <a href="https://course.jtlgrowth.com/">Free course</a>
-  </nav>
-  <div class="hdr-right">
-    <button class="tgl" id="tgl" type="button" aria-label="Toggle dark mode">
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-    </button>
-    <nav class="menu-wrap" aria-label="Site menu">
-      <button class="menu-btn magnet" id="menu-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menu-panel">Menu <span class="mcaret" aria-hidden="true">&#9662;</span></button>
-      <div class="menu-panel" id="menu-panel" hidden>
-        <div class="mgroup"><div class="mlabel">Sections</div>
-          <a href="#" data-go="0">Hero <span class="mk">01</span></a>
-          <a href="#" data-go="1">About <span class="mk">02</span></a>
-          <a href="#" data-go="2">Globe <span class="mk">03</span></a>
-          <a href="#" data-go="3">Contact <span class="mk">04</span></a>
-        </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="JTL Growth home"><svg class="mark" viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg><span>JTL Growth</span></a>
+    <nav class="nav-links" aria-label="Pages"><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/">Work</a><a href="/blog/">Blog</a><a href="/shop/">Shop</a></nav>
+    <div class="nav-right">
+      <nav class="menu-wrap" aria-label="Site menu">
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menu-panel">Menu <span class="mcaret" aria-hidden="true">&#9662;</span></button>
+        <div class="menu-panel" id="menu-panel" hidden>
         <div class="mgroup"><div class="mlabel">Pages</div>
           <a href="/services/">Services <span class="mk">&#8599;</span></a>
           <a href="/quote/">Quote <span class="mk">&#8599;</span></a>
@@ -633,685 +266,184 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
           <a href="/group/">The group <span class="mk">&#8599;</span></a>
           <a href="/apps/">Apps <span class="mk">&#8599;</span></a>
         </div>
-      </div>
-    </nav>
-    <a class="nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener"><span class="nc-l">Book a free 30-min call</span><span class="nc-s">Book a call</span></a>
+        </div>
+      </nav>
+      <a class="btn btn-solid nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener"><span>Book a free 30-min call</span></a>
+    </div>
   </div>
 </header>
 
-<div id="viewport">
-<canvas id="universe" aria-hidden="true"></canvas>
-<div id="track">
+<main id="main">
 
-  <!-- 1 · HERO -->
-  <!-- 1 · HERO: JTL Signature, Owner pick pk-1388 (Variant A, Routed lines). assets/v7/signature-hero.{css,js} -->
-  <section class="panel in sg" id="p1" aria-label="JTL Growth, we build apps, websites and systems that grow businesses">
-    <div class="sg-grain"></div>
-    <div class="sg-bg" aria-hidden="true"><svg></svg></div>
-    <div class="sg-stage">
-      <div class="sg-laptop sg-tgt rv d2" role="img" aria-label="A workflow on a laptop screen: lead in, AI reply, booked">
-        <div class="sg-lid"><div class="sg-screen"><div class="sg-mb"><span>Growth</span><span>File</span><span>Edit</span><span>View</span><span class="sg-sp"></span><span>9:41</span></div><div class="sg-sbody sg-wfw">
-        <div class="sg-ch"><span class="sg-kick">Workflow</span><span class="sg-cnt" aria-hidden="true">0/3</span></div>
-        <ol class="sg-wf" data-n="0"><i class="sg-rail"></i>
-          <li class="sg-st"><span class="sg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span><div class="sg-tx"><b>Lead in</b><small>Instagram DM, 9:41 PM</small></div></li>
-          <li class="sg-st"><span class="sg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg></span><div class="sg-tx"><b>AI reply</b><div class="sg-bub"><span class="sg-wd">Hi</span> <span class="sg-wd">Maria,</span> <span class="sg-wd">happy</span> <span class="sg-wd">to</span> <span class="sg-wd">help.</span> <span class="sg-wd">Want</span> <span class="sg-wd">a</span> <span class="sg-wd">quick</span> <span class="sg-wd">call</span> <span class="sg-wd">to</span> <span class="sg-wd">scope</span> <span class="sg-wd">it?</span></div><small class="sg-sm2">Reply sent automatically</small></div></li>
-          <li class="sg-st"><span class="sg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/></svg></span><div class="sg-tx"><b>Booked</b><small>Thu 2:00 PM, 30-min call</small></div></li>
-        </ol></div></div><span class="sg-notch"></span></div><div class="sg-lip"></div></div>
-      <section class="sg-copy rv d1">
-        <span class="sg-kick">JTL Growth</span>
-        <h1 class="sg-h1"><span class="l">Growth,</span> <em>engineered.</em></h1>
-        <p class="sg-lead">We build the apps, websites and systems that grow your business.</p>
-        <div class="sg-ctas"><a class="sg-btn" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener">Book a free 30-min call</a><!-- HERO-CTA-LABEL: swap to "Put AI to work for me" here and in #p1clone --><a class="sg-alt" href="/ai-employee/">See the seven stages <span aria-hidden="true">&#8599;</span></a><a class="sg-alt" href="/quote/">Get a written quote <span aria-hidden="true">&#8599;</span></a></div>
-      </section>
-    </div>
-  </section>
-
-  <!-- 2 · ABOUT (v6.1, Owner ask): the proof card and the small round portrait are
-       gone — the face was showing three times on one panel. One big portrait, and the
-       two founder chips became TABS: click Gwen and the panel is about Gwen.
-       Public-name rule (company/profile.md:26): first names + photos only. -->
-  <section class="panel" id="about" aria-label="About the founders">
-    <!-- v7 About, Owner pick C (2026-09-28): the statement on the left, the portrait bleeding off
-         the right edge, one "Next" chip to switch founders instead of two tabs. -->
-    <div class="about-face rv d2">
-        <a href="https://jamzjamorol.com/" aria-label="Jamz Jamorol: founder profile"><img class="face is-on" id="face-jamz" src="assets/portrait-jamz.jpg" alt="Jamz Jamorol, founder of JTL Growth" width="880" height="1100" loading="lazy" decoding="async"></a>
-        <img class="face" id="face-gwen" src="assets/portrait-gwen.webp" alt="Gwen" width="1099" height="1100" loading="lazy" decoding="async" aria-hidden="true">
-      </div>
-    <div class="inner about-c">
-      <div class="about-copy">
-        <div class="pane" id="pane-jamz" tabindex="-1">
-          <p class="kick rv">Jamz Jamorol &middot; founder</p>
-          <h2 class="rv d1">He builds the systems <em class="accent">he sells.</em></h2>
-          <p class="lead rv d2">Electrical engineering graduate who ended up building apps and businesses. Growth engineer and AI engineer, founder of JTL Growth. He builds the apps, sites and systems that grow businesses, does the marketing too, and runs it all on his own companies first. Everything on this site runs on the stack we build for you.</p>
-          <p class="sig rv d3"><span>Since Jan 2025</span><span>PH &middot; US &middot; EU &middot; AU</span><span>Apps &middot; sites &middot; systems</span></p>
-          <div class="hub-row about-links rv d4">
-            <a class="hub-chip magnet solid" href="https://jamzjamorol.com/">Full profile <span class="arr">&#8599;</span></a>
-            <a class="hub-chip magnet" href="/work/">What we&rsquo;ve shipped <span class="arr">&#8599;</span></a>
-          </div>
-        </div>
-
-        <!-- Gwen's copy follows her own bio bible (VeniceCorp/gwen/knowledge/gwen-bio.md):
-             her one-liner as the headline, her stated ventures, the locked "5 years"
-             figure. Two rules from that file are honoured here: NO EM DASHES in her
-             voice, and AVAS is written as "runs" rather than founder/co-founder,
-             because her bio says founder and proposals she signed say co-founder and
-             that conflict is hers to settle, not ours to paper over. -->
-        <div class="pane" id="pane-gwen" tabindex="-1" hidden>
-          <p class="kick rv">Gwen Ayala &middot; co-founder</p>
-          <h2 class="rv d1">She helps founders stop being the <em class="accent">bottleneck.</em></h2>
-          <p class="lead rv d2">Online Business Manager and Marketing Strategist, and co-founder of JTL Growth. She runs <a href="https://ayalavirtualassistance.site" target="_blank" rel="noopener">Ayala Virtual Assistance Services</a> and owns the part clients actually meet: the messaging, the content, and the conversation.</p>
-          <p class="sig rv d3"><span>Five years in digital</span><span>OBM + strategy</span><span>The call is hers</span></p>
-          <div class="hub-row about-links rv d4">
-            <a class="hub-chip magnet solid" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener">Book a free 30-min call <span class="arr">&#8599;</span></a>
-            <a class="hub-chip magnet" href="https://ayalavirtualassistance.site/" target="_blank" rel="noopener">AVAS <span class="arr">&#8599;</span></a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <button class="who-next" type="button" aria-controls="pane-jamz pane-gwen" data-next="gwen">
-      <img src="assets/portrait-gwen.webp" alt="" width="34" height="34">
-      <span class="wn-label">Next: Gwen</span><span aria-hidden="true">&rarr;</span>
-    </button>
-  </section>
-
-  <!-- 3 · CONTACT (v6): CTA + founders folded in + hub chips out to the landing pages -->
-  <section class="panel" id="globe" aria-label="Where it runs">
-    <div class="inner kb-globe-inner">
-      <div class="kb-globe-copy">
-        <p class="kb-eyebrow rv d1">Panel three &middot; where it runs</p>
-        <h2 class="rv d2">Systems running <em class="accent">around the world.</em></h2>
-        <p class="lead rv d3">Every arc is a system abroad reporting home to Manila. Every ping is one doing its job. Drag the globe to look around.</p>
-      </div>
-      <div class="kb-globe-stage rv d2">
-        <div class="jp-globe" data-globe data-dark="1" data-reach="cycle"></div>
-      </div>
-    </div>
-  </section>
-  <section class="panel" id="p5" aria-label="Contact and booking">
-    <div class="inner">
-      <div class="cta-split rv d1">
-        <div class="phone-stage">
-          <a class="phone" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener" aria-label="Book a 30-minute call">
-            <div class="p-notch"></div>
-            <div class="p-screen">
-              <div class="p-eyebrow">Incoming &middot; 30-min call</div>
-              <div class="p-avatar"><img src="assets/gwen.webp" alt=""></div>
-              <div class="p-name">Revenue Leak Check</div>
-              <div class="p-sub">We look at your funnel together and show you what the leaks cost. No pitch, no pressure.</div>
-              <div class="p-accept">Accept &middot; Book the call</div>
-              <div class="p-decline">Not a fit? You'll know in five minutes.</div>
+  <!-- 01 hero: the workflow he picked (pk-1388) now runs on the Launch Night laptop -->
+  <section class="hm-hero" aria-labelledby="hm-h">
+    <div class="spot" aria-hidden="true"></div>
+    <div class="hm-lap lap3d-wrap" role="img" aria-label="A workflow on a laptop: a lead comes in on Instagram, the AI replies, the call is booked">
+      <div class="lap3d" aria-hidden="true">
+        <div class="lap3d-lid">
+          <div class="lap3d-front"><div class="mbp-scr">
+            <div class="wf" data-n="3">
+              <div class="wf-bar"><svg class="mark" viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg><span>9:41 PM</span></div>
+              <ol>
+                <li><span class="wf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span><div><b>Lead in</b><small>Instagram DM, 9:41 PM</small></div></li>
+                <li><span class="wf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg></span><div><b>AI reply</b><p class="wf-bub"><span>Hi</span> <span>Maria,</span> <span>happy</span> <span>to</span> <span>help.</span> <span>Want</span> <span>a</span> <span>quick</span> <span>call</span> <span>to</span> <span>scope</span> <span>it?</span></p><small>Reply sent automatically</small></div></li>
+                <li><span class="wf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/></svg></span><div><b>Booked</b><small>Thu 2:00 PM, 30-min call</small></div></li>
+              </ol>
             </div>
-          </a>
+            <span class="scr-glare"></span></div></div>
+          <div class="lap3d-back"></div>
         </div>
-        <div class="cta-copycol">
-          <h2>Find the <em class="accent">leak.</em></h2>
-          <div class="gift">
-            <div class="glabel">A gift before you go</div>
-            <div class="box">
-              <span class="cmd"><span class="d">›</span> Run our free 60-second AI audit prompt on your business</span>
-              <button class="copy" id="giftcopy">Copy ⧉</button>
-            </div>
-          </div>
-          <div class="cta-contact">
-            <div><a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a></div>
-            <div><a href="/quote/">Rather have it in writing? Get a written quote</a></div>
-            <div>Philippines, serving PH, US &amp; EU</div>
-<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:flex-start;padding:16px 0 0"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal -->
-
-          </div>
-        </div>
+        <div class="lap3d-deck"><span class="dk-keys"></span><span class="dk-pad"></span></div>
       </div>
-      <nav class="hub-row rv d3" aria-label="More from JTL Growth">
-        <a class="hub-chip magnet" href="/services/">Services <span class="arr">↗</span></a>
-        <a class="hub-chip magnet" href="/products/">Products <span class="arr">↗</span></a>
-        <a class="hub-chip magnet" href="/workshop/">Workshop <span class="arr">↗</span></a>
-        <a class="hub-chip magnet" href="/work/">Work <span class="arr">↗</span></a>
-        <a class="hub-chip magnet" href="https://course.jtlgrowth.com/">Free AI course <span class="arr">↗</span></a>
-      </nav>
     </div>
-    <div class="footline"><div class="inner"><span>&copy; 2026 JTL Growth &middot; Metro Manila, PH &middot; DTI BN 8378934</span><span><a href="/group/">The group</a> &middot; <a href="https://ayalavirtualassistance.site" target="_blank" rel="noopener">AVAS</a> &middot; <a href="/robots-and-coffee/">Robots &amp; Coffee</a> &middot; <a href="https://course.jtlgrowth.com/">JTL Academy</a> &middot; <a href="https://filipinawomeninbusiness.com/" target="_blank" rel="noopener">FWIB</a></span><span><a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/privacy/#cookies">Cookies</a> &middot; <a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a> &middot; <a href="https://www.instagram.com/jtlgrowth" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.facebook.com/jtlgrowth" target="_blank" rel="noopener">Facebook</a></span></div></div>
-  </section>
-
-  <!-- LOOP CLONE: exact duplicate of panel 1, appended so forward-scroll past the
-       final CTA wraps seamlessly back into the hero. Excluded from dots/counter/
-       reveal wiring via .panel-clone; hidden entirely on mobile (vertical mode
-       has no loop). See #track wrap logic in the script below. -->
-  <section class="panel in sg panel-clone sg-go" id="p1clone" aria-hidden="true" data-static>
-    <div class="sg-grain"></div>
-    <div class="sg-bg" aria-hidden="true"><svg></svg></div>
-    <div class="sg-stage">
-      <div class="sg-laptop sg-tgt rv d2" role="img" aria-label="A workflow on a laptop screen: lead in, AI reply, booked">
-        <div class="sg-lid"><div class="sg-screen"><div class="sg-mb"><span>Growth</span><span>File</span><span>Edit</span><span>View</span><span class="sg-sp"></span><span>9:41</span></div><div class="sg-sbody sg-wfw">
-        <div class="sg-ch"><span class="sg-kick">Workflow</span><span class="sg-cnt" aria-hidden="true">3/3</span></div>
-        <ol class="sg-wf" data-n="3"><i class="sg-rail"></i>
-          <li class="sg-st done"><span class="sg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span><div class="sg-tx"><b>Lead in</b><small>Instagram DM, 9:41 PM</small></div></li>
-          <li class="sg-st done"><span class="sg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg></span><div class="sg-tx"><b>AI reply</b><div class="sg-bub"><span class="sg-wd">Hi</span> <span class="sg-wd">Maria,</span> <span class="sg-wd">happy</span> <span class="sg-wd">to</span> <span class="sg-wd">help.</span> <span class="sg-wd">Want</span> <span class="sg-wd">a</span> <span class="sg-wd">quick</span> <span class="sg-wd">call</span> <span class="sg-wd">to</span> <span class="sg-wd">scope</span> <span class="sg-wd">it?</span></div><small class="sg-sm2">Reply sent automatically</small></div></li>
-          <li class="sg-st done"><span class="sg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/></svg></span><div class="sg-tx"><b>Booked</b><small>Thu 2:00 PM, 30-min call</small></div></li>
-        </ol></div></div><span class="sg-notch"></span></div><div class="sg-lip"></div></div>
-      <section class="sg-copy rv d1">
-        <span class="sg-kick">JTL Growth</span>
-        <div class="sg-h1 h1"><span class="l">Growth,</span> <em>engineered.</em></div>
-        <p class="sg-lead">We build the apps, websites and systems that grow your business.</p>
-        <div class="sg-ctas"><a class="sg-btn" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener" tabindex="-1">Book a free 30-min call</a><!-- HERO-CTA-LABEL: swap to "Put AI to work for me" here and in #p1clone --><a class="sg-alt" href="/ai-employee/" tabindex="-1">See the seven stages <span aria-hidden="true">&#8599;</span></a><a class="sg-alt" href="/quote/" tabindex="-1">Get a written quote <span aria-hidden="true">&#8599;</span></a></div>
-      </section>
+    <div class="hm-copy">
+      <h1 id="hm-h" class="silver">Growth, <span class="serif">engineered.</span></h1>
+      <p class="lead">We build the apps, websites and systems that grow your business.</p>
+      <div class="ctas">
+        <a class="btn btn-solid" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener">Book a free 30-min call</a>
+        <a class="btn btn-ghost" href="/quote/">Get a written quote</a>
+      </div>
+      <nav class="hm-else" aria-label="Where to start"><span>Not ready for a call?</span><a href="/work/">See what we&rsquo;ve built</a><a href="/shop/">Shop AI employees</a><a href="https://course.jtlgrowth.com/">Free AI course</a></nav>
     </div>
   </section>
 
-</div>
-</div>
+  <!-- 02 shipped work -->
+  <section class="hm-sec" id="built" aria-labelledby="bu-h">
+    <div class="wrap">
+      <div class="hm-head">
+        <h2 id="bu-h" class="super silver" data-reveal>Built by hand. <span class="serif">Running now.</span></h2>
+        <p class="lead" data-reveal>Client systems and our own products. <b>We run the agency on the same systems we sell.</b></p>
+      </div>
+      <div class="hm-film" data-reveal>
+        <div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><video muted playsinline loop preload="none" poster="/work/demos/portal-poster.webp" data-src="/work/demos/portal.mp4" aria-label="The AVAS portal on a laptop, stand-in data"></video></div></div><div class="mbp-base"></div></div>
+        <div class="hm-cap"><h3 class="h3">AVAS portal</h3><p>Where our sister agency runs its day: a morning board of what needs you, tasks by client, end-of-day reports and team capacity. Stand-in data on screen.</p><a class="textlink" href="/work/#demo-portal">See it on Work</a></div>
+      </div>
+      <div class="hm-trio">
+        <a href="/work/fwib/" data-reveal><div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/fwib-dpr1.webp" alt="FWIB home page on a laptop" width="1440" height="900" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div><h3 class="h3">FWIB</h3><p>Community platform for Filipina founders. Live and growing.</p><span class="go-to">Read the build</span></a>
+        <a href="/work/avas-night-shift/" data-reveal><div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/nightshift-dpr1.webp" alt="AVAS Night Shift home page on a laptop" width="1440" height="900" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div><h3 class="h3">AVAS Night Shift</h3><p>Six-page brand site for our sister agency. No template.</p><span class="go-to">Read the build</span></a>
+        <a href="/work/robots-and-coffee/" data-reveal><div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/rnc-dpr1.webp" alt="Robots and Coffee workshop page on a laptop" width="1440" height="900" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div><h3 class="h3">Robots &amp; Coffee</h3><p>The workshop page: two days, one room, your real business.</p><span class="go-to">Read the build</span></a>
+      </div>
+      <p class="hm-more"><a class="btn btn-ghost" href="/work/">See all the work</a></p>
+    </div>
+  </section>
 
-<nav id="dots" aria-label="Sections"></nav>
-<div id="counter">01 / 03</div>
-<div id="hint"><span>Scroll</span><span class="arrow">→</span></div>
+  <!-- 03 what we build -->
+  <section class="hm-sec" id="build" aria-labelledby="wb-h">
+    <div class="wrap">
+      <div class="hm-head">
+        <h2 id="wb-h" class="super silver" data-reveal>You name the outcome. <span class="serif">We quote the build.</span></h2>
+      </div>
+      <div class="hm-rows">
+        <a href="/services/#t1"><h3 class="nm">Websites and funnels</h3><p class="ds">Pages engineered around one question: <b>does the visitor take the next step?</b></p><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <a href="/ai-employee/"><h3 class="nm">AI employees</h3><p class="ds">Trained agents that answer, qualify and follow up inside your inbox, chat and CRM. <b>From USD 1,500.</b></p><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <a href="/services/#t2"><h3 class="nm">Automation systems</h3><p class="ds">Your tools, wired together. <b>A lead triggers the sequence, the booking confirms itself.</b></p><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <a href="/services/#t4"><h3 class="nm">Ops portals</h3><p class="ds"><b>Your team, tasks and pipeline on one screen,</b> with the intake and the reporting automated.</p><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <a href="/apps/"><h3 class="nm">Apps</h3><p class="ds">Small tools, shipped properly. <b>See the ones we build for ourselves.</b></p><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </div>
+    </div>
+  </section>
 
-<script>
-(function(){
-  const track=document.getElementById('track');
-  const panels=[...document.querySelectorAll('.panel:not(.panel-clone)')]; // real panels only; loop clone is excluded from dots/counter/UI indexing
-  const dotsEl=document.getElementById('dots');
-  const counter=document.getElementById('counter');
-  const hint=document.getElementById('hint');
-  const hdr=document.getElementById('hdr');
-  const N=panels.length;
-  const darkPanels=[0,2];  // v7: the globe; signature hero (pk-1388) is constant-dark too
-  const LABELS=['Hero','About','Globe','Contact'];
-  let target=0,current=0,idx=0,raf=null,moved=false,lastT=0;
-  // easing runs on elapsed time, so a slide takes the same time at 20, 60 or 120 frames a second
-  const FOLLOW=45,SETTLE=150; let tau=FOLLOW; // ms: following the wheel, settling on a panel
-  // static mode = small screens OR prefers-reduced-motion; mirrors the CSS media list
-  const mobile=()=>matchMedia('(max-width:860px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  <!-- 04 the people. Gwen's copy follows her own bio file: no em dashes, and AVAS is written as "runs". -->
+  <section class="hm-sec" id="about" aria-labelledby="ab-h">
+    <div class="wrap">
+      <div class="hm-head">
+        <h2 id="ab-h" class="super silver" data-reveal>Two people and an <span class="serif">AI workforce.</span></h2>
+      </div>
+      <div class="hm-two">
+        <article class="hm-who" data-reveal>
+          <a class="face" href="https://jamzjamorol.com/" aria-label="Jamz Jamorol: founder profile"><img src="/assets/portrait-jamz.jpg" alt="Jamz Jamorol, founder of JTL Growth" width="880" height="1100" loading="lazy" decoding="async"></a>
+          <p class="role"><b>Jamz Jamorol</b>, founder</p>
+          <h3>He builds the systems <span class="serif">he sells.</span></h3>
+          <p class="story">Electrical engineering graduate who ended up building apps and businesses. He builds the apps, sites and systems that grow businesses, does the marketing too, and runs it all on his own companies first.</p>
+          <p class="links"><a class="textlink" href="https://jamzjamorol.com/">Full profile</a><a class="textlink" href="/work/">What we&rsquo;ve shipped</a></p>
+        </article>
+        <article class="hm-who" data-reveal>
+          <span class="face"><img src="/assets/portrait-gwen.webp" alt="Gwen Ayala, co-founder of JTL Growth" width="1099" height="1100" loading="lazy" decoding="async"></span>
+          <p class="role"><b>Gwen Ayala</b>, co-founder</p>
+          <h3>She helps founders stop being the <span class="serif">bottleneck.</span></h3>
+          <p class="story">Online Business Manager and Marketing Strategist, five years in digital. She runs <a href="https://ayalavirtualassistance.site" target="_blank" rel="noopener">Ayala Virtual Assistance Services</a> and owns the part clients actually meet: the messaging, the content, and the conversation.</p>
+          <p class="links"><a class="textlink" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener">Book a call with her</a><a class="textlink" href="https://ayalavirtualassistance.site/" target="_blank" rel="noopener">AVAS</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  // named section markers (24px+ targets)
-  panels.forEach((_,i)=>{
-    const b=document.createElement('button');
-    b.textContent=LABELS[i]||('Section '+(i+1));
-    b.setAttribute('aria-label','Go to section: '+(LABELS[i]||i+1));
-    b.addEventListener('click',()=>goTo(i));
-    dotsEl.appendChild(b);
-  });
-  const dots=[...dotsEl.children];
+  <!-- 05 where it runs -->
+  <section class="hm-sec hm-globe" id="globe" aria-labelledby="gl-h">
+    <div class="wrap">
+      <div class="hm-head">
+        <h2 id="gl-h" class="super silver" data-reveal>Systems running <span class="serif">around the world.</span></h2>
+        <p class="lead" data-reveal>Every arc is a system abroad reporting home to Manila. Every ping is one doing its job. Drag the globe to look around.</p>
+      </div>
+      <div class="jp-globe" data-globe data-dark="1" data-reach="cycle"></div>
+    </div>
+  </section>
 
-  // virtual scroll map: transit segments slide the track, HOLD segments pin the
-  // panel while extra scrolling scrubs its inner effect (words, phone feeds)
-  const HOLD={}; // panel idx -> extra scroll depth in viewport-widths. Empty since 2026-12-24: a held panel read as resistance
-  // LOOP: extend the transit map one extra segment past the last real panel (i=N)
-  // to arrive at the clone of panel 0 appended after it in the DOM. Forward-only:
-  // scrolling past the clone wraps back to real position 0 (see loop()); scrolling
-  // backward from panel 0 still clamps at 0, it does not reach panel N-1.
-  const segs=[];const arriveV=[0];let vlen=0;
-  for(let i=1;i<=N;i++){
-    segs.push({t:'move',from:vlen,len:1,i});vlen+=1;arriveV[i]=vlen;
-    if(HOLD[i]){segs.push({t:'hold',from:vlen,len:HOLD[i],i});vlen+=HOLD[i]}
-  }
-  const loopMaxU=vlen; // virtual position (in viewport-widths) of the clone arrival
-  function mapU(u){ // u = virtual position in vw units -> real track x + per-panel scrubs
-    let xu=0;const scrub={},move={};
-    for(const s of segs){
-      const p=Math.max(0,Math.min(1,(u-s.from)/s.len));
-      if(s.t==='move'){xu+=p;move[s.i]=p}else scrub[s.i]=p;
-    }
-    return {xu,scrub,move};
-  }
-  function maxX(){return vlen*innerWidth}
-  function goTo(i){i=Math.max(0,Math.min(N,i));tau=SETTLE;target=arriveV[i]*innerWidth;kick()} // N (not N-1): lets ArrowRight/PageDown from the last panel reach the loop clone; dot buttons never pass i>N-1
-  window.__goTo=goTo; // v7: the laptop terminal slides to panels
-  document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();if(mobile()){panels[+el.dataset.go].scrollIntoView({behavior:'smooth'})}else{goTo(+el.dataset.go)}}));
+  <!-- 06 questions buyers ask. The FAQPage data in the head repeats these words exactly: edit both together. -->
+  <section class="hm-sec hm-asked" id="asked" aria-labelledby="as-h">
+    <div class="wrap">
+      <div class="hm-head"><h2 id="as-h" class="super silver">Asked before <span class="serif">we start.</span></h2></div>
+      <div>
+        <div class="hm-qa"><h3>What does JTL Growth build?</h3><p>Apps, websites and growth systems, including CRM automation and AI agents.</p></div>
+        <div class="hm-qa"><h3>Can you build a website for a new business?</h3><p>Yes. Tell us what your business does and we <a href="/quote/">quote the site in writing</a>.</p></div>
+        <div class="hm-qa"><h3>How much does a website cost?</h3><p>There is no flat price. Each website is quoted in writing within two business days, no call needed.</p></div>
+        <div class="hm-qa"><h3>Who writes the words on the website?</h3><p>We do, as part of the build. The copy is written around your offer, not around a template.</p></div>
+        <div class="hm-qa"><h3>Do you work with businesses outside the Philippines?</h3><p>Yes. We are in Metro Manila and serve the PH, the US, Europe and Australia.</p></div>
+      </div>
+    </div>
+  </section>
 
-  function setUI(i){
-    i=i%N; // LOOP: while transiting into the clone (i can reach N), fold back to the real panel it visually matches
-    if(i===idx)return; const prevIdx=idx; idx=i;
-    dots.forEach((d,k)=>d.classList.toggle('active',k===i));
-    counter.textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
-    panels.forEach((p,k)=>p.classList.toggle('in',k===i));
-    const dark=darkPanels.includes(i);
-    [hdr,dotsEl,counter,hint].forEach(el=>el.classList.toggle('on-dark',dark));
-    document.documentElement.classList.toggle('past-hero',i!==0); // morphing header: links out, status pill in
-    document.dispatchEvent(new CustomEvent('jtl-panel',{detail:{i:i,prev:prevIdx}}));
-  }
-  dots[0].classList.add('active');
-  [hdr,dotsEl,counter,hint].forEach(el=>el.classList.toggle('on-dark',darkPanels.includes(0))); // hero is dark from first paint
-  counter.textContent='01 / '+String(N).padStart(2,'0');
+  <!-- 07 the call -->
+  <section class="hm-close" id="p5" aria-labelledby="cl-h">
+    <div class="spot" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hm-phone">
+        <a href="https://book.jtlgrowth.com/" target="_blank" rel="noopener" aria-label="Book the Revenue Leak Check, a free 30-minute call">
+          <span class="isl"></span>
+          <span class="scr">
+            <span class="inc">Incoming, 30-min call</span>
+            <img src="/assets/portrait-gwen.webp" alt="" width="104" height="104" loading="lazy" decoding="async">
+            <span class="nm">Revenue Leak Check</span>
+            <span class="sub">We look at your funnel together and show you what the leaks cost. No pitch, no pressure.</span>
+            <span class="acc">Accept and book the call</span>
+            <span class="sub">Not a fit? You&rsquo;ll know in five minutes.</span>
+          </span>
+        </a>
+      </div>
+      <div class="txt">
+        <h2 id="cl-h" class="mega silver">Find the <span class="serif">leak.</span></h2>
+        <p class="lead">One free call, your real funnel on screen. If your bottleneck does not need AI, we tell you that on the call.</p>
+        <div class="ctas">
+          <a class="btn btn-solid" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener">Book a free 30-min call</a>
+          <a class="btn btn-ghost" href="/quote/">Get a written quote</a>
+        </div>
+        <div class="gift">
+          <p><b>A gift before you go</b>Our free 60-second AI audit prompt, for your own business.</p>
+          <button class="btn btn-solid" id="giftcopy" type="button" data-prompt="You are an operations auditor. Ask me 5 questions about my business, then list the 3 workflows I should automate first, with the hours each one is costing me per week."><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" pathLength="1"/><path d="m8 12.5 2.7 2.7L16 9.6" pathLength="1"/></svg><span aria-live="polite">Copy the prompt</span></button>
+        </div>
+        <p class="hm-reach"><a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a><span style="align-self:center">Philippines, serving PH, US and EU</span></p>
+      </div>
+    </div>
+    <div class="hm-badges"><!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:32px 16px 0"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal --></div>
+  </section>
+</main>
 
-  // scroll-driven background morph (stolen: bg-color-morph-scroll), direct
-  // per-frame backgroundColor set, no CSS transition, lerped between stops)
-  const viewport=document.getElementById('viewport');
-  // v5: stops read from CSS vars so the dark register repaints them; last stop
-  // is the loop-wrap stop (clone == panel 0)
-  const STOP_VARS=['--bg-hero','--bg-about','--bg-globe','--bg-contact','--bg-hero'];
-  let STOPS=[];
-  function hex2rgb(h){h=h.trim().replace('#','');
-    if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
-    const n=parseInt(h,16);return [n>>16,(n>>8)&255,n&255];}
-  function readStops(){
-    const cs=getComputedStyle(document.documentElement);
-    STOPS=STOP_VARS.map(v=>hex2rgb(cs.getPropertyValue(v)));
-  }
-  readStops();
-  addEventListener('jtl-theme',()=>{readStops();paintBg(current>0?mapU(current/innerWidth).xu*innerWidth:0)});
-  const lerp=(a,b,t)=>a+(b-a)*t;
-  let lastBg='';
-  function paintBg(x){
-    const p=Math.max(0,Math.min(N,x/innerWidth)); // N (not N-1): STOPS carries one extra wrap-stop for the clone
-    const s=Math.min(STOPS.length-2,Math.floor(p)),f=p-s;
-    const c=STOPS[s].map((v,i)=>Math.round(lerp(v,STOPS[s+1][i],f)));
-    const v='rgb('+c[0]+','+c[1]+','+c[2]+')';if(v!==lastBg){lastBg=v;viewport.style.backgroundColor=v}
-  }
-  paintBg(0);
+<footer class="foot">
+  <div class="wrap">
+    <p>&copy; 2026 JTL Growth &middot; Metro Manila, PH &middot; DTI BN 8378934</p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/">Work</a><a href="/blog/">Blog</a><a href="/shop/">Shop</a>
+      <a href="/group/">The group</a><a href="https://ayalavirtualassistance.site" target="_blank" rel="noopener">AVAS</a><a href="/robots-and-coffee/">Robots &amp; Coffee</a><a href="https://course.jtlgrowth.com/">JTL Academy</a><a href="https://filipinawomeninbusiness.com/" target="_blank" rel="noopener">FWIB</a>
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/privacy/#cookies">Cookies</a><a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a>
+      <a href="https://www.instagram.com/jtlgrowth" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/jtlgrowth" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+</footer>
 
-  // word reveal (stolen: word-reveal-scroll-accent), split into spans,
-  // reveal count driven by horizontal progress into the owning panel
-  const reveals=[...document.querySelectorAll('.wreveal')].map(el=>{
-    const accents=new Set((el.dataset.accent||'').split(','));
-    const words=[];
-    [...el.childNodes].forEach(node=>{
-      if(node.nodeType!==3)return; // keep <br> etc.
-      const frag=document.createDocumentFragment();
-      node.textContent.split(/\s+/).filter(Boolean).forEach((word,i,arr)=>{
-        const s=document.createElement('span');
-        s.className='w'+(accents.has(word)?' tl':'');
-        s.textContent=word;words.push(s);frag.appendChild(s);
-        if(i<arr.length-1)frag.appendChild(document.createTextNode(' '));
-      });
-      el.replaceChild(frag,node);
-    });
-    return {words,idx:panels.indexOf(el.closest('.panel'))};
-  });
-
-  const clamp01=v=>Math.max(0,Math.min(1,v));
-  function fx(m){
-    const pos=m.xu;
-    reveals.forEach(r=>{
-      // panels with a hold zone reveal on the user's own scroll, not on arrival
-      const pr=HOLD[r.idx]!=null?(m.scrub[r.idx]||0):clamp01(pos-(r.idx-1));
-      const on=Math.round(pr*r.words.length);
-      if(on===r.on)return;r.on=on;
-      r.words.forEach((w,i)=>w.classList.toggle('on',i<on));
-    });
-  }
-
-  fx(mapU(0));
-
-  // gift copy (stolen: copy-command), mockup prompt for now
-  const gift=document.getElementById('giftcopy');
-  const GIFT_TEXT='You are an operations auditor. Ask me 5 questions about my business, then list the 3 workflows I should automate first, with the hours each one is costing me per week.';
-  gift.addEventListener('click',async()=>{
-    try{await navigator.clipboard.writeText(GIFT_TEXT)}catch(e){}
-    gift.classList.add('done');gift.textContent='Copied ✓';
-    setTimeout(()=>{gift.classList.remove('done');gift.textContent='Copy ⧉'},1500);
-  });
-
-  function kick(){if(!raf){lastT=0;raf=requestAnimationFrame(loop)}}
-  function loop(now){
-    const dt=lastT?Math.min(100,now-lastT):16.7;lastT=now;
-    current+=(target-current)*(1-Math.exp(-dt/tau));
-    if(Math.abs(target-current)<.4){current=target}
-    const m=mapU(current/innerWidth);
-    window.__xu=m.xu;
-    track.style.transform='translate3d('+(-m.xu*innerWidth)+'px,0,0)';
-    paintBg(m.xu*innerWidth);
-    fx(m);
-    setUI(Math.round(m.xu));
-    if(current===target){
-      // LOOP: once fully settled AT the clone arrival, teleport back to real
-      // position 0. The clone is a pixel-identical duplicate of panel 0, so this
-      // reset is visually imperceptible, no animation plays across the jump.
-      if(current>=loopMaxU*innerWidth-0.5){
-        current=0;target=0;
-        track.style.transform='translate3d(0,0,0)';
-        window.__xu=0;
-        paintBg(0);
-        fx(mapU(0));
-        setUI(0);
-      }
-      raf=null;return;
-    }
-    raf=requestAnimationFrame(loop);
-  }
-
-  let dir=1;
-  // wheel → horizontal
-  addEventListener('wheel',e=>{
-    if(e.target&&e.target.closest&&e.target.closest('.kb-term'))return; // v7: the terminal log scrolls itself
-    if(mobile())return;
-    e.preventDefault();
-    const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
-    tau=FOLLOW;dir=Math.sign(d)||dir;
-    target=Math.max(0,Math.min(maxX(),target+d*1.9));
-    if(!moved&&target>60){moved=true;hint.style.opacity=0}
-    kick();
-  },{passive:false});
-
-  // keys
-  addEventListener('keydown',e=>{
-    if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.kb-term'))return; // v7: typing never slides the page
-    if(mobile())return;
-    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')goTo(idx+1);
-    if(e.key==='ArrowLeft'||e.key==='PageUp')goTo(idx-1);
-  });
-
-  // touch (desktop-width touch devices)
-  let tx=0;
-  addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
-  addEventListener('touchmove',e=>{
-    if(mobile())return;
-    const dx=tx-e.touches[0].clientX;tx=e.touches[0].clientX;
-    target=Math.max(0,Math.min(maxX(),target+dx*2));kick();
-  },{passive:true});
-
-  // idle snap: in a transit segment snap to the nearest panel arrival;
-  // inside a hold zone stay put so the user can scrub freely
-  // the settle goes on in the direction of travel once a panel is 4% in (one wheel click), so it never pulls the visitor back
-  let snapT;addEventListener('wheel',e=>{if(snapT&&Math.abs(e.deltaY)+Math.abs(e.deltaX)<4)return;clearTimeout(snapT);snapT=setTimeout(()=>{snapT=0;
-    if(mobile())return;
-    const u=target/innerWidth;
-    const s=segs.find(s=>u>s.from&&u<s.from+s.len);
-    if(!s||s.t==='move'){
-      let best;
-      if(s){const p=(u-s.from)/s.len,fwd=dir>0?p>.04:p>.96;best=fwd?s.from+s.len:s.from}
-      else{best=arriveV.reduce((a,v)=>Math.abs(v-u)<Math.abs(a-u)?v:a,0)}
-      tau=SETTLE;target=best*innerWidth;kick();
-    }
-  },150)},{passive:true});
-
-  addEventListener('resize',()=>{goTo(idx);current=target;kick()});
-})();
-</script>
-<script>
-/* v5 theme toggle (ported from v31-light): persists to localStorage, updates
-   meta theme-color, fires jtl-theme so the bg morph + canvas re-read the vars */
-(function(){
-  var meta=document.querySelector('meta[name="theme-color"]');
-  function apply(t,init){
-    document.documentElement.setAttribute('data-theme',t);
-    if(!init){try{localStorage.setItem('jtl-theme',t)}catch(e){}}
-    meta.setAttribute('content',t==='dark'?'#121212':'#E2E2E2');
-    dispatchEvent(new Event('jtl-theme'));
-  }
-  apply(document.documentElement.getAttribute('data-theme')||'light',true);
-  window.jtlToggleTheme=function(){
-    apply(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
-  };
-  document.getElementById('tgl').addEventListener('click',window.jtlToggleTheme);
-})();
-</script>
-<script>
-/* v5 mind-atlas field (absorbed from v31-light's universe canvas, recolored
-   mono): faint drifting nodes + near-neighbor links, far background under the
-   panels. DPR-aware, draws only while the tab is visible; hidden entirely in
-   the vertical fallback (mobile / prefers-reduced-motion) via CSS + JS guard. */
-(function(){
-  var cv=document.getElementById('universe');if(!cv)return;
-  var ctx=cv.getContext('2d');
-  var off=function(){return matchMedia('(max-width:860px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches};
-  var DPR=Math.min(2,window.devicePixelRatio||1),W=0,H=0,P=[],NP=0;
-  var NODE='24,24,24',LINK='24,24,24';
-  function palette(){
-    var dark=document.documentElement.getAttribute('data-theme')==='dark';
-    NODE=dark?'226,226,226':'24,24,24';
-    LINK=NODE;
-  }
-  palette();addEventListener('jtl-theme',palette);
-  function fit(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;
-    ctx.setTransform(DPR,0,0,DPR,0,0);
-    NP=Math.min(80,Math.max(36,Math.round(W*H/30000)));
-    while(P.length<NP)P.push({x:Math.random()*1000,y:Math.random()*1000,
-      v:.05+Math.random()*.10,s:Math.random()<.15?1.9:1.2});
-    P.length=NP;}
-  fit();addEventListener('resize',fit);
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    var i,j,p,q,dx,dy,d;
-    for(i=0;i<NP;i++){p=P[i];p.x+=p.v;p.y-=p.v*.55;
-      if(p.x>1000)p.x-=1000;if(p.y<0)p.y+=1000;
-      p.sx=p.x/1000*W;p.sy=p.y/1000*H;}
-    ctx.lineWidth=1;ctx.strokeStyle='rgba('+LINK+',1)';
-    for(i=0;i<NP;i++){p=P[i];
-      for(j=i+1;j<NP;j++){q=P[j];dx=p.sx-q.sx;dy=p.sy-q.sy;d=dx*dx+dy*dy;
-        if(d<10500){ctx.globalAlpha=.06*(1-d/10500);
-          ctx.beginPath();ctx.moveTo(p.sx,p.sy);ctx.lineTo(q.sx,q.sy);ctx.stroke();}}}
-    ctx.globalAlpha=1;
-    ctx.fillStyle='rgba('+NODE+',1)';
-    for(i=0;i<NP;i++){p=P[i];ctx.globalAlpha=.16;
-      ctx.beginPath();ctx.arc(p.sx,p.sy,p.s,0,6.2832);ctx.fill();}
-    ctx.globalAlpha=1;
-  }
-  (function tick(){
-    if(document.visibilityState==='visible'&&!off())draw();
-    requestAnimationFrame(tick);
-  })();
-})();
-</script>
-<script>
-  // v4 Dynamic Island: greeting at rest, section readout while scrolling,
-  // rotating live stats on hover, click opens the \u2318K palette
-  (function(){
-    const el=document.getElementById('greetpill'),txt=el.querySelector('.gp-txt');
-    const LBL=['HERO','ABOUT','GLOBE','CONTACT'];
-    const STATS=['SYSTEMS WE RUN OURSELVES, THEN INSTALL','AI EMPLOYEES WITH A WRITTEN JOB DESCRIPTION','EVERY SCREEN ON THIS SITE IS A LIVE URL','BUILT BY HAND \u00b7 NO TEMPLATE, NO BUILDER'];
-    let mode='greet',hoverT=null,idleT=null,lastU=0,si=0;
-    function greet(){
-      const d=new Date(),h=d.getHours();
-      const t=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-      if(h<5)return 'UP LATE \u00b7 '+t+' \u00b7 SO ARE OUR AGENTS';
-      const g=h<12?'GOOD MORNING':h<18?'GOOD AFTERNOON':'GOOD EVENING';
-      return g+' \u00b7 '+t+' \u00b7 OUR AGENTS ARE ALREADY WORKING';
-    }
-    function put(s){
-      if(txt.textContent===s)return;
-      el.classList.add('swap');
-      setTimeout(function(){txt.textContent=s;el.classList.remove('swap')},220);
-    }
-    function render(){
-      if(mode==='hover')put(STATS[si%STATS.length]);
-      else if(mode==='nav'){
-        const i=Math.round(Math.max(0,Math.min(4,window.__xu||0)))%4;
-        put(LBL[i]);
-      }else put(greet());
-    }
-    txt.textContent=greet();setInterval(function(){if(mode==='greet')render()},60000);
-    // scroll watcher: while the filmstrip moves, read out the section
-    (function watch(){
-      const u=window.__xu||0;
-      if(Math.abs(u-lastU)>0.002){
-        lastU=u;
-        if(mode!=='hover'){mode='nav';render()}
-        clearTimeout(idleT);
-        idleT=setTimeout(function(){if(mode==='nav'){mode='greet';render()}},1400);
-      }
-      requestAnimationFrame(watch);
-    })();
-    el.addEventListener('mouseenter',function(){
-      mode='hover';si=0;render();
-      hoverT=setInterval(function(){si++;render()},2200);
-    });
-    el.addEventListener('mouseleave',function(){
-      clearInterval(hoverT);mode='greet';render();
-    });
-    el.addEventListener('click',function(){
-      if(window.jtlOpenPalette)window.jtlOpenPalette();
-    });
-  })();
-</script>
-<script>
-  // finale phone tilt: faces the cursor (ported: 3d-tilt-scroll-card, mouse-driven)
-  (function(){
-    const ph=document.querySelector('.phone'), st=document.querySelector('.phone-stage');
-    if(!ph||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    ph.style.transform='rotateY(-14deg) rotateX(4deg)';
-    st.addEventListener('mousemove',e=>{
-      const r=st.getBoundingClientRect();
-      const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      ph.style.transform='rotateY('+(x*22)+'deg) rotateX('+(-y*14)+'deg)';
-    });
-    st.addEventListener('mouseleave',()=>{ph.style.transform='rotateY(-14deg) rotateX(4deg)'});
-  })();
-</script>
-<script>
-/* v6.1 founder tabs: the two chips on the About panel are a real tablist — the copy
-   pane AND the big portrait swap together. Arrow keys move between them (WAI-ARIA
-   tabs pattern), and the panel's own reveal classes are re-armed on the incoming
-   pane so a switch never lands on invisible text. */
-(function(){
-  var btn=document.querySelector('#about .who-next');
-  if(!btn)return;
-  var label=btn.querySelector('.wn-label'),img=btn.querySelector('img');
-  var NEXT={jamz:{to:'gwen',text:'Next: Gwen',src:'assets/portrait-gwen.webp'},gwen:{to:'jamz',text:'Back to Jamz',src:'assets/portrait-jamz.jpg'}};
-  function select(who){
-    ['jamz','gwen'].forEach(function(w){
-      var on=w===who,pane=document.getElementById('pane-'+w),face=document.getElementById('face-'+w);
-      if(pane){
-        pane.hidden=!on;
-        // the panel already fired its reveal; the incoming pane must not start hidden
-        if(on)[].slice.call(pane.querySelectorAll('.rv')).forEach(function(e){e.classList.add('shown')});
-      }
-      if(face){face.classList.toggle('is-on',on);face.setAttribute('aria-hidden',on?'false':'true');}
-    });
-    var n=NEXT[who];
-    btn.dataset.next=n.to;label.textContent=n.text;img.src=n.src;
-    btn.setAttribute('aria-label',who==='jamz'?'Show Gwen Ayala, co-founder':'Show Jamz Jamorol, founder');
-  }
-  btn.setAttribute('aria-label','Show Gwen Ayala, co-founder');
-  btn.addEventListener('click',function(){
-    select(btn.dataset.next);
-    var pane=document.getElementById('pane-'+(btn.dataset.next==='gwen'?'jamz':'gwen'));
-    if(pane)pane.focus({preventScroll:true});
-    // stacked (phone) layout: the new face sits above the button, so bring it back into view
-    var face=document.getElementById('face-'+(btn.dataset.next==='gwen'?'jamz':'gwen'));
-    var top=face?face.getBoundingClientRect().top:0;
-    if(top<0)window.scrollBy({top:top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  });
-})();
-</script>
-<script>
-/* v4.1 MENU disclosure: visible nav, keyboard-complete.
-   Esc closes + returns focus, outside click closes, ArrowUp/Down walk items. */
-(function(){
-  var btn=document.getElementById('menu-btn'),panel=document.getElementById('menu-panel');
-  if(!btn||!panel)return;
-  function items(){return [].slice.call(panel.querySelectorAll('a'))}
-  function setOpen(o){
-    btn.setAttribute('aria-expanded',o?'true':'false');
-    panel.hidden=!o;
-    if(o){var f=items()[0];if(f)f.focus()}
-  }
-  function isOpen(){return btn.getAttribute('aria-expanded')==='true'}
-  btn.addEventListener('click',function(){setOpen(!isOpen())});
-  document.addEventListener('keydown',function(e){
-    if(!isOpen())return;
-    if(e.key==='Escape'){setOpen(false);btn.focus();return}
-    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
-      e.preventDefault();e.stopPropagation();
-      var ls=items(),i=ls.indexOf(document.activeElement);
-      var n=e.key==='ArrowDown'?Math.min(ls.length-1,i+1):Math.max(0,i-1);
-      ls[n].focus();
-    }
-    if(e.key==='Tab'){ /* leaving the panel closes it on next tick */
-      setTimeout(function(){if(!panel.contains(document.activeElement)&&document.activeElement!==btn)setOpen(false)},0);
-    }
-  },true);
-  document.addEventListener('click',function(e){
-    if(isOpen()&&!panel.contains(e.target)&&!btn.contains(e.target))setOpen(false);
-  });
-  panel.addEventListener('click',function(e){
-    if(e.target.closest('a'))setOpen(false); /* section jumps + page links both close it */
-  });
-})();
-</script>
-<script>
-/* v4 magnetic buttons: nav CTA + hub chips pull gently toward the cursor.
-   pointer:fine only, disabled under prefers-reduced-motion */
-(function(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(pointer: fine)').matches)return;
-  var els=[].slice.call(document.querySelectorAll('.nav-cta,.hub-chip,.who,.menu-btn'));
-  els.forEach(function(el){
-    el.style.transition='transform .3s cubic-bezier(.34,1.56,.64,1)';
-    el.addEventListener('mousemove',function(e){
-      var r=el.getBoundingClientRect();
-      var x=(e.clientX-r.left-r.width/2)/r.width, y=(e.clientY-r.top-r.height/2)/r.height;
-      el.style.transform='translate('+(x*10)+'px,'+(y*8)+'px)';
-    });
-    el.addEventListener('mouseleave',function(){el.style.transform=''});
-    el.addEventListener('mousedown',function(){el.style.transform+=' scale(.96)'});
-    el.addEventListener('mouseup',function(){el.style.transform=el.style.transform.replace(' scale(.96)','')});
-  });
-})();
-</script>
-<script>
-/* ⌘K palette — kept functional for keyboard users (v4.1: no visible affordance;
-   the header MENU is the discoverable nav). */
-(function(){
-  'use strict';
-  var mobile=function(){return matchMedia('(max-width:860px)').matches};
-  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---- ⌘K palette (desktop) ---- */
-  var st=document.createElement('style');
-  st.textContent='.pal{position:fixed;inset:0;z-index:120;display:none;background:rgba(10,10,12,.55);backdrop-filter:blur(3px)}'
-   +'.pal.open{display:grid;place-items:start center;padding-top:16vh}'
-   +'.pal-box{width:min(560px,90vw);background:#121212;border:1px solid rgba(226,226,226,.18);border-radius:12px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.5)}'
-   +'.pal-box input{width:100%;border:0;outline:0;background:transparent;color:#E2E2E2;font:400 16px/1 Archivo,sans-serif;padding:16px 18px;border-bottom:1px solid rgba(226,226,226,.12)}'
-   +'.pal-box ul{list-style:none;margin:0;max-height:300px;overflow-y:auto;padding:6px}'
-   +'.pal-box li{padding:11px 13px;border-radius:8px;font:400 15px/1.4 Archivo,sans-serif;color:#B5B5B5;display:flex;justify-content:space-between;cursor:pointer}'
-   +'.pal-box li.sel{background:rgba(226,226,226,.1);color:#E2E2E2}'
-   +'.pal-box li .k{font:700 10px/1.6 "Space Mono",monospace;letter-spacing:.1em;opacity:.7}'
-   +'.pal-hint{font:700 9.5px/1 "Space Mono",monospace;letter-spacing:.1em;color:#838383;padding:10px 16px;border-top:1px solid rgba(226,226,226,.12)}'
-   +'@media (max-width:860px){.pal{display:none!important}}';
-  document.head.appendChild(st);
-  var pal=document.createElement('div');pal.className='pal';pal.id='pal';
-  pal.setAttribute('role','dialog');pal.setAttribute('aria-modal','true');pal.setAttribute('aria-label','Command palette');
-  pal.innerHTML='<div class="pal-box"><input id="pal-in" type="text" placeholder="Where to?" autocomplete="off">'
-   +'<ul id="pal-ls"></ul><div class="pal-hint">⌘K OPEN · ↑↓ MOVE · ↵ GO · ESC CLOSE</div></div>';
-  document.body.appendChild(pal);
-  var inp=document.getElementById('pal-in'),ls=document.getElementById('pal-ls');
-  function dot(i){var d=document.querySelectorAll('#dots button')[i];if(d)d.click()}
-  var ACTIONS=[
-    {t:'Hero: Growth, engineered',k:'01',f:function(){dot(0)}},
-    {t:'About: he builds the systems he sells',k:'02',f:function(){dot(1)}},
-    {t:'Find the leak: contact',k:'03',f:function(){dot(2)}},
-    {t:'Services: the four-tier ladder',k:'↗',f:function(){location.href='/services/'}},
-    {t:'Products: tools you can install today',k:'↗',f:function(){location.href='/products/'}},
-    {t:'Workshop: the founder AI workshop',k:'↗',f:function(){location.href='/workshop/'}},
-    {t:'Work: what we have shipped',k:'↗',f:function(){location.href='/work/'}},
-    {t:'Toggle dark / light',k:'◐',f:function(){if(window.jtlToggleTheme)window.jtlToggleTheme()}},
-    {t:'Copy the 60-second audit prompt',k:'⧉',f:function(){var g=document.getElementById('giftcopy');if(g)g.click()}},
-    {t:'Growth software: watch the demo',k:'↗',f:function(){location.href='/growth/'}},
-    {t:'Free build: The AI Employee',k:'↗',f:function(){location.href='/ai-employee/'}},
-    {t:'Free build: Inbox Scout',k:'↗',f:function(){location.href='/inbox-scout/'}},
-    {t:'Founder: Jamz Jamorol',k:'↗',f:function(){location.href='https://jamzjamorol.com/'}}];
-  var view=[],sel=0;
-  function render(q){q=(q||'').toLowerCase();
-    view=ACTIONS.filter(function(x){return !q||x.t.toLowerCase().indexOf(q)>-1});
-    sel=Math.min(sel,Math.max(0,view.length-1));
-    ls.innerHTML=view.map(function(x,i){
-      return '<li class="'+(i===sel?'sel':'')+'" data-i="'+i+'"><span>'+x.t+'</span><span class="k">'+x.k+'</span></li>'}).join('');}
-  var lastFocus=null;
-  function open(){lastFocus=document.activeElement;pal.classList.add('open');inp.value='';sel=0;render('');inp.focus()}
-  function close(){pal.classList.remove('open');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
-  window.jtlOpenPalette=open; // exposed so the greetpill click (wired elsewhere) can open it
-  addEventListener('keydown',function(e){
-    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();
-      pal.classList.contains('open')?close():open();return}
-    if(!pal.classList.contains('open'))return;
-    if(e.key==='Escape')close();
-    if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(view.length-1,sel+1);render(inp.value)}
-    if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);render(inp.value)}
-    if(e.key==='Enter'&&view[sel]){close();view[sel].f()}
-  },true);
-  inp.addEventListener('input',function(){sel=0;render(inp.value)});
-  ls.addEventListener('click',function(e){var li=e.target.closest('li');if(!li)return;
-    close();view[+li.dataset.i].f()});
-  pal.addEventListener('click',function(e){if(e.target===pal)close()});
-})();
-</script>
-<script src="assets/v7/sound.js"></script>
-<script src="assets/v7/keys.js"></script>
-<script src="assets/v7/term.js"></script>
-<script src="assets/v7/globe.js"></script>
-<script src="assets/v7/hint.js"></script>
-<script src="assets/v7/work-prompts.js"></script>
-<script src="assets/v7/signature-hero.js"></script>
-<script>(function(){function t(){var d=new Date(),s=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');document.querySelectorAll('[data-clock]').forEach(function(e){e.textContent=s});}t();setInterval(t,30000);})();</script>
-<style>/* the slide counter steps left so the contact button never sits on it */#counter{right:calc(min(5vw,68px) + 72px)}@media (max-width:600px){#counter{right:88px}}</style>
+<script src="/assets/v8/launch.js"></script>
+<script src="/assets/v8/home.js"></script>
+<script src="/assets/v7/globe.js" defer></script>
+<script src="/assets/v7/work-prompts.js" defer></script>
 <!-- contact widget (Owner 2026-11-03: book a call and socials; source HQ ops/runs/intro-ref-2026-11-03/ship) -->
 <script src="/assets/contact-widget.js" data-cw="{&quot;title&quot;:&quot;TALK TO JTL GROWTH&quot;,&quot;sub&quot;:&quot;Questions about a build, pricing or timelines? Reach us wherever is easiest.&quot;,&quot;teaser&quot;:&quot;Hi! Want AI running the busy half?&quot;,&quot;fabLabel&quot;:&quot;Contact JTL Growth&quot;,&quot;rows&quot;:[{&quot;k&quot;:&quot;msg&quot;,&quot;label&quot;:&quot;Messenger&quot;,&quot;handle&quot;:&quot;jtlgrowth&quot;,&quot;href&quot;:&quot;https://m.me/jtlgrowth&quot;},{&quot;k&quot;:&quot;ig&quot;,&quot;label&quot;:&quot;Instagram&quot;,&quot;handle&quot;:&quot;@jtlgrowth&quot;,&quot;href&quot;:&quot;https://www.instagram.com/jtlgrowth/&quot;},{&quot;k&quot;:&quot;fb&quot;,&quot;label&quot;:&quot;Facebook&quot;,&quot;handle&quot;:&quot;JTL Growth&quot;,&quot;href&quot;:&quot;https://www.facebook.com/jtlgrowth&quot;},{&quot;k&quot;:&quot;li&quot;,&quot;label&quot;:&quot;LinkedIn&quot;,&quot;handle&quot;:&quot;JTL Growth&quot;,&quot;href&quot;:&quot;https://www.linkedin.com/company/jtlgrowth&quot;},{&quot;k&quot;:&quot;mail&quot;,&quot;label&quot;:&quot;Email&quot;,&quot;handle&quot;:&quot;hello@jtlgrowth.com&quot;,&quot;href&quot;:&quot;mailto:hello@jtlgrowth.com&quot;}],&quot;cta&quot;:{&quot;label&quot;:&quot;Book a free call&quot;,&quot;href&quot;:&quot;https://book.jtlgrowth.com&quot;},&quot;mark&quot;:{&quot;w&quot;:30,&quot;h&quot;:15,&quot;aw&quot;:22,&quot;ah&quot;:11,&quot;svg&quot;:&quot;&lt;svg width=\&quot;100%\&quot; height=\&quot;100%\&quot; viewBox=\&quot;288 703 1315 626\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;g fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-width=\&quot;141.5\&quot; stroke-linecap=\&quot;butt\&quot;&gt;&lt;path d=\&quot;M624 774H1267\&quot;/&gt;&lt;path d=\&quot;M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122\&quot;/&gt;&lt;path d=\&quot;M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602\&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;&quot;},&quot;theme&quot;:{&quot;font&quot;:&quot;Archivo,system-ui,-apple-system,sans-serif&quot;,&quot;dark&quot;:&quot;#111&quot;,&quot;onDark&quot;:&quot;#E2E2E2&quot;,&quot;card&quot;:&quot;#F4F4F4&quot;,&quot;ink&quot;:&quot;#111&quot;,&quot;icon&quot;:&quot;#111&quot;,&quot;hover&quot;:&quot;#E6E6E6&quot;,&quot;line&quot;:&quot;rgba(255,255,255,.08)&quot;,&quot;teaseBg&quot;:&quot;#111&quot;,&quot;teaseInk&quot;:&quot;#E2E2E2&quot;,&quot;teaseRadius&quot;:&quot;2px&quot;,&quot;teaseFont&quot;:&quot;&#x27;Space Mono&#x27;,monospace&quot;,&quot;radius&quot;:&quot;4px&quot;,&quot;rowRadius&quot;:&quot;2px&quot;,&quot;avRadius&quot;:&quot;2px&quot;,&quot;titleFont&quot;:&quot;&#x27;Archivo Expanded&#x27;,sans-serif&quot;,&quot;cta&quot;:&quot;#111&quot;,&quot;ctaInk&quot;:&quot;#E2E2E2&quot;,&quot;ctaHover&quot;:&quot;#2a2a2a&quot;,&quot;ctaRadius&quot;:&quot;2px&quot;,&quot;ctaFont&quot;:&quot;&#x27;Archivo Expanded&#x27;,sans-serif&quot;},&quot;z&quot;:110,&quot;avoid&quot;:&quot;.wp-toast.in&quot;}" defer></script>
 </body>
