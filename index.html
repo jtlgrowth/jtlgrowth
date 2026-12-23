@@ -817,7 +817,7 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
   const LABELS=['Hero','About','Globe','Contact'];
   let target=0,current=0,idx=0,raf=null,moved=false,lastT=0;
   // easing runs on elapsed time, so a slide takes the same time at 20, 60 or 120 frames a second
-  const FOLLOW=110,SETTLE=190; let tau=FOLLOW; // ms: following the wheel, settling on a panel
+  const FOLLOW=45,SETTLE=150; let tau=FOLLOW; // ms: following the wheel, settling on a panel
   // static mode = small screens OR prefers-reduced-motion; mirrors the CSS media list
   const mobile=()=>matchMedia('(max-width:860px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -833,7 +833,7 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
 
   // virtual scroll map: transit segments slide the track, HOLD segments pin the
   // panel while extra scrolling scrubs its inner effect (words, phone feeds)
-  const HOLD={3:0.7}; // panel idx -> extra scroll depth in viewport-widths (word-reveal panels only)
+  const HOLD={}; // panel idx -> extra scroll depth in viewport-widths. Empty since 2026-12-24: a held panel read as resistance
   // LOOP: extend the transit map one extra segment past the last real panel (i=N)
   // to arrive at the clone of panel 0 appended after it in the DOM. Forward-only:
   // scrolling past the clone wraps back to real position 0 (see loop()); scrolling
@@ -976,7 +976,7 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
     e.preventDefault();
     const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
     tau=FOLLOW;dir=Math.sign(d)||dir;
-    target=Math.max(0,Math.min(maxX(),target+d*1.15));
+    target=Math.max(0,Math.min(maxX(),target+d*1.9));
     if(!moved&&target>60){moved=true;hint.style.opacity=0}
     kick();
   },{passive:false});
@@ -1001,7 +1001,7 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
   // idle snap: in a transit segment snap to the nearest panel arrival;
   // inside a hold zone stay put so the user can scrub freely
   // the settle goes on in the direction of travel once a panel is 4% in (one wheel click), so it never pulls the visitor back
-  let snapT;addEventListener('wheel',()=>{clearTimeout(snapT);snapT=setTimeout(()=>{
+  let snapT;addEventListener('wheel',e=>{if(snapT&&Math.abs(e.deltaY)+Math.abs(e.deltaX)<4)return;clearTimeout(snapT);snapT=setTimeout(()=>{snapT=0;
     if(mobile())return;
     const u=target/innerWidth;
     const s=segs.find(s=>u>s.from&&u<s.from+s.len);
@@ -1011,7 +1011,7 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
       else{best=arriveV.reduce((a,v)=>Math.abs(v-u)<Math.abs(a-u)?v:a,0)}
       tau=SETTLE;target=best*innerWidth;kick();
     }
-  },380)},{passive:true});
+  },150)},{passive:true});
 
   addEventListener('resize',()=>{goTo(idx);current=target;kick()});
 })();
