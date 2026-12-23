@@ -501,7 +501,21 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
 #globe{background:transparent}
 @media (max-width:860px), (prefers-reduced-motion: reduce){#globe{background:#101010}}
 </style>
-<script src="/assets/visit.js" defer></script></head>
+<script src="/assets/visit.js" defer></script><style id="tap-targets">/* 44x44 tap floor on phones (WCAG 2.5.8, Apple HIG). Layout kept: small text links grow their hit box with padding and give it back with negative margin. 2026-11-14 */
+@media (max-width:900px){
+  .skip-link{min-height:44px;display:inline-flex;align-items:center}
+  .logo{min-width:44px;padding-block:11px;margin-block:-11px}
+  .tgl,header.on-dark .tgl{width:44px;height:44px}
+  .menu-btn,header.on-dark .menu-btn{min-height:44px}
+  header .nav-cta,header.on-dark .nav-cta{min-height:44px;display:inline-flex;align-items:center}
+  .sg .sg-alt{display:inline-flex;align-items:center;min-height:44px;padding-block:0;border-bottom:0;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:6px}
+  .gift .copy{min-height:44px;min-width:44px}
+  .cta-contact a{display:inline-block;padding-block:14px;margin-block:-14px}
+  .footline .inner>span:has(a){line-height:44px}
+  .footline a{display:inline-block;min-width:44px;text-align:center;border-bottom:0;text-decoration:underline;text-decoration-color:var(--wood-warm);text-underline-offset:3px}
+}
+</style>
+</head>
 <body>
 <!-- intro (2026-11-03, Owner pick A "Draw"): static markup + inline script so the curtain is in the first paint.
      Contract kept from v8-v10: #boot, sessionStorage jtlboot, .off, node removed 700 ms later, Esc skips, reduced motion skips. -->
@@ -511,7 +525,8 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
    tagline settles, then the lockup flies into the nav logo while the curtain lifts like a blind.
    Same contract as the film preloader it replaces: #boot, .off when done, removed after, once per tab
    session (data-key), the done event (data-event), ?hold=1 keeps it up, Escape skips, reduced motion
-   skips. The curtain lifts once the page has loaded, never before 1.45 s, never later than 4.5 s.
+   skips. The curtain lifts once the page is parsed (not once every image is in), never before 0.95 s,
+   never later than 2.5 s (2026-12-24: the old wait for the full load held the headline back 3.5 s).
    Source: HQ ops/runs/intro-ref-2026-11-03/ship/boot-draw.js (one copy per site, keep them equal). */
 (function () {
   'use strict';
@@ -539,30 +554,31 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
   if (D.draw === 'stroke') {
     [].forEach.call(mark.querySelectorAll('path'), function (p, i) {
       p.setAttribute('pathLength', '1'); p.style.strokeDasharray = '1';
-      A(p, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 100 + i * 170, 520, PEN);
+      A(p, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 65 + i * 110, 340, PEN);
     });
   } else {
-    A(mark, [{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], 120, 750, PEN);
+    A(mark, [{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], 80, 490, PEN);
   }
-  [].forEach.call(letters, function (c, i) { A(c, [{ transform: 'translateY(105%)' }, { transform: 'none' }], 560 + i * step, 520); });
-  A(tag, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], 950, 380);
+  [].forEach.call(letters, function (c, i) { A(c, [{ transform: 'translateY(105%)' }, { transform: 'none' }], 360 + i * step * .6, 340); });
+  A(tag, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], 600, 250);
 
   // 2. land: the lockup flies into the real nav logo (measured now, so any width lands exactly)
   function land() {
     if (landed || over || hold) return; landed = true;
+    root.classList.add('lift'); // the hero starts to fade in under the lifting curtain
     var nav = document.querySelector(D.nav), target = nav && nav.querySelector('svg');
     var n = target && target.getBoundingClientRect();
     if (!n || !n.width) { finish(); return; }
     var m = mark.getBoundingClientRect(), s = n.width / m.width;
     A(tag, [{ opacity: 1 }, { opacity: 0 }], 0, 300, 'ease-out', 'forwards');
     if (D.fade) A(word, [{ opacity: 1 }, { opacity: 0 }], 100, 250, 'ease-out', 'forwards');
-    A(lk, [{ transform: 'none' }, { transform: 'translate(' + (n.left - m.left) + 'px,' + (n.top - m.top) + 'px) scale(' + s + ')' }], 100, 700, EIO, 'forwards');
-    A(cur, [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }], 150, 650, EIO, 'forwards');
-    setTimeout(finish, 810);
+    A(lk, [{ transform: 'none' }, { transform: 'translate(' + (n.left - m.left) + 'px,' + (n.top - m.top) + 'px) scale(' + s + ')' }], 40, 480, EIO, 'forwards');
+    A(cur, [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }], 70, 450, EIO, 'forwards');
+    setTimeout(finish, 530);
   }
-  var t0 = performance.now(), MIN = 1450, CAP = 4500, loaded = document.readyState === 'complete';
+  var t0 = performance.now(), MIN = 950, CAP = 2500, loaded = document.readyState !== 'loading';
   function maybe() { if (loaded && performance.now() - t0 >= MIN - 20) land(); }
-  addEventListener('load', function () { loaded = true; maybe(); });
+  document.addEventListener('DOMContentLoaded', function () { loaded = true; maybe(); });
   setTimeout(maybe, MIN); setTimeout(land, CAP);
   addEventListener('keydown', function (e) { if (!over && e.key === 'Escape') finish(); });
   window.BOOTDRAW = { finish: finish, land: land };
@@ -619,7 +635,7 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
         </div>
       </div>
     </nav>
-    <a class="nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener"><span class="nc-l">Book a free 30-min call</span><span class="nc-s" aria-hidden="true">Book a call</span></a>
+    <a class="nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener"><span class="nc-l">Book a free 30-min call</span><span class="nc-s">Book a call</span></a>
   </div>
 </header>
 
@@ -799,7 +815,9 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
   const N=panels.length;
   const darkPanels=[0,2];  // v7: the globe; signature hero (pk-1388) is constant-dark too
   const LABELS=['Hero','About','Globe','Contact'];
-  let target=0,current=0,idx=0,raf=null,moved=false;
+  let target=0,current=0,idx=0,raf=null,moved=false,lastT=0;
+  // easing runs on elapsed time, so a slide takes the same time at 20, 60 or 120 frames a second
+  const FOLLOW=110,SETTLE=190; let tau=FOLLOW; // ms: following the wheel, settling on a panel
   // static mode = small screens OR prefers-reduced-motion; mirrors the CSS media list
   const mobile=()=>matchMedia('(max-width:860px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -835,7 +853,7 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
     return {xu,scrub,move};
   }
   function maxX(){return vlen*innerWidth}
-  function goTo(i){i=Math.max(0,Math.min(N,i));target=arriveV[i]*innerWidth;kick()} // N (not N-1): lets ArrowRight/PageDown from the last panel reach the loop clone; dot buttons never pass i>N-1
+  function goTo(i){i=Math.max(0,Math.min(N,i));tau=SETTLE;target=arriveV[i]*innerWidth;kick()} // N (not N-1): lets ArrowRight/PageDown from the last panel reach the loop clone; dot buttons never pass i>N-1
   window.__goTo=goTo; // v7: the laptop terminal slides to panels
   document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();if(mobile()){panels[+el.dataset.go].scrollIntoView({behavior:'smooth'})}else{goTo(+el.dataset.go)}}));
 
@@ -871,11 +889,12 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
   readStops();
   addEventListener('jtl-theme',()=>{readStops();paintBg(current>0?mapU(current/innerWidth).xu*innerWidth:0)});
   const lerp=(a,b,t)=>a+(b-a)*t;
+  let lastBg='';
   function paintBg(x){
     const p=Math.max(0,Math.min(N,x/innerWidth)); // N (not N-1): STOPS carries one extra wrap-stop for the clone
     const s=Math.min(STOPS.length-2,Math.floor(p)),f=p-s;
     const c=STOPS[s].map((v,i)=>Math.round(lerp(v,STOPS[s+1][i],f)));
-    viewport.style.backgroundColor='rgb('+c[0]+','+c[1]+','+c[2]+')';
+    const v='rgb('+c[0]+','+c[1]+','+c[2]+')';if(v!==lastBg){lastBg=v;viewport.style.backgroundColor=v}
   }
   paintBg(0);
 
@@ -905,6 +924,7 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
       // panels with a hold zone reveal on the user's own scroll, not on arrival
       const pr=HOLD[r.idx]!=null?(m.scrub[r.idx]||0):clamp01(pos-(r.idx-1));
       const on=Math.round(pr*r.words.length);
+      if(on===r.on)return;r.on=on;
       r.words.forEach((w,i)=>w.classList.toggle('on',i<on));
     });
   }
@@ -920,9 +940,10 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
     setTimeout(()=>{gift.classList.remove('done');gift.textContent='Copy ⧉'},1500);
   });
 
-  function kick(){if(!raf)raf=requestAnimationFrame(loop)}
-  function loop(){
-    current+=(target-current)*0.085;
+  function kick(){if(!raf){lastT=0;raf=requestAnimationFrame(loop)}}
+  function loop(now){
+    const dt=lastT?Math.min(100,now-lastT):16.7;lastT=now;
+    current+=(target-current)*(1-Math.exp(-dt/tau));
     if(Math.abs(target-current)<.4){current=target}
     const m=mapU(current/innerWidth);
     window.__xu=m.xu;
@@ -947,12 +968,14 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
     raf=requestAnimationFrame(loop);
   }
 
+  let dir=1;
   // wheel → horizontal
   addEventListener('wheel',e=>{
     if(e.target&&e.target.closest&&e.target.closest('.kb-term'))return; // v7: the terminal log scrolls itself
     if(mobile())return;
     e.preventDefault();
     const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+    tau=FOLLOW;dir=Math.sign(d)||dir;
     target=Math.max(0,Math.min(maxX(),target+d*1.15));
     if(!moved&&target>60){moved=true;hint.style.opacity=0}
     kick();
@@ -977,13 +1000,16 @@ header.on-dark :focus-visible,.dark :focus-visible{outline-color:#B9B9B9}
 
   // idle snap: in a transit segment snap to the nearest panel arrival;
   // inside a hold zone stay put so the user can scrub freely
+  // the settle goes on in the direction of travel once a panel is 4% in (one wheel click), so it never pulls the visitor back
   let snapT;addEventListener('wheel',()=>{clearTimeout(snapT);snapT=setTimeout(()=>{
+    if(mobile())return;
     const u=target/innerWidth;
     const s=segs.find(s=>u>s.from&&u<s.from+s.len);
     if(!s||s.t==='move'){
-      let best=0,bd=1e9;
-      arriveV.forEach(v=>{const d=Math.abs(v-u);if(d<bd){bd=d;best=v}});
-      target=best*innerWidth;kick();
+      let best;
+      if(s){const p=(u-s.from)/s.len,fwd=dir>0?p>.04:p>.96;best=fwd?s.from+s.len:s.from}
+      else{best=arriveV.reduce((a,v)=>Math.abs(v-u)<Math.abs(a-u)?v:a,0)}
+      tau=SETTLE;target=best*innerWidth;kick();
     }
   },380)},{passive:true});
 

@@ -87,6 +87,9 @@ h1 .accent{font-style:italic}
    The label survives as a plain eyebrow; the ornament and the index number do not. */
 .kicker::before,.kicker::after{content:none!important}
 .kicker .ki{display:none!important}
+/* phone header: one row, short label, 44px targets */
+.nc-s{display:none}
+@media (max-width:600px){.nc-l{display:none}.nc-s{display:inline}header{padding:14px 5vw}.nav-cta{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}.header-left{flex-wrap:wrap}.nav{order:3;width:100%}.nav a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
 <script src="/assets/visit.js" defer></script></head>
 <body>
@@ -100,7 +103,7 @@ h1 .accent{font-style:italic}
       <li><a href="/work/">Work</a></li>
     </ul>
   </div>
-  <a class="nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener">Book a free 30-min call</a>
+  <a class="nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener"><span class="nc-l">Book a free 30-min call</span><span class="nc-s">Book a call</span></a>
 </header>
 
 <main class="inner">

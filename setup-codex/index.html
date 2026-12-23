@@ -97,6 +97,16 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-conte
 .nav-row a:hover,.nav-row a:focus-visible,.nav-row a[aria-current="page"]{opacity:1;border-bottom-color:currentColor}
 .nav-cta{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cement);background:var(--navy);border:none;padding:12px 22px;cursor:pointer;transition:background .3s;font-family:inherit;text-decoration:none}
 .nav-cta:hover{background:var(--wood)}
+/* phone header: short label, 44px targets, nothing overlaps the logo */
+.nc-s{display:none}
+@media (max-width:600px){
+  .hdr-right .nc-l{display:none}.hdr-right .nc-s{display:inline}
+  #hdr .hdr-right{gap:8px}
+  #hdr .nav-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;white-space:nowrap}
+  #hdr .menu-btn{min-height:44px;padding:0 12px}
+  #hdr .tgl{width:44px;height:44px;flex:none}
+}
+@media (max-width:340px){#hdr .tgl{display:none}}
 .menu-wrap{position:relative}
 .menu-btn{display:inline-flex;align-items:center;gap:9px;font:700 11px 'Space Mono',monospace;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1px solid rgba(24,24,24,.35);color:var(--navy);padding:11px 16px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .menu-btn:hover,.menu-btn[aria-expanded="true"]{background:var(--navy);color:var(--cement);border-color:var(--navy)}
@@ -220,7 +230,7 @@ section + section{border-top:1px solid var(--line)}
         </div>
       </div>
     </nav>
-    <a class="nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener">Book a free 30-min call</a>
+    <a class="nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener"><span class="nc-l">Book a free 30-min call</span><span class="nc-s">Book a call</span></a>
   </div>
 </header>
 

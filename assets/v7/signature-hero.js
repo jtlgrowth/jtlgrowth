@@ -95,7 +95,7 @@
   if (!b || R) { go(); }
   else {
     var f = 0, h = function () { if (f) return; f = 1; go(); };
-    new MutationObserver(function () { if (!D.getElementById('boot') || b.classList.contains('off')) h(); }).observe(D.body, { attributes: true, subtree: true, childList: true });
+    new MutationObserver(function () { if (!D.getElementById('boot') || /\b(off|lift)\b/.test(b.className)) h(); }).observe(D.body, { attributes: true, subtree: true, childList: true });
     setTimeout(h, 5000);
   }
 })();

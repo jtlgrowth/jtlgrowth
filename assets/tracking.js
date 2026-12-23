@@ -54,7 +54,7 @@
       // With PostHog and Clarity on: a new key asks everyone again (a past yes never covered Clarity).
       withPosthog: {
         key: 'jtl-consent-3',
-        body: 'We use Google Analytics, PostHog and Microsoft Clarity to see which pages get read and where people get stuck, so we know what to fix. All three stay off until you say yes.',
+        body: 'Google Analytics, PostHog and Microsoft Clarity show us which pages get read. All three stay off until you say yes.',
         accept: ' turns on Google Analytics, PostHog and Microsoft Clarity: pages viewed, what you click and how far you scroll, a replay of the visit with everything you type hidden, approximate location from your IP, device, and how you arrived.',
       },
       // JTL black and white: a lifted dark card that reads on the dark and the light pages
@@ -233,27 +233,29 @@
     var css = el('style');
     css.id = 'jtl-consent-css';
     css.textContent =
-      '#jtl-consent{position:fixed;left:24px;bottom:24px;z-index:9000;width:min(380px,calc(100vw - 48px));box-sizing:border-box;' +
-      'background:' + L.bg + ';color:' + L.fg + ';border:1px solid ' + L.line + ';border-radius:16px;padding:20px 22px 18px;' +
-      'box-shadow:0 18px 48px rgba(0,0,0,.45);font-family:inherit;font-size:14px;line-height:1.55;font-weight:500;letter-spacing:-.005em;text-align:left}' +
+      '#jtl-consent{position:fixed;right:96px;bottom:16px;z-index:9000;width:min(840px,calc(100vw - 120px));box-sizing:border-box;display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center;' +
+      'background:' + L.bg + ';color:' + L.fg + ';border:1px solid ' + L.line + ';border-radius:16px;padding:12px 14px 12px 18px;' +
+      'box-shadow:0 18px 48px rgba(0,0,0,.45);font-family:inherit;font-size:13px;line-height:1.45;font-weight:500;letter-spacing:-.005em;text-align:left}' +
       '#jtl-consent[hidden]{display:none}' +
-      '#jtl-consent .jc-h{margin:0 0 8px;font-size:18px;line-height:1.25;font-weight:650;letter-spacing:-.015em;color:' + L.fg + '}' +
-      '#jtl-consent .jc-p{margin:0;color:' + L.body + '}' +
-      '#jtl-consent details{margin-top:10px;font-size:13px;color:' + L.body + '}' +
-      '#jtl-consent summary{cursor:pointer;list-style:none;color:' + L.fg + ';text-decoration:underline;text-underline-offset:3px;width:max-content}' +
+      '#jtl-consent .jc-t{min-width:0}' +
+      '#jtl-consent .jc-h{display:inline;margin:0 .4em 0 0;font-size:13px;line-height:1.45;font-weight:650;color:' + L.fg + '}' +
+      '#jtl-consent .jc-p{display:inline;margin:0 .4em 0 0;font-size:13px;line-height:1.45;color:' + L.body + '}' +
+      '#jtl-consent details{display:inline-block;vertical-align:baseline;margin:0;padding:0;border:0;font-size:13px;line-height:1.45;color:' + L.body + '}' +
+      '#jtl-consent summary{cursor:pointer;list-style:none;color:' + L.fg + ';text-decoration:underline;text-underline-offset:3px;width:max-content;min-width:44px;font-size:13px;line-height:1.45;padding:12px 0;margin:-12px 0}' +
       '#jtl-consent summary::-webkit-details-marker{display:none}' +
+      '#jtl-consent details[open]{display:block}' +
       '#jtl-consent ul{margin:10px 0 0;padding-left:18px}' +
       '#jtl-consent li+li{margin-top:6px}' +
       '#jtl-consent b{color:' + L.fg + ';font-weight:600}' +
       '#jtl-consent a{color:' + L.fg + ';text-decoration:underline;text-underline-offset:3px}' +
-      '#jtl-consent .jc-row{display:flex;gap:10px;margin-top:16px}' +
-      '#jtl-consent button{flex:1;min-height:44px;padding:10px 14px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:14px;line-height:1;font-weight:600;' +
+      '#jtl-consent .jc-row{display:flex;gap:8px}' +
+      '#jtl-consent button{flex:1;min-width:92px;min-height:44px;padding:10px 14px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:14px;line-height:1;font-weight:600;' +
       'border:1px solid ' + L.line + ';background:transparent;color:' + L.fg + ';transition:background .2s,border-color .2s}' +
       '#jtl-consent button:hover{background:' + L.ghostHover + ';border-color:' + L.fg + '}' +
       '#jtl-consent .jc-yes{background:' + L.solidBg + ';border-color:' + L.solidBg + ';color:' + L.solidFg + '}' +
       '#jtl-consent .jc-yes:hover{background:' + L.body + ';border-color:' + L.body + '}' +
       '#jtl-consent button:focus-visible,#jtl-consent summary:focus-visible,#jtl-consent a:focus-visible{outline:2px solid ' + L.fg + ';outline-offset:2px}' +
-      '@media (max-width:520px){#jtl-consent{left:10px;right:10px;bottom:10px;width:auto;padding:16px 18px 14px}}' +
+      '@media (max-width:760px){#jtl-consent{left:10px;right:10px;bottom:10px;width:auto;grid-template-columns:1fr;padding:12px 14px}#jtl-consent .jc-row{margin-top:8px}}' +
       '@media (prefers-reduced-motion:no-preference){#jtl-consent{animation:jcIn .32s cubic-bezier(.2,.7,.2,1) both}}' +
       '@keyframes jcIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}';
     document.head.appendChild(css);
@@ -263,8 +265,9 @@
     b.setAttribute('aria-labelledby', 'jtl-consent-h');
     var h = el('p', 'jc-h', CON.heading);
     h.id = 'jtl-consent-h';
-    b.appendChild(h);
-    b.appendChild(el('p', 'jc-p', CON.body));
+    var tx = el('div', 'jc-t');
+    tx.appendChild(h);
+    tx.appendChild(el('p', 'jc-p', CON.body));
     var d = el('details');
     d.appendChild(el('summary', '', CON.more));
     var ul = el('ul');
@@ -276,7 +279,8 @@
       ul.appendChild(li);
     });
     d.appendChild(ul);
-    b.appendChild(d);
+    tx.appendChild(d);
+    b.appendChild(tx);
     var row = el('div', 'jc-row');
     var yes = el('button', 'jc-yes', CON.accept);
     yes.type = 'button';

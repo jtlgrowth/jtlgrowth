@@ -323,3 +323,8 @@
 #p1 .kb-arrow.drawn .kb-arrow-head,#p1clone .kb-arrow.drawn .kb-arrow-head{opacity:1}
 @media (max-width:1100px){#p1 .kb-arrow,#p1clone .kb-arrow{display:none}#p1 .kb-hint,#p1clone .kb-hint{max-width:none}}
 @media (max-width:860px), (prefers-reduced-motion: reduce){#p1 .kb-arrow-path,#p1clone .kb-arrow-path,#p1 .kb-arrow-head,#p1clone .kb-arrow-head,#p1 .kb-arrow-label,#p1clone .kb-arrow-label{transition:none}}
+
+/* sections off screen hold their loops, so the slide has the whole frame to itself (sideways layout only) */
+@media (min-width:861px) and (prefers-reduced-motion:no-preference){
+  .panel:not(.in) *,.panel:not(.in) *::before,.panel:not(.in) *::after{animation-play-state:paused!important}
+}
