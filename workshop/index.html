@@ -14,20 +14,20 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 <title>Founder AI Workshop, Batch 1 recap · JTL Growth</title>
-<meta name="description" content="Aug 22 to 23, 2026 at Novel Hotel BGC. Two build days where founders built a working AI employee, put it live, and gave it a UI system of their own. The room, the photos, the record.">
+<meta name="description" content="Aug 22 to 23, 2026 at Novel Hotel BGC. Two days where founders built a working AI employee and put it live. The room, the photos, the record.">
 <link rel="canonical" href="https://jtlgrowth.com/workshop/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#121212">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Founder AI Workshop, Batch 1 recap · JTL Growth">
-<meta property="og:description" content="Aug 22 to 23, 2026 at Novel Hotel BGC. Two build days where founders built a working AI employee, put it live, and gave it a UI system of their own. The room, the photos, the record.">
+<meta property="og:description" content="Aug 22 to 23, 2026 at Novel Hotel BGC. Two days where founders built a working AI employee and put it live. The room, the photos, the record.">
 <meta property="og:url" content="https://jtlgrowth.com/workshop/">
 <meta property="og:image" content="https://jtlgrowth.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Expanded:wght@600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,650&family=Space+Mono:wght@400;700&display=swap">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fraunces-italic-650.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 /* PROJECT SETTINGS */
@@ -105,7 +105,7 @@ const SETTINGS = {"brand": {"name": "JTL Growth", "home": "https://jtlgrowth.com
 <main id="main">
 
   <!-- 01 title slide over the recap film -->
-  <section class="pin s-film" data-scene="film" style="--len:200;--len-m:170" aria-labelledby="fh-h">
+  <section class="s-film" data-scene="film" aria-labelledby="fh-h">
     <div class="stage">
       <div class="fh-film"><video muted playsinline loop autoplay preload="auto" poster="/workshop/room-poster.jpg" data-src="/workshop/room.mp4" aria-label="Batch 1 recap film: the room at Novel Hotel BGC"></video></div>
       <div class="fh-scrim" aria-hidden="true"></div>
@@ -115,61 +115,53 @@ const SETTINGS = {"brand": {"name": "JTL Growth", "home": "https://jtlgrowth.com
         <p class="lead">Two build days in BGC with Gwen Ayala and Jamz Jamorol. Day one every founder built an AI employee for their own business and put it live on the internet. Day two they gave it a UI system of their own and published again.</p>
         <div class="ctas"><a class="btn btn-solid" href="https://ayalavirtualassistance.site/ai-workshop-waitlist/" data-setting="content.waitlistHref" data-attr="href"><span data-setting="content.waitlistCta">Join the Batch 3 list ↗</span></a></div>
       </div>
-      <p class="fh-tag eyebrow">Batch 1 recap film · the room, Day 1</p>
-      <span class="slide-no" aria-hidden="true">01</span>
+      <p class="fh-tag meta">Batch 1 recap film, the room on Day 1.</p>
     </div>
   </section>
 
-  <!-- 02 the highlight reel: five slides -->
-  <section class="pin s-slides" data-scene="slides" style="--len:520;--len-m:480" aria-labelledby="hl-h">
-    <div class="stage">
-      <p class="hl-label eyebrow"><span id="hl-h">Two days, in five slides.</span></p>
-      <p class="hl-count eyebrow" aria-hidden="true"><b data-count>01</b> / 05</p>
-      <article class="hl-slide" data-slide style="--i:0">
-        <img src="/workshop/photos/03-room-set.webp" alt="Novel Hotel BGC, set for a build day.">
+  <!-- 02 the two days at a glance -->
+  <section class="flow wrap" aria-labelledby="hl-h">
+      <div class="flow-head" data-reveal><h2 id="hl-h" class="super silver">The two days, at a <span class="serif">glance.</span></h2></div>
+      <div class="hl-grid">
+      <article class="hl-card" data-reveal>
+        <img src="/workshop/photos/03-room-set.webp" alt="Novel Hotel BGC, set for a build day." loading="lazy" decoding="async">
         <div class="hl-copy"><p class="hl-big">2</p><p class="hl-what">build days</p><p class="hl-sub">Aug 22 and 23, 2026, at Novel Hotel BGC.</p></div>
       </article>
-      <article class="hl-slide" data-slide style="--i:1">
-        <img src="/workshop/photos/16-building.webp" alt="Building at the laptops." loading="lazy">
+      <article class="hl-card" data-reveal>
+        <img src="/workshop/photos/16-building.webp" alt="Building at the laptops." loading="lazy" decoding="async">
         <div class="hl-copy"><p class="hl-big">Day 1</p><p class="hl-what">Building an AI employee.</p><p class="hl-sub">Claude Code set up on every founder's own machine, Mac and Windows, walked through live. Shipped live with a public link before the session ended.</p></div>
       </article>
-      <article class="hl-slide" data-slide style="--i:2">
-        <img src="/workshop/photos/31-design-system-live.webp" alt="Creating your design system, live on screen." loading="lazy">
+      <article class="hl-card" data-reveal>
+        <img src="/workshop/photos/31-design-system-live.webp" alt="Creating your design system, live on screen." loading="lazy" decoding="async">
         <div class="hl-copy"><p class="hl-big">Day 2</p><p class="hl-what">Your own UI system.</p><p class="hl-sub">Each system written down as a DESIGN.md file the AI must follow on every page, then applied to Day 1's tool and published again.</p></div>
       </article>
-      <article class="hl-slide" data-slide style="--i:3">
-        <img src="/workshop/photos/26-every-laptop-open.webp" alt="Every laptop open." loading="lazy">
+      <article class="hl-card" data-reveal>
+        <img src="/workshop/photos/26-every-laptop-open.webp" alt="Every laptop open." loading="lazy" decoding="async">
         <div class="hl-copy"><p class="hl-big">Every</p><p class="hl-what">builder shipped a live link before Day 1 ended.</p><p class="hl-sub">Gwen and Jamz on the floor the whole time, with a floor team at the tables.</p></div>
       </article>
-      <article class="hl-slide" data-slide style="--i:4">
-        <img src="/workshop/photos/07-gencys-prime-booth.webp" alt="Gencys Group and Prime booth." loading="lazy">
+      <article class="hl-card" data-reveal>
+        <img src="/workshop/photos/07-gencys-prime-booth.webp" alt="Gencys Group and Prime booth." loading="lazy" decoding="async">
         <div class="hl-copy"><p class="hl-big">5</p><p class="hl-what">booths in the room.</p><p class="hl-sub">Biyahe Ko, Gencys Group, Prime, Valenin Technologies and Kraftina had booths in the room across the two days.</p></div>
       </article>
-      <span class="slide-no" aria-hidden="true">02</span>
-    </div>
+      </div>
   </section>
 
   <!-- 03 built after the room -->
-  <section class="pin s-built" id="built" data-scene="track" style="--len:560;--len-m:620" aria-labelledby="bt-h">
-    <div class="stage">
-      <p class="bgword" aria-hidden="true">Built after</p>
-      <div class="wrap lu-head">
-        <div><p class="eyebrow">What they shipped</p><h2 id="bt-h" class="super silver">Built after the <span class="serif">room.</span></h2></div>
+  <section class="flow wrap" id="built" aria-labelledby="bt-h">
+      <div class="flow-head" data-reveal>
+        <h2 id="bt-h" class="super silver">Built after the <span class="serif">room.</span></h2>
         <p class="lead">What Batch 1 founders shipped in the weeks after, as they posted it in the batch group. <b>Phone clips of their own screens, no retakes.</b></p>
-        <p class="count" aria-hidden="true"><b data-count>01</b> / 08</p>
       </div>
-      <div class="track" data-track>
-        <figure class="bt-item h" data-item><div class="iph land film" style="--ar:832/464"><div class="iph-scr"><video muted playsinline loop preload="none" poster="/workshop/built/village-poster.jpg" data-src="/workshop/built/village.mp4" aria-label="Maycie AI Headquarters as a 3D village"></video></div></div><figcaption><b>Mayz Raviz.</b> Maycie AI Headquarters as a 3D village, one building per department. Day 1, before midnight.</figcaption></figure>
-        <figure class="bt-item v" data-item><div class="iph film" style="--ar:478/850"><div class="iph-scr"><video muted playsinline loop preload="none" poster="/workshop/built/print-poster.jpg" data-src="/workshop/built/print.mp4" aria-label="An AI employee whose only job is to print"></video></div></div><figcaption><b>A Batch 1 founder.</b> An AI employee whose only job is to print, on its first test page. The day after.</figcaption></figure>
-        <figure class="bt-item v" data-item><div class="iph film" style="--ar:1200/2133"><div class="iph-scr"><img src="/workshop/built/nina.webp" alt="Onboarding an AI employee named Nina" loading="lazy"></div></div><figcaption><b>Maria Ellena.</b> Onboarding an AI employee named Nina, the day after. "I can't stop, I want an army."</figcaption></figure>
-        <figure class="bt-item v" data-item><div class="iph film" style="--ar:576/1024"><div class="iph-scr"><video muted playsinline loop preload="none" poster="/workshop/built/clickwave-poster.jpg" data-src="/workshop/built/clickwave.mp4" aria-label="A walkable headquarters for ClickWave Digital Creatives"></video></div></div><figcaption><b>Jovit Ryan.</b> A walkable headquarters for ClickWave Digital Creatives, an avatar per AI employee. Two days after.</figcaption></figure>
-        <figure class="bt-item h" data-item><div class="iph land film" style="--ar:832/464"><div class="iph-scr"><video muted playsinline loop preload="none" poster="/workshop/built/hq-poster.jpg" data-src="/workshop/built/hq.mp4" aria-label="An ops headquarters, sea themed"></video></div></div><figcaption><b>Mayz Raviz.</b> An ops headquarters, sea themed: revenue, leads, quotations and contracts on one screen. Two weeks after.</figcaption></figure>
-        <figure class="bt-item h" data-item><div class="iph land film" style="--ar:832/464"><div class="iph-scr"><video muted playsinline loop preload="none" poster="/workshop/built/site-poster.jpg" data-src="/workshop/built/site.mp4" aria-label="A flip-page catalog site"></video></div></div><figcaption><b>Mayz Raviz.</b> A flip-page catalog site for the furniture and fit-out business, 25 pages.</figcaption></figure>
-        <figure class="bt-item h" data-item><div class="iph land film" style="--ar:832/464"><div class="iph-scr"><video muted playsinline loop preload="none" poster="/workshop/built/workforce-poster.jpg" data-src="/workshop/built/workforce.mp4" aria-label="A second brain vault, graph view"></video></div></div><figcaption><b>Mayz Raviz.</b> A second brain vault for the AI workforce, graph view.</figcaption></figure>
-        <figure class="bt-item h" data-item><div class="film-card" style="aspect-ratio:16/9"><video muted playsinline loop preload="none" poster="/workshop/built/testimonial-poster.jpg" data-src="/workshop/built/testimonial.mp4" aria-label="Mark of Biyahe Ko, recorded in the room"></video></div><figcaption><b>Mark, Biyahe Ko, sponsor.</b> Twenty seconds, recorded in the room, unscripted.</figcaption></figure>
+      <div class="bt-grid">
+        <figure class="bt-item bt-village" data-reveal><div class="iph land film" style="--ar:832/464"><div class="iph-scr"><video muted playsinline loop preload="none" poster="/workshop/built/village-poster.jpg" data-src="/workshop/built/village.mp4" aria-label="Maycie AI Headquarters as a 3D village"></video></div></div><figcaption><b>Mayz Raviz.</b> Maycie AI Headquarters as a 3D village, one building per department. Day 1, before midnight.</figcaption></figure>
+        <figure class="bt-item bt-print" data-reveal><div class="iph film" style="--ar:478/850"><div class="iph-scr"><video muted playsinline loop preload="none" poster="/workshop/built/print-poster.jpg" data-src="/workshop/built/print.mp4" aria-label="An AI employee whose only job is to print"></video></div></div><figcaption><b>A Batch 1 founder.</b> An AI employee whose only job is to print, on its first test page. The day after.</figcaption></figure>
+        <figure class="bt-item bt-nina" data-reveal><div class="iph film" style="--ar:1200/2133"><div class="iph-scr"><img src="/workshop/built/nina.webp" alt="Onboarding an AI employee named Nina" loading="lazy" decoding="async"></div></div><figcaption><b>Maria Ellena.</b> Onboarding an AI employee named Nina, the day after. "I can't stop, I want an army."</figcaption></figure>
+        <figure class="bt-item bt-click" data-reveal><div class="iph film" style="--ar:576/1024"><div class="iph-scr"><video muted playsinline loop preload="none" poster="/workshop/built/clickwave-poster.jpg" data-src="/workshop/built/clickwave.mp4" aria-label="A walkable headquarters for ClickWave Digital Creatives"></video></div></div><figcaption><b>Jovit Ryan.</b> A walkable headquarters for ClickWave Digital Creatives, an avatar per AI employee. Two days after.</figcaption></figure>
+        <figure class="bt-item bt-hq" data-reveal><div class="iph land film" style="--ar:832/464"><div class="iph-scr"><video muted playsinline loop preload="none" poster="/workshop/built/hq-poster.jpg" data-src="/workshop/built/hq.mp4" aria-label="An ops headquarters, sea themed"></video></div></div><figcaption><b>Mayz Raviz.</b> An ops headquarters, sea themed: revenue, leads, quotations and contracts on one screen. Two weeks after.</figcaption></figure>
+        <figure class="bt-item bt-site" data-reveal><div class="iph land film" style="--ar:832/464"><div class="iph-scr"><video muted playsinline loop preload="none" poster="/workshop/built/site-poster.jpg" data-src="/workshop/built/site.mp4" aria-label="A flip-page catalog site"></video></div></div><figcaption><b>Mayz Raviz.</b> A flip-page catalog site for the furniture and fit-out business, 25 pages.</figcaption></figure>
+        <figure class="bt-item bt-force" data-reveal><div class="iph land film" style="--ar:832/464"><div class="iph-scr"><video muted playsinline loop preload="none" poster="/workshop/built/workforce-poster.jpg" data-src="/workshop/built/workforce.mp4" aria-label="A second brain vault, graph view"></video></div></div><figcaption><b>Mayz Raviz.</b> A second brain vault for the AI workforce, graph view.</figcaption></figure>
+        <figure class="bt-item bt-mark" data-reveal><div class="film-card" style="aspect-ratio:16/9"><video muted playsinline loop preload="none" poster="/workshop/built/testimonial-poster.jpg" data-src="/workshop/built/testimonial.mp4" aria-label="Mark of Biyahe Ko, recorded in the room"></video></div><figcaption><b>Mark, Biyahe Ko, sponsor.</b> Twenty seconds, recorded in the room, unscripted.</figcaption></figure>
       </div>
-      <span class="slide-no" aria-hidden="true">03</span>
-    </div>
   </section>
 
   <!-- 04 in their words -->
@@ -232,48 +224,42 @@ const SETTINGS = {"brand": {"name": "JTL Growth", "home": "https://jtlgrowth.com
     <figure class="b2-film" data-reveal><video muted playsinline loop preload="none" poster="/workshop/batch2-poster.webp" data-src="/workshop/batch2.mp4" aria-label="Batch 2 highlight film: Gwen, Jamz and the founders in the room"></video><button class="b2-snd muted" type="button" data-snd aria-pressed="false"><svg aria-hidden="true" class="lucide lucide-volume-x" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><line x1="22" x2="16" y1="9" y2="15" /><line x1="16" x2="22" y1="9" y2="15" /></svg><svg aria-hidden="true" class="lucide lucide-volume-2" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></svg><span>Tap for sound</span></button></figure>
   </section>
 
-  <!-- 07 the room, a horizontal reel that colours in as each photo reaches the centre -->
-  <section class="pin s-reel" data-scene="track" style="--len:460;--len-m:520" aria-labelledby="rl-h">
-    <div class="stage">
-      <p class="bgword" aria-hidden="true">The room</p>
-      <div class="wrap lu-head">
-        <div><p class="eyebrow">Photos</p><h2 id="rl-h" class="super silver">Two days inside the <span class="serif">room.</span></h2></div>
+  <!-- 07 the room: twelve photos, each one colours in as it arrives -->
+  <section class="flow wrap" aria-labelledby="rl-h">
+      <div class="flow-head" data-reveal>
+        <h2 id="rl-h" class="super silver">Two days inside the <span class="serif">room.</span></h2>
         <p class="lead">No stock photos. <b>Photos by Atalia Studios.</b></p>
-        <p class="count" aria-hidden="true"><b data-count>01</b> / 12</p>
       </div>
-      <div class="track" data-track>
-        <figure class="shot" data-item><img src="/workshop/photos/10-room-fills.webp" alt="The room fills. Laptops open." loading="lazy"><figcaption>The room fills. Laptops open.</figcaption></figure>
-        <figure class="shot" data-item><img src="/workshop/photos/09-first-session.webp" alt="First session, Day 1." loading="lazy"><figcaption>First session, Day 1.</figcaption></figure>
-        <figure class="shot" data-item><img src="/workshop/photos/11-pairing.webp" alt="Pairing on a build." loading="lazy"><figcaption>Pairing on a build.</figcaption></figure>
-        <figure class="shot" data-item><img src="/workshop/photos/14-teaching-from-the-floor.webp" alt="A founder teaching from the floor." loading="lazy"><figcaption>A founder teaching from the floor.</figcaption></figure>
-        <figure class="shot" data-item><img src="/workshop/photos/24-the-stack.webp" alt="The stack on screen: twelve tools, one workflow." loading="lazy"><figcaption>The stack on screen: twelve tools, one workflow.</figcaption></figure>
-        <figure class="shot" data-item><img src="/workshop/photos/19-live-support.webp" alt="Live floor support, one build at a time." loading="lazy"><figcaption>Live floor support, one build at a time.</figcaption></figure>
-        <figure class="shot" data-item><img src="/workshop/photos/27-debugging.webp" alt="Debugging with the floor team." loading="lazy"><figcaption>Debugging with the floor team.</figcaption></figure>
-        <figure class="shot" data-item><img src="/workshop/photos/28-something-worked.webp" alt="Something worked." loading="lazy"><figcaption>Something worked.</figcaption></figure>
-        <figure class="shot" data-item><img src="/workshop/photos/30-brand-not-logo.webp" alt="Your brand is not your logo. Day 2 opener." loading="lazy"><figcaption>Your brand is not your logo. Day 2 opener.</figcaption></figure>
-        <figure class="shot" data-item><img src="/workshop/photos/32-reviewing-a-build.webp" alt="Reviewing a build." loading="lazy"><figcaption>Reviewing a build.</figcaption></figure>
-        <figure class="shot" data-item><img src="/workshop/photos/34-jamz-walks-the-room.webp" alt="Jamz walks the room through a build." loading="lazy"><figcaption>Jamz walks the room through a build.</figcaption></figure>
-        <figure class="shot" data-item><img src="/workshop/photos/29-applause.webp" alt="Applause." loading="lazy"><figcaption>Applause.</figcaption></figure>
+      <div class="ph-grid">
+        <figure class="shot big" data-reveal><img src="/workshop/photos/10-room-fills.webp" srcset="/workshop/photos/10-room-fills-800.webp 800w, /workshop/photos/10-room-fills.webp 1600w" sizes="(max-width: 760px) 92vw, 46vw" alt="The room fills. Laptops open." loading="lazy" decoding="async"><figcaption>The room fills. Laptops open.</figcaption></figure>
+        <figure class="shot" data-reveal><img src="/workshop/photos/09-first-session.webp" srcset="/workshop/photos/09-first-session-800.webp 800w, /workshop/photos/09-first-session.webp 1600w" sizes="(max-width: 760px) 46vw, 23vw" alt="First session, Day 1." loading="lazy" decoding="async"><figcaption>First session, Day 1.</figcaption></figure>
+        <figure class="shot" data-reveal><img src="/workshop/photos/11-pairing.webp" srcset="/workshop/photos/11-pairing-800.webp 800w, /workshop/photos/11-pairing.webp 1600w" sizes="(max-width: 760px) 46vw, 23vw" alt="Pairing on a build." loading="lazy" decoding="async"><figcaption>Pairing on a build.</figcaption></figure>
+        <figure class="shot" data-reveal><img src="/workshop/photos/14-teaching-from-the-floor.webp" srcset="/workshop/photos/14-teaching-from-the-floor-800.webp 800w, /workshop/photos/14-teaching-from-the-floor.webp 1600w" sizes="(max-width: 760px) 46vw, 23vw" alt="A founder teaching from the floor." loading="lazy" decoding="async"><figcaption>A founder teaching from the floor.</figcaption></figure>
+        <figure class="shot" data-reveal><img src="/workshop/photos/24-the-stack.webp" srcset="/workshop/photos/24-the-stack-800.webp 800w, /workshop/photos/24-the-stack.webp 1600w" sizes="(max-width: 760px) 46vw, 23vw" alt="The stack on screen: twelve tools, one workflow." loading="lazy" decoding="async"><figcaption>The stack on screen: twelve tools, one workflow.</figcaption></figure>
+        <figure class="shot big" data-reveal><img src="/workshop/photos/19-live-support.webp" srcset="/workshop/photos/19-live-support-800.webp 800w, /workshop/photos/19-live-support.webp 1600w" sizes="(max-width: 760px) 92vw, 46vw" alt="Live floor support, one build at a time." loading="lazy" decoding="async"><figcaption>Live floor support, one build at a time.</figcaption></figure>
+        <figure class="shot big" data-reveal><img src="/workshop/photos/27-debugging.webp" srcset="/workshop/photos/27-debugging-800.webp 800w, /workshop/photos/27-debugging.webp 1600w" sizes="(max-width: 760px) 92vw, 46vw" alt="Debugging with the floor team." loading="lazy" decoding="async"><figcaption>Debugging with the floor team.</figcaption></figure>
+        <figure class="shot" data-reveal><img src="/workshop/photos/28-something-worked.webp" srcset="/workshop/photos/28-something-worked-800.webp 800w, /workshop/photos/28-something-worked.webp 1600w" sizes="(max-width: 760px) 46vw, 23vw" alt="Something worked." loading="lazy" decoding="async"><figcaption>Something worked.</figcaption></figure>
+        <figure class="shot" data-reveal><img src="/workshop/photos/30-brand-not-logo.webp" srcset="/workshop/photos/30-brand-not-logo-800.webp 800w, /workshop/photos/30-brand-not-logo.webp 1600w" sizes="(max-width: 760px) 46vw, 23vw" alt="Your brand is not your logo. Day 2 opener." loading="lazy" decoding="async"><figcaption>Your brand is not your logo. Day 2 opener.</figcaption></figure>
+        <figure class="shot" data-reveal><img src="/workshop/photos/32-reviewing-a-build.webp" srcset="/workshop/photos/32-reviewing-a-build-800.webp 800w, /workshop/photos/32-reviewing-a-build.webp 1600w" sizes="(max-width: 760px) 46vw, 23vw" alt="Reviewing a build." loading="lazy" decoding="async"><figcaption>Reviewing a build.</figcaption></figure>
+        <figure class="shot" data-reveal><img src="/workshop/photos/34-jamz-walks-the-room.webp" srcset="/workshop/photos/34-jamz-walks-the-room-800.webp 800w, /workshop/photos/34-jamz-walks-the-room.webp 1600w" sizes="(max-width: 760px) 46vw, 23vw" alt="Jamz walks the room through a build." loading="lazy" decoding="async"><figcaption>Jamz walks the room through a build.</figcaption></figure>
+        <figure class="shot big" data-reveal><img src="/workshop/photos/29-applause.webp" srcset="/workshop/photos/29-applause-800.webp 800w, /workshop/photos/29-applause.webp 1600w" sizes="(max-width: 760px) 92vw, 46vw" alt="Applause." loading="lazy" decoding="async"><figcaption>Applause.</figcaption></figure>
       </div>
-      <span class="slide-no" aria-hidden="true">07</span>
-    </div>
   </section>
 
   <!-- 08 wall of wins + who taught it -->
   <section class="wrap" aria-labelledby="wall-h">
     <div class="wall">
-      <figure data-reveal><img src="/workshop/photos/37-wall-of-wins-sheet.webp" alt="The Wall of Wins sheet, Day 2." loading="lazy"><figcaption class="meta">The Wall of Wins sheet, Day 2.</figcaption></figure>
+      <figure data-reveal><img src="/workshop/photos/37-wall-of-wins-sheet.webp" alt="The Wall of Wins sheet, Day 2." loading="lazy" decoding="async"><figcaption class="meta">The Wall of Wins sheet, Day 2.</figcaption></figure>
       <div data-reveal style="display:grid;gap:20px;align-content:end">
-        <p class="eyebrow">Wall of Wins</p>
         <h2 id="wall-h" class="super silver">Wall of <span class="serif">Wins.</span></h2>
         <p class="story">The wall where founders posted what they shipped, <b>as it stood at the end of the two days.</b></p>
-        <figure><img src="/workshop/photos/38-reading-the-wall.webp" alt="Reading the Wall of Wins." loading="lazy" style="aspect-ratio:3/2"><figcaption class="meta">Reading the Wall of Wins.</figcaption></figure>
+        <figure><img src="/workshop/photos/38-reading-the-wall.webp" alt="Reading the Wall of Wins." loading="lazy" decoding="async" style="aspect-ratio:3/2"><figcaption class="meta">Reading the Wall of Wins.</figcaption></figure>
       </div>
     </div>
     <p class="eyebrow" data-reveal>Who taught it</p>
     <div class="speakers">
-      <article class="speaker" data-reveal><p class="eyebrow">Speaker 01</p><h3 class="xp">Gwen Ayala</h3><p>Marketing with AI, systems and the lead engine. Founder, Ayala Virtual Assistance and Filipina Women in Business. Co-founder, Robots and Coffee.</p></article>
-      <article class="speaker" data-reveal><p class="eyebrow">Speaker 02</p><h3 class="xp">Jamz Jamorol</h3><p>AI employees, build and tech, with live floor support all the way through. Founder, JTL Growth. Co-founder, Ayala Virtual Assistance and Robots and Coffee.</p></article>
+      <article class="speaker" data-reveal><h3 class="xp">Gwen Ayala</h3><p>Marketing with AI, systems and the lead engine. Founder, Ayala Virtual Assistance and Filipina Women in Business. Co-founder, Robots and Coffee.</p></article>
+      <article class="speaker" data-reveal><h3 class="xp">Jamz Jamorol</h3><p>AI employees, build and tech, with live floor support all the way through. Founder, JTL Growth. Co-founder, Ayala Virtual Assistance and Robots and Coffee.</p></article>
     </div>
   </section>
 
@@ -284,7 +270,7 @@ const SETTINGS = {"brand": {"name": "JTL Growth", "home": "https://jtlgrowth.com
   </section>
 
   <!-- 09 one more thing -->
-  <section class="pin s-omt" data-scene="omt" style="--len:300;--len-m:260" aria-labelledby="omt-h">
+  <section class="s-omt" data-scene="omt" data-play="4600" aria-labelledby="omt-h">
     <div class="stage">
       <div class="spot" aria-hidden="true"></div>
       <div class="vignette" aria-hidden="true"></div>
@@ -297,7 +283,6 @@ const SETTINGS = {"brand": {"name": "JTL Growth", "home": "https://jtlgrowth.com
         </div>
         <p class="more"><a class="textlink" href="https://ayalavirtualassistance.site/robots-and-coffee/" data-setting="content.rncHref" data-attr="href">Robots &amp; Coffee ↗</a></p>
       </div>
-      <span class="slide-no" aria-hidden="true">09</span>
     </div>
   </section>
 
@@ -322,7 +307,7 @@ const SETTINGS = {"brand": {"name": "JTL Growth", "home": "https://jtlgrowth.com
     </nav>
   </div>
 </footer>
-<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:16px 16px 24px"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal -->
+<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:16px 16px 24px"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" decoding="async" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" decoding="async" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" decoding="async" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal -->
 
 <script src="/assets/v8/launch.js"></script>
 </body>

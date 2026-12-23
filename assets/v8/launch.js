@@ -1,6 +1,8 @@
 /* 03-keynote "Launch Night": one scroll engine for services.html, workshop.html, work.html.
-   Vanilla, no library, file:// safe (no fetch). Every pinned scene reads one progress value p (0 to 1)
-   from its section and scrubs forward with it. Motion is directional only; nothing loops or bobs.
+   Vanilla, no library, file:// safe (no fetch). The page scrolls with the browser: no section is ever held in
+   place (Owner 2026-12-24). A scene reads one progress value p (0 to 1). With data-play="<ms>" p runs once on a
+   timer when the scene arrives, then stays at the end; without it p follows the section as it passes by.
+   Motion is directional only; nothing loops or bobs.
    Reduced motion (or SETTINGS.behavior.animations = false) adds html.still: no scene runs, CSS stacks them. */
 (() => {
   const root = document.documentElement;
@@ -129,7 +131,9 @@
       order.forEach((i) => {
         const el = new Image(); el.decoding = 'async';
         const rec = (imgs[i] = { el, ok: false });
-        el.onload = () => { rec.ok = true; if (Math.abs(i - Math.round(want * (srcs.length - 1))) < 5) { cur = -1; draw(want); } };
+        // decoded before it is drawn, so no frame of the scroll waits for a picture
+        const ready = () => { rec.ok = true; if (Math.abs(i - Math.round(want * (srcs.length - 1))) < 5) { cur = -1; draw(want); } };
+        el.onload = () => el.decode().then(ready, ready);
         el.src = srcs[i];
       });
     }
@@ -145,58 +149,17 @@
   /* ---------- scene handlers ---------- */
   const H = {};
 
-  /* WORK 01: the lid opens under the spotlight */
+  /* WORK 01: the lid opens as the laptop rises up the screen */
   H.open = {
-    init(el, st) { st.copy = $('.open-copy', el); },
+    init(el, st) { st.lap = $('.open-lap', el); },
     frame(el, p, st) {
-      // the copy is gone by p 0.2, before the lid starts to move, so the two never cross
-      const ph = phone();
-      const q = ease(band(p, 0.2, 0.66));
-      set(el, '--lid', `${lerp(-34, 0, q)}deg`);
-      set(el, '--sc', lerp(ph ? 0.9 : 0.56, 1, q));
-      set(el, '--ty', `${lerp(ph ? 0 : 15, 0, q)}vh`);
-      const c = band(p, 0.02, 0.2);
-      st.copy.style.opacity = String(1 - c);
-      st.copy.style.transform = `translate3d(0,${(-c * 26).toFixed(2)}vh,0)`;
-      set(el, '--tag', band(p, 0.7, 0.86));
-    },
-  };
-
-  /* generic horizontal walk: laptop line-up, built-after-the-room, photo reel */
-  H.track = {
-    init(el, st) {
-      st.track = $('[data-track]', el);
-      st.items = $$('[data-item]', st.track);
-      st.count = $('[data-count]', el);
-      st.bg = $('.bgword', el);
-      this.resize(el, st);
-    },
-    resize(el, st) {
-      st.centers = st.items.map((it) => it.offsetLeft + it.offsetWidth / 2);
-      st.ws = st.items.map((it) => it.offsetWidth);
-    },
-    frame(el, p, st) {
-      const vw = innerWidth, n = st.items.length;
-      const q = band(p, 0.05, 0.95);
-      const x = vw / 2 - lerp(st.centers[0], st.centers[n - 1], q);
-      st.track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
-      let best = 0, bd = 1e9;
-      st.items.forEach((it, i) => {
-        const raw = (st.centers[i] + x - vw / 2) / (st.ws[i] * 0.85 + 60);
-        const a = Math.min(Math.abs(raw), 1);
-        if (Math.abs(raw) < bd) { bd = Math.abs(raw); best = i; }
-        it.style.transform = `scale(${(1 - 0.12 * a).toFixed(4)})`;
-        set(it, '--cap', clamp(1 - a * 1.8));
-        set(it, '--dim', a * 0.6);
-        set(it, '--g', clamp(a * 1.8));
-      });
-      if (st.count) st.count.textContent = String(best + 1).padStart(2, '0');
-      if (st.bg) st.bg.style.transform = `translate3d(${(x * 0.3).toFixed(1)}px,-50%,0)`;
+      const vh = innerHeight, q = clamp((vh * 0.9 - st.lap.getBoundingClientRect().top) / (vh * 0.65));
+      set(el, '--lid', `${lerp(-34, 0, ease(q))}deg`);
     },
   };
 
   /* WORK 03: phone line-up. Desktop: seven phones rise off the floor and fan out past both edges, their names in
-     one row over the floor fade. Phone: a walk past each phone at about 80% of the width. */
+     one row over the floor fade. Phone: a plain two-column grid, laid out in the stylesheet. */
   H.pocket = {
     init(el, st) {
       st.items = $$('.pk-item', el); st.idx = st.items.map((it) => +it.dataset.i);
@@ -230,15 +193,7 @@
           set(st.caps[k], '--cap', cap);
         });
       } else {
-        const step = pw * 0.98, q = band(p, 0.06, 0.94);
-        const at = lerp(-3, 3, q);
-        st.items.forEach((it, k) => {
-          const i = st.idx[k];
-          const d = i - at, a = Math.min(Math.abs(d), 1);
-          it.style.transform = `translate3d(${(d * step).toFixed(1)}px,0,0)`;
-          set(it, '--s', 1 - 0.16 * a);
-          set(it, '--cap', clamp(1 - Math.abs(d) * 1.8));
-        });
+        st.items.forEach((it) => { it.style.transform = ''; it.style.removeProperty('--s'); });
       }
     },
   };
@@ -379,79 +334,23 @@
   };
 
 
-  /* ---------- ship graft: /work/ laptop line-up at 390, paged reel with a hold on each (G9).
-     Desktop is byte-identical to H.track. Phone replaces the continuous sweep with a stepped
-     walk between visual positions (CSS order puts the AVAS portal first), the same rhythm as
-     05-exhibition's wallReel: position only ever grows with scroll (directional, G9/G10 spirit). */
-  H.tracklap = {
-    init(el, st) {
-      st.track = $('[data-track]', el);
-      st.items = $$('[data-item]', st.track);
-      st.count = $('[data-count]', el);
-      st.bg = $('.bgword', el);
-      this.resize(el, st);
-    },
-    resize(el, st) {
-      st.centers = st.items.map((it) => it.offsetLeft + it.offsetWidth / 2);
-      st.ws = st.items.map((it) => it.offsetWidth);
-      st.order = st.items.map((it, i) => i).sort((a, b) => st.centers[a] - st.centers[b]);
-      st.xs = st.order.map((i) => -st.centers[i]);
-    },
-    frame(el, p, st) {
-      if (phone()) {
-        const n = st.xs.length;
-        const raw = clamp(band(p, 0.04, 0.94)) * (n - 1);
-        const i = Math.min(n - 2, Math.floor(raw)), f = raw - i;
-        const x = lerp(st.xs[i], st.xs[i + 1], inout(band(f, 0.2, 0.8))) + innerWidth / 2;
-        st.track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
-        const cur = st.order[Math.min(n - 1, Math.round(raw))];
-        st.items.forEach((it, k) => {
-          const on = k === cur ? 1 : 0;
-          set(it, '--cap', on);
-          set(it, '--dim', on ? 0 : 0.6);
-          set(it, '--g', on ? 0 : 1.2);
-          it.style.transform = '';
-        });
-        if (st.count) st.count.textContent = String(st.order.indexOf(cur) + 1).padStart(2, '0');
-        if (st.bg) st.bg.style.transform = `translate3d(${(x * 0.3).toFixed(1)}px,-50%,0)`;
-        return;
-      }
-      H.track.frame(el, p, st);
-    },
-  };
-
-  /* ---------- ship graft: services travelling line, one OA beat between tier 2 and tier 3.
-     Position is a straight function of the pin's own progress p, so it only ever moves one way. ---------- */
+  /* SERVICES, the one rule: two lines come in from each side and meet as the section reaches the middle */
   H.rule = {
-    init(el, st) { st.track = $('.rule-track', el); },
-    frame(el, p, st) {
-      const from = innerWidth * 0.6, to = -(st.track.scrollWidth - innerWidth * 0.4);
-      st.track.style.transform = `translate3d(${(from + (to - from) * p).toFixed(1)}px,0,0)`;
-    },
+    frame(el, p) { set(el, '--away', 1 - ease(band(p, 0.08, 0.5))); },
   };
 
-  /* SERVICES 01: four slabs, stacked, then an exploded view with a label per tier */
+  /* SERVICES 01: four slabs, stacked, then an exploded view */
   H.stack = {
-    init(el, st) { st.slabs = $$('.slab', el); st.labels = $$('.slab-labels li', el); st.box = $('.slabs', el); },
+    init(el, st) { st.slabs = $$('.slab', el); },
     frame(el, p, st) {
       const e = inout(band(p, 0.08, 0.58));
       set(el, '--gap', lerp(1.6, phone() ? 6 : 7.6, e));
-      const br = st.box.getBoundingClientRect();
-      st.slabs.forEach((s, i) => {
-        const on = band(p, 0.28 + i * 0.07, 0.4 + i * 0.07);
-        set(s, '--lit', lerp(0.3, 1, on));
-        const lb = st.labels[i];
-        if (!lb) return;
-        const r = s.firstElementChild.getBoundingClientRect();
-        set(lb, '--ly', `${(r.top + r.height / 2 - br.top).toFixed(1)}px`);
-        set(lb, '--lx', `${(r.right - br.left + 18).toFixed(1)}px`);
-        set(lb, '--lo', on);
-      });
+      st.slabs.forEach((s, i) => set(s, '--lit', lerp(0.3, 1, band(p, 0.28 + i * 0.07, 0.4 + i * 0.07))));
       set(el, '--ln-o', band(p, 0.68, 0.82));
     },
   };
 
-  /* SERVICES tiers: the device slides in as the slide arrives, then holds while pinned */
+  /* SERVICES tiers: the device slides in as the section arrives */
   H.tier = {
     frame(el, p, st, r) {
       const arrive = clamp((innerHeight - r.top) / innerHeight);
@@ -460,29 +359,12 @@
     },
   };
 
-  /* WORKSHOP 01: the recap film under the title, the scrim lifts */
+  /* WORKSHOP 01: the recap film under the title. The scrim lifts and the title leaves as the film scrolls away */
   H.film = {
-    frame(el, p) {
-      set(el, '--c-o', 1 - band(p, 0.08, 0.5));
-      set(el, '--sc-o', lerp(1, 0.2, band(p, 0.1, 0.6)));
-      set(el, '--tag', band(p, 0.55, 0.75));
-    },
-  };
-
-  /* WORKSHOP 02: the highlight reel, one full-screen slide per fact, each wipes in from the right */
-  H.slides = {
-    init(el, st) { st.sl = $$('[data-slide]', el); st.count = $('[data-count]', el); },
-    frame(el, p, st) {
-      const n = st.sl.length, q = band(p, 0.02, 0.98), seg = 1 / n;
-      let cur = 0;
-      st.sl.forEach((s, i) => {
-        const enter = i === 0 ? 1 : inout(band(q, i * seg - seg * 0.5, i * seg));
-        if (enter > 0.5) cur = i;
-        set(s, '--wipe', (1 - enter) * 100);
-        set(s, '--zs', lerp(1.12, 1, band(q, i * seg - seg * 0.5, (i + 1) * seg)));
-        set(s, '--co', i === 0 ? 1 - 0 : band(q, i * seg - seg * 0.12, i * seg + seg * 0.12));
-      });
-      if (st.count) st.count.textContent = String(cur + 1).padStart(2, '0');
+    frame(el, p, st, r) {
+      const gone = clamp(-r.top / r.height);
+      set(el, '--c-o', 1 - band(gone, 0.3, 0.75));
+      set(el, '--sc-o', lerp(1, 0.3, band(gone, 0.05, 0.6)));
     },
   };
 
@@ -510,35 +392,50 @@
   };
 
   /* ---------- engine ---------- */
-  const scenes = $$('[data-scene]').map((el) => ({ el, h: H[el.dataset.scene], st: {} }));
-  function progress(el, r) {
-    const len = r.height - innerHeight;
-    if (len <= 0) return r.top <= 0 ? 1 : 0;
-    return clamp(-r.top / len);
-  }
+  const scenes = $$('[data-scene]').map((el) => ({ el, h: H[el.dataset.scene], st: {}, ms: +el.dataset.play || 0, p: 0 })).filter((s) => s.h);
+  const draw = (s, r = s.el.getBoundingClientRect()) => {
+    const vh = innerHeight;
+    s.h.frame(s.el, s.ms ? s.p : clamp((vh - r.top) / (vh + r.height)), s.st, r);
+  };
   let ticking = false;
   function frame(all) {
     ticking = false;
     const vh = innerHeight;
     for (const s of scenes) {
-      if (!s.h || !s.h.frame) continue;
+      if (s.ms && !all) continue;
       const r = s.el.getBoundingClientRect();
-      if (!all && (r.bottom < -vh * 0.5 || r.top > vh * 1.5)) continue;
-      const p = s.el.classList.contains('pin') ? progress(s.el, r) : clamp((vh - r.top) / (vh + r.height));
-      s.h.frame(s.el, p, s.st, r);
+      if (all || (r.bottom > -vh * 0.5 && r.top < vh * 1.5)) draw(s, r);
     }
   }
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => frame(false)); } };
+  const measure = () => { scenes.forEach((s) => s.h.resize && s.h.resize(s.el, s.st)); frame(true); };
+
+  // a timed scene waits for the curtain, starts when 40% of it is on screen, and plays once
+  const opensAt = performance.now() + (curtain && !curtain.classList.contains('gone') ? 1500 : 0);
+  function play(s) {
+    const t0 = Math.max(performance.now(), opensAt);
+    const step = (now) => { s.p = clamp((now - t0) / s.ms); draw(s); if (s.p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  const arrive = new IntersectionObserver((es) => es.forEach((e) => {
+    const s = scenes.find((x) => x.el === e.target);
+    const passed = !e.isIntersecting && e.boundingClientRect.bottom <= 0;
+    if (e.intersectionRatio < 0.4 && !passed) return;
+    arrive.unobserve(e.target);
+    if (passed) { s.p = 1; draw(s); } else play(s); // jumped over: it is already finished on the way back up
+  }), { threshold: [0, 0.4] });
+
   if (rm) {
-    scenes.forEach((s) => s.h && s.h.still && s.h.still(s.el, s.st));
+    scenes.forEach((s) => s.h.still && s.h.still(s.el, s.st));
   } else {
-    scenes.forEach((s) => s.h && s.h.init && s.h.init(s.el, s.st));
+    scenes.forEach((s) => s.h.init && s.h.init(s.el, s.st));
     addEventListener('scroll', req, { passive: true });
     let rt;
-    addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { scenes.forEach((s) => s.h && s.h.resize && s.h.resize(s.el, s.st)); frame(true); }, 120); });
+    addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 120); });
     frame(true);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { scenes.forEach((s) => s.h && s.h.resize && s.h.resize(s.el, s.st)); frame(true); });
-    addEventListener('load', () => { scenes.forEach((s) => s.h && s.h.resize && s.h.resize(s.el, s.st)); frame(true); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    addEventListener('load', measure);
+    scenes.filter((s) => s.ms).forEach((s) => arrive.observe(s.el));
   }
 })();
 

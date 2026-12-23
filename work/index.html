@@ -14,20 +14,20 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 <title>Work: JTL Growth</title>
-<meta name="description" content="Live proof: real client systems and our own products, built and running on the stack we sell. FWIB, the JTL Growth site, AVAS Night Shift, Robots &amp; Coffee, Oras, the Batch 1 workshop, and our own apps on film.">
+<meta name="description" content="Live proof: real client systems and our own products, built on the stack we sell. FWIB, AVAS Night Shift, Robots &amp; Coffee, and our own apps on film.">
 <link rel="canonical" href="https://jtlgrowth.com/work/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#121212">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Work: JTL Growth">
-<meta property="og:description" content="Live proof: real client systems and our own products, built and running on the stack we sell. FWIB, the JTL Growth site, AVAS Night Shift, Robots &amp; Coffee, Oras, the Batch 1 workshop, and our own apps on film.">
+<meta property="og:description" content="Live proof: real client systems and our own products, built on the stack we sell. FWIB, AVAS Night Shift, Robots &amp; Coffee, and our own apps on film.">
 <meta property="og:url" content="https://jtlgrowth.com/work/">
 <meta property="og:image" content="https://jtlgrowth.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Expanded:wght@600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,650&family=Space+Mono:wght@400;700&display=swap">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fraunces-italic-650.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 /* PROJECT SETTINGS */
@@ -72,7 +72,7 @@ const SETTINGS = {"brand": {"name": "JTL Growth", "home": "https://jtlgrowth.com
 .xw-phone video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:34px;background:var(--screen-off)}
 .film-slide.xw-tall{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
 .xw-snd{position:absolute;right:18px;bottom:18px;z-index:2;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);
-  background:var(--pill-bg);color:var(--white);font:700 11px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+  background:var(--pill-bg);color:var(--white);font:600 14px/1 var(--font-body);cursor:pointer}
 .xw-snd:hover,.xw-snd:focus-visible{border-color:var(--white)}
 .xw-snd:focus-visible{outline:2px solid var(--white);outline-offset:3px}
 .xw-case{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:5vw;align-items:center}
@@ -90,13 +90,13 @@ a.xw-app:hover,a.xw-app:focus-visible{box-shadow:0 0 0 1px var(--line-strong);tr
 a.xw-app:focus-visible{outline:2px solid var(--white);outline-offset:3px}
 .xw-app img,.xw-mono{width:64px;height:64px;border-radius:15px;margin-bottom:10px}
 .xw-mono{display:grid;place-items:center;background:var(--ink-3);box-shadow:inset 0 0 0 1px var(--line-strong);font:800 30px/1 var(--font-display);color:var(--white)}
-.xw-app-k{font:700 10.5px/1.2 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.xw-app-k{font:500 14px/1.2 var(--font-body);color:var(--muted)}
 .xw-app b{font:700 20px/1.2 var(--font-body);letter-spacing:-.01em}
 .xw-app>span:last-of-type{font-size:15px;line-height:1.5;color:var(--muted)}
 .xw-soon .xw-app{overflow:hidden}
 .xw-soon .xw-app>span:last-of-type{filter:blur(4px);user-select:none}
 .xw-soon .xw-app::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--ink) 55%,transparent));pointer-events:none}
-.xw-soon em{position:absolute;top:18px;right:18px;z-index:1;font:700 10.5px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--white);
+.xw-soon em{position:absolute;top:18px;right:18px;z-index:1;font:600 13px/1 var(--font-body);font-style:normal;color:var(--white);
   padding:7px 10px 6px;border-radius:var(--radius-pill);background:var(--pill-bg);box-shadow:inset 0 0 0 1px var(--line-strong);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .xw-reel{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .xw-clip{margin:0;display:grid;gap:10px}
@@ -109,6 +109,7 @@ a.xw-app:focus-visible{outline:2px solid var(--white);outline-offset:3px}
 .xw-stings{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px) minmax(0,240px);gap:16px;align-items:end}
 .xw-stings-copy{display:grid;gap:12px;align-self:center}
 @media (max-width:900px){
+  .xw-snd{min-height:44px}
   .xw-case,.film-slide.xw-tall{grid-template-columns:1fr;gap:28px}
   .xw-reel{grid-template-columns:1fr}
   .xw-stings{grid-template-columns:1fr 1fr}
@@ -160,13 +161,11 @@ a.xw-app:focus-visible{outline:2px solid var(--white);outline-offset:3px}
 
 <main id="main">
 
-  <!-- 01 the opener: the lid opens under a spotlight, the AVAS portal on screen -->
-  <section class="pin s-open" data-scene="open" style="--len:180;--len-m:170" aria-labelledby="open-h">
-    <div class="stage">
+  <!-- 01 the opener: the lid opens under a spotlight as the AVAS portal rises up the screen -->
+  <section class="s-open" data-scene="open" aria-labelledby="open-h">
       <div class="spot" aria-hidden="true"></div>
       <div class="vignette" aria-hidden="true"></div>
       <div class="open-copy">
-        <p class="eyebrow">Live proof · JTL Growth</p>
         <h1 id="open-h" class="mega silver">Everything here is <span class="serif">live.</span></h1>
         <p class="lead">Real client systems and our own products, built by hand. <b>We run the agency on the same systems we sell,</b> and every screen on this page is the real product.</p>
       </div>
@@ -179,72 +178,63 @@ a.xw-app:focus-visible{outline:2px solid var(--white);outline-offset:3px}
           <div class="lap3d-deck" aria-hidden="true"><span class="dk-keys"></span><span class="dk-pad"></span></div>
         </div>
       </div>
-      <p class="open-tag eyebrow">On screen: the AVAS portal, fresh, on stand-in data</p>
-      <span class="slide-no" aria-hidden="true">01</span>
-    </div>
+      <p class="open-tag meta">On screen: the AVAS portal, on stand-in data.</p>
   </section>
 
-  <!-- 02 the line-up: seven laptops, fresh screens, walk it -->
-  <section class="pin s-lineup" id="grid" data-scene="tracklap" style="--len:560;--len-m:620" aria-labelledby="lu-h">
-    <div class="stage">
-      <p class="bgword" aria-hidden="true">The line-up</p>
-      <div class="wrap lu-head">
-        <div><p class="eyebrow">Shipped work</p><h2 id="lu-h" class="super silver">The line-up.</h2></div>
-        <p class="lead">Seven builds on this shelf, more further down; the AVAS portal runs on stand-in data. <b>Scroll to walk it.</b></p>
-        <p class="count" aria-hidden="true"><b data-count>01</b> / 07</p>
+  <!-- 02 the line-up: one laptop at full size, six under it -->
+  <section class="flow wrap" id="grid" aria-labelledby="lu-h">
+      <div class="flow-head" data-reveal>
+        <h2 id="lu-h" class="super silver">The line-up.</h2>
+        <p class="lead">Seven builds on this shelf, more further down. The AVAS portal runs on stand-in data.</p>
       </div>
-      <div class="track" data-track>
-        <article class="lu-item" id="fwib" data-item>
-          <div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/fwib-dpr1.webp" alt="FWIB home page on a laptop" loading="lazy"><span class="lu-dim"></span></div></div><div class="mbp-base"></div></div>
-          <div class="lu-cap"><h3 class="xp lu-name">FWIB</h3><p>Community platform for Filipina founders. Live and growing.</p><p class="tags">Community · Member directory · Live</p><a class="cs-link" href="/work/fwib/">Read the build <span class="arr">↗</span></a><a href="https://filipinawomeninbusiness.com/">Open ↗</a></div>
+      <div class="lu-grid">
+        <article class="lu-item lu-first" id="fwib" data-reveal>
+          <div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/fwib-dpr1.webp" alt="FWIB home page on a laptop" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div>
+          <div class="lu-cap"><h3 class="lu-name">FWIB</h3><p>Community platform for Filipina founders. Live and growing.</p><p class="tags">Community · Member directory · Live</p><p class="lu-links"><a class="textlink" href="/work/fwib/">Read the build</a><a class="textlink" href="https://filipinawomeninbusiness.com/">Open the site ↗</a></p></div>
         </article>
-        <article class="lu-item" id="jtl" data-item>
-          <div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/jtl-dpr1.webp" alt="JTL Growth home page on a laptop" loading="lazy"><span class="lu-dim"></span></div></div><div class="mbp-base"></div></div>
-          <div class="lu-cap"><h3 class="xp lu-name">JTL Growth</h3><p>This site. Hand-coded, no page builder, domain to live HTTPS.</p><p class="tags">Agency site · Horizontal scroll · Live</p><a class="cs-link" href="/work/jtl-growth/">Read the build <span class="arr">↗</span></a><a href="/">Open ↗</a></div>
+        <article class="lu-item" id="jtl" data-reveal>
+          <div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/jtl-dpr1.webp" alt="JTL Growth home page on a laptop" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div>
+          <div class="lu-cap"><h3 class="lu-name">JTL Growth</h3><p>This site. Hand-coded, no page builder, domain to live HTTPS.</p><p class="tags">Agency site · Hand-coded · Live</p><p class="lu-links"><a class="textlink" href="/work/jtl-growth/">Read the build</a><a class="textlink" href="/">Go to Home</a></p></div>
         </article>
-        <article class="lu-item" id="nightshift" data-item>
-          <div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/nightshift-dpr1.webp" alt="AVAS Night Shift home page on a laptop" loading="lazy"><span class="lu-dim"></span></div></div><div class="mbp-base"></div></div>
-          <div class="lu-cap"><h3 class="xp lu-name">AVAS Night Shift</h3><p>Six-page brand site for our sister agency. No template.</p><p class="tags">Brand site · Custom motion · Live</p><a class="cs-link" href="/work/avas-night-shift/">Read the build <span class="arr">↗</span></a><a href="https://ayalavirtualassistance.site/">Open ↗</a></div>
+        <article class="lu-item" id="nightshift" data-reveal>
+          <div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/nightshift-dpr1.webp" alt="AVAS Night Shift home page on a laptop" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div>
+          <div class="lu-cap"><h3 class="lu-name">AVAS Night Shift</h3><p>Six-page brand site for our sister agency. No template.</p><p class="tags">Brand site · Custom motion · Live</p><p class="lu-links"><a class="textlink" href="/work/avas-night-shift/">Read the build</a><a class="textlink" href="https://ayalavirtualassistance.site/">Open the site ↗</a></p></div>
         </article>
-        <article class="lu-item" id="rnc" data-item>
-          <div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/rnc-dpr1.webp" alt="Robots and Coffee workshop page on a laptop" loading="lazy"><span class="lu-dim"></span></div></div><div class="mbp-base"></div></div>
-          <div class="lu-cap"><h3 class="xp lu-name">Robots &amp; Coffee</h3><p>The workshop page: two days, one room, your real business, told in pinned scroll scenes.</p><p class="tags">Workshop page · Scroll scenes · Live</p><a class="cs-link" href="/work/robots-and-coffee/">Read the build <span class="arr">↗</span></a><a href="https://ayalavirtualassistance.site/robots-and-coffee/">Open ↗</a></div>
+        <article class="lu-item" id="rnc" data-reveal>
+          <div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/rnc-dpr1.webp" alt="Robots and Coffee workshop page on a laptop" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div>
+          <div class="lu-cap"><h3 class="lu-name">Robots &amp; Coffee</h3><p>The workshop page: two days, one room, your real business.</p><p class="tags">Workshop page · Live</p><p class="lu-links"><a class="textlink" href="/work/robots-and-coffee/">Read the build</a><a class="textlink" href="https://ayalavirtualassistance.site/robots-and-coffee/">Open the page ↗</a></p></div>
         </article>
-        <article class="lu-item" id="oras" data-item>
-          <div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/oras-dpr1.webp" alt="Oras app page on a laptop" loading="lazy"><span class="lu-dim"></span></div></div><div class="mbp-base"></div></div>
-          <div class="lu-cap"><h3 class="xp lu-name">Oras</h3><p>Our iPhone app for retainer invoicing: who to bill today, hours on top, one tap to send.</p><p class="tags">iOS app · Invoicing · App page</p><a href="/apps/oras/">Open ↗</a></div>
+        <article class="lu-item" id="oras" data-reveal>
+          <div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/oras-dpr1.webp" alt="Oras app page on a laptop" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div>
+          <div class="lu-cap"><h3 class="lu-name">Oras</h3><p>Our iPhone app for retainer invoicing: who to bill today, hours on top, one tap to send.</p><p class="tags">iOS app · Invoicing · App page</p><p class="lu-links"><a class="textlink" href="/apps/oras/">See the app</a></p></div>
         </article>
-        <article class="lu-item" id="workshop" data-item>
-          <div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/workshop-dpr1.webp" alt="Batch 1 workshop recap page on a laptop" loading="lazy"><span class="lu-dim"></span></div></div><div class="mbp-base"></div></div>
-          <div class="lu-cap"><h3 class="xp lu-name">Batch 1 Workshop</h3><p>Founder AI Workshop, Aug 22 to 23, BGC. Two build days, every founder shipped.</p><p class="tags">Live event · Recap · Live</p><a href="/workshop/">Open ↗</a></div>
+        <article class="lu-item" id="workshop" data-reveal>
+          <div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/workshop-dpr1.webp" alt="Batch 1 workshop recap page on a laptop" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div>
+          <div class="lu-cap"><h3 class="lu-name">Batch 1 Workshop</h3><p>Founder AI Workshop, Aug 22 to 23, BGC. Two build days, every founder shipped.</p><p class="tags">Live event · Recap · Live</p><p class="lu-links"><a class="textlink" href="/workshop/">See the recap</a></p></div>
         </article>
-        <article class="lu-item lu-portal" data-item>
-          <div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/portal.webp" alt="AVAS portal Today board on a laptop, stand-in data" loading="lazy"><span class="lu-dim"></span></div></div><div class="mbp-base"></div></div>
-          <div class="lu-cap"><h3 class="xp lu-name">AVAS portal</h3><p>Where our sister agency runs its day: a morning board of what needs you, tasks by client, end-of-day reports and team capacity.</p><p class="tags">Team portal · Stand-in data</p><a href="#demo-portal">Watch ↓</a></div>
+        <article class="lu-item" data-reveal>
+          <div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/portal.webp" alt="AVAS portal Today board on a laptop, stand-in data" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div>
+          <div class="lu-cap"><h3 class="lu-name">AVAS portal</h3><p>Where our sister agency runs its day: a morning board of what needs you, tasks by client, end-of-day reports and team capacity.</p><p class="tags">Team portal · Stand-in data</p><p class="lu-links"><a class="textlink" href="#demo-portal">Watch it on film</a></p></div>
         </article>
       </div>
-      <span class="slide-no" aria-hidden="true">02</span>
-    </div>
   </section>
 
   <!-- 03 the phone line-up -->
-  <section class="pin s-pocket" id="pocket" data-scene="pocket" style="--len:260;--len-m:520" aria-labelledby="pk-h">
+  <section class="s-pocket" id="pocket" data-scene="pocket" data-play="3200" aria-labelledby="pk-h">
     <div class="stage">
       <div class="wrap pk-head">
-        <p class="eyebrow">Mobile</p>
         <h2 id="pk-h" class="super silver">The same work, in your <span class="serif">pocket.</span></h2>
-        <p class="lead">Seven phones, the same seven builds. <b>The AVAS portal plays in the middle, on stand-in data.</b></p>
+        <p class="lead">Seven phones, the same seven builds. <b>The AVAS portal is on film, on stand-in data.</b></p>
       </div>
       <div class="pk-row">
-        <figure class="pk-item" data-i="-3" style="z-index:1"><div class="iph dark"><div class="iph-scr"><img src="/assets/v8/media/phone/rnc-1.webp" alt="Robots and Coffee on a phone" loading="lazy"></div></div><figcaption>Workshop page<b>Robots &amp; Coffee</b></figcaption></figure>
-        <figure class="pk-item" data-i="-2" style="z-index:2"><div class="iph light"><div class="iph-scr"><img src="/assets/v8/media/phone/jtl-1.webp" alt="JTL Growth site on a phone" loading="lazy"></div></div><figcaption>Agency site<b>JTL Growth</b></figcaption></figure>
-        <figure class="pk-item" data-i="-1" style="z-index:3"><div class="iph native"><div class="iph-scr"><img src="/apps/oras/screenshot.png" alt="Oras iPhone app on stand-in data" loading="lazy"></div></div><figcaption>iOS app<b>Oras</b></figcaption></figure>
+        <figure class="pk-item" data-i="-3" style="z-index:1"><div class="iph dark"><div class="iph-scr"><img src="/assets/v8/media/phone/rnc-1.webp" alt="Robots and Coffee on a phone" loading="lazy" decoding="async"></div></div><figcaption>Workshop page<b>Robots &amp; Coffee</b></figcaption></figure>
+        <figure class="pk-item" data-i="-2" style="z-index:2"><div class="iph light"><div class="iph-scr"><img src="/assets/v8/media/phone/jtl-1.webp" alt="JTL Growth site on a phone" loading="lazy" decoding="async"></div></div><figcaption>Agency site<b>JTL Growth</b></figcaption></figure>
+        <figure class="pk-item" data-i="-1" style="z-index:3"><div class="iph native"><div class="iph-scr"><img src="/apps/oras/screenshot.png" alt="Oras iPhone app on stand-in data" loading="lazy" decoding="async"></div></div><figcaption>iOS app<b>Oras</b></figcaption></figure>
         <figure class="pk-item" data-i="0" style="z-index:4"><div class="iph light native"><div class="iph-scr"><video muted playsinline loop preload="none" poster="/assets/v8/media/portal/portal-tasks.webp" data-src="/assets/v8/media/portal/portal-phone.mp4" data-start="0.6" aria-label="AVAS portal on a phone: Tasks and Team, stand-in data"></video></div></div><figcaption>Team portal<b>AVAS portal</b></figcaption></figure>
-        <figure class="pk-item" data-i="1" style="z-index:3"><div class="iph dark"><div class="iph-scr"><img src="/assets/v8/media/phone/fwib-1.webp" alt="FWIB on a phone" loading="lazy"></div></div><figcaption>Community<b>FWIB</b></figcaption></figure>
-        <figure class="pk-item" data-i="2" style="z-index:2"><div class="iph light"><div class="iph-scr"><img src="/assets/v8/media/phone/nightshift-2.webp" alt="AVAS Night Shift team section on a phone" loading="lazy"></div></div><figcaption>Brand site<b>AVAS Night Shift</b></figcaption></figure>
-        <figure class="pk-item" data-i="3" style="z-index:1"><div class="iph light"><div class="iph-scr"><img src="/assets/v8/media/phone/workshop-1.webp" alt="Batch 1 workshop recap on a phone" loading="lazy"></div></div><figcaption>Live event<b>Batch 1 Workshop</b></figcaption></figure>
+        <figure class="pk-item" data-i="1" style="z-index:3"><div class="iph dark"><div class="iph-scr"><img src="/assets/v8/media/phone/fwib-1.webp" alt="FWIB on a phone" loading="lazy" decoding="async"></div></div><figcaption>Community<b>FWIB</b></figcaption></figure>
+        <figure class="pk-item" data-i="2" style="z-index:2"><div class="iph light"><div class="iph-scr"><img src="/assets/v8/media/phone/nightshift-2.webp" alt="AVAS Night Shift team section on a phone" loading="lazy" decoding="async"></div></div><figcaption>Brand site<b>AVAS Night Shift</b></figcaption></figure>
+        <figure class="pk-item" data-i="3" style="z-index:1"><div class="iph light"><div class="iph-scr"><img src="/assets/v8/media/phone/workshop-1.webp" alt="Batch 1 workshop recap on a phone" loading="lazy" decoding="async"></div></div><figcaption>Live event<b>Batch 1 Workshop</b></figcaption></figure>
       </div>
-      <span class="slide-no" aria-hidden="true">03</span>
     </div>
   </section>
 
@@ -252,37 +242,35 @@ a.xw-app:focus-visible{outline:2px solid var(--white);outline-offset:3px}
   <section class="chapter" aria-labelledby="ch-h">
     <div class="spot" aria-hidden="true"></div>
     <div class="wrap">
-      <p class="eyebrow" data-reveal>Our own products</p>
       <h2 id="ch-h" class="mega silver" data-reveal>Built for us <span class="serif">first.</span></h2>
       <p class="lead" data-reveal>Short screen recordings of the apps we run the firm on, filmed on stand-in data. <b>Two of them get the full launch.</b></p>
       <div class="ch-icons" data-reveal><img src="/assets/v8/media/jtlboard/jtlboard-icon.webp" alt="jtlboard icon"><img class="ghost" src="/work/blurred/blurred-icon.webp" alt="Blurred icon"></div>
     </div>
   </section>
 
-  <!-- 05 jtlboard: keys light as you scroll -->
-  <section class="pin s-jtlboard" id="demo-jtlboard" data-scene="jtlboard" data-text="Every key gets a sound and a keycap." data-frames="/work/jtlboard/frames" data-count="50" style="--len:480;--len-m:500" aria-labelledby="jb-h">
+  <!-- 05 jtlboard: each key lights as it lands -->
+  <section class="s-jtlboard" id="demo-jtlboard" data-scene="jtlboard" data-text="Every key gets a sound and a keycap." data-frames="/work/jtlboard/frames" data-count="50" data-play="7600" aria-labelledby="jb-h">
     <div class="stage">
       <div class="jb-head"><img src="/assets/v8/media/jtlboard/jtlboard-icon.webp" alt=""><p class="eyebrow">Mac app</p><h2 id="jb-h" class="xp jb-name">jtlboard</h2></div>
       <p class="jb-typed" aria-hidden="true"><span data-typed></span><i class="caret"></i></p>
       <div class="kb" aria-hidden="true"><svg class="kb-mark" viewBox="288 703 1315 626"><g fill="none" stroke="currentColor" stroke-width="141.5"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg></div>
-      <div class="jb-lap"><div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img class="scr-still" src="/assets/v8/media/jtlboard/jtlboard-screen-sharp-1440x900.webp" alt="jtlboard on a Mac: the sentence typed, the mini keyboard in the corner, a key still lit" loading="lazy"><canvas aria-hidden="true"></canvas></div></div><div class="mbp-base"></div></div></div>
+      <div class="jb-lap"><div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img class="scr-still" src="/assets/v8/media/jtlboard/jtlboard-screen-sharp-1440x900.webp" alt="jtlboard on a Mac: the sentence typed, the mini keyboard in the corner, a key still lit" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas></div></div><div class="mbp-base"></div></div></div>
       <div class="jb-copy">
         <p class="lead"><b>Every keystroke gets a mechanical-switch sound,</b> and a small keyboard follows your pointer and lights the key you hit.</p>
         <p class="credit">Built on <a href="https://github.com/kamillobinski/thock">Thock by Kamil Lobinski</a>, MIT licence. Filmed on a blank page.</p>
       </div>
       <p class="sr">jtlboard types the sentence "Every key gets a sound and a keycap." and lights each key as it lands.</p>
-      <span class="slide-no" aria-hidden="true">05</span>
     </div>
   </section>
 
   <!-- 06 Blurred: the lid closes, the screen frosts -->
-  <section class="pin s-blurred" id="demo-blurred" data-scene="blurred" style="--len:460;--len-m:440" aria-labelledby="bl-h">
+  <section class="s-blurred" id="demo-blurred" data-scene="blurred" data-play="6400" aria-labelledby="bl-h">
     <div class="stage">
       <div class="bl-head"><img src="/work/blurred/blurred-icon.webp" alt=""><p class="eyebrow">Mac app</p><h2 id="bl-h" class="xp bl-name">Blurred</h2></div>
       <div class="bl-lap lap3d-wrap">
         <div class="lap3d">
           <div class="lap3d-lid">
-            <div class="lap3d-front"><div class="mbp-scr"><img class="scr-still" src="/work/blurred/blurred-screen-sharp-1440x900.webp" data-still-src="/work/blurred/blurred-screen-frost-full-1440x900.webp" alt="A Mac screen that Blurred frosts as the lid closes" loading="lazy"><img class="frost" src="/work/blurred/blurred-screen-frost-light-1440x900.webp" alt="" loading="lazy"><img class="frost" src="/work/blurred/blurred-screen-frost-medium-1440x900.webp" alt="" loading="lazy"><img class="frost" src="/work/blurred/blurred-screen-frost-full-1440x900.webp" alt="" loading="lazy"><span class="scr-glare"></span></div></div>
+            <div class="lap3d-front"><div class="mbp-scr"><img class="scr-still" src="/work/blurred/blurred-screen-sharp-1440x900.webp" data-still-src="/work/blurred/blurred-screen-frost-full-1440x900.webp" alt="A Mac screen that Blurred frosts as the lid closes" loading="lazy" decoding="async"><img class="frost" src="/work/blurred/blurred-screen-frost-light-1440x900.webp" alt="" loading="lazy" decoding="async"><img class="frost" src="/work/blurred/blurred-screen-frost-medium-1440x900.webp" alt="" loading="lazy" decoding="async"><img class="frost" src="/work/blurred/blurred-screen-frost-full-1440x900.webp" alt="" loading="lazy" decoding="async"><span class="scr-glare"></span></div></div>
             <div class="lap3d-back" aria-hidden="true"><img src="/work/blurred/blurred-icon.webp" alt=""></div>
           </div>
           <div class="lap3d-deck" aria-hidden="true"><span class="dk-keys"></span><span class="dk-pad"></span></div>
@@ -290,12 +278,11 @@ a.xw-app:focus-visible{outline:2px solid var(--white);outline-offset:3px}
       </div>
       <div class="bl-beats"><p class="beat"><b>Frosts the screen as the lid closes</b> and clears it the moment the lid opens again.</p></div>
       <p class="bl-final super silver">It reads the hinge sensor and draws the blur on the <span class="serif">GPU.</span></p>
-      <span class="slide-no" aria-hidden="true">06</span>
     </div>
   </section>
 
   <!-- 07 the AVAS portal: the film grows to full bleed, the phone arrives -->
-  <section class="pin s-grow" id="demo-portal" data-scene="grow" style="--len:240;--len-m:230" aria-labelledby="gr-h">
+  <section class="s-grow" id="demo-portal" data-scene="grow" data-play="3800" aria-labelledby="gr-h">
     <div class="stage">
       <div class="gr-title"><p class="eyebrow">Team portal · On film</p><h2 id="gr-h" class="super silver">AVAS portal.</h2></div>
       <div class="gr-card"><video class="gr-v-land" muted playsinline loop preload="none" poster="/work/demos/portal-poster.webp" data-src="/work/demos/portal.mp4" aria-label="AVAS portal on a laptop, stand-in data"></video><video class="gr-v-port" muted playsinline loop preload="none" poster="/assets/v8/media/portal/portal-tasks.webp" data-src="/assets/v8/media/portal/portal-phone.mp4" data-start="0.6" aria-label="AVAS portal on a phone, full screen, stand-in data"></video></div>
@@ -306,7 +293,6 @@ a.xw-app:focus-visible{outline:2px solid var(--white);outline-offset:3px}
         <p class="lead"><b>One portal, two screens:</b> the same board on the laptop and on the phone.</p>
         <p>Where our sister agency runs its day: a morning board of what needs you, tasks by client, end-of-day reports and team capacity. Filmed on stand-in data.</p>
       </div>
-      <span class="slide-no" aria-hidden="true">07</span>
     </div>
   </section>
 
@@ -354,15 +340,15 @@ a.xw-app:focus-visible{outline:2px solid var(--white);outline-offset:3px}
     <p class="eyebrow" data-reveal>Apps</p>
     <h2 id="ap-h" class="super silver" data-reveal>Apps we ship. <span class="serif">More on the way.</span></h2>
     <ul class="xw-shelf" data-reveal>
-      <li><a class="xw-app" href="https://apps.apple.com/app/id6812399879" target="_blank" rel="noopener"><img src="/work/more/icons/hugas.webp" alt="" width="256" height="256" loading="lazy"><span class="xw-app-k">iPhone &middot; App Store</span><b>Hugas</b><span>Whose turn to wash the dishes. One photo of a clean sink, then the next person is up.</span></a></li>
-      <li><a class="xw-app" href="/apps/suki-cart/"><img src="/work/more/icons/suki-cart.webp" alt="" width="256" height="256" loading="lazy"><span class="xw-app-k">Phone app</span><b>Suki Cart</b><span>A grocery cart calculator: type the price, see what is left of your budget.</span></a></li>
-      <li><a class="xw-app" href="/apps/oras/"><img src="/work/more/icons/oras.webp" alt="" width="256" height="256" loading="lazy"><span class="xw-app-k">iPhone</span><b>Oras</b><span>Retainer invoicing: who to bill today, hours on top, one tap to send.</span></a></li>
-      <li><a class="xw-app" href="/growth/"><img src="/work/more/icons/growth.webp" alt="" width="256" height="256" loading="lazy"><span class="xw-app-k">Mac app</span><b>Growth</b><span>Your AI employees in one animated HQ, every one at a desk, the work moving where you can see it.</span></a></li>
+      <li><a class="xw-app" href="https://apps.apple.com/app/id6812399879" target="_blank" rel="noopener"><img src="/work/more/icons/hugas.webp" alt="" width="256" height="256" loading="lazy" decoding="async"><span class="xw-app-k">iPhone &middot; App Store</span><b>Hugas</b><span>Whose turn to wash the dishes. One photo of a clean sink, then the next person is up.</span></a></li>
+      <li><a class="xw-app" href="/apps/suki-cart/"><img src="/work/more/icons/suki-cart.webp" alt="" width="256" height="256" loading="lazy" decoding="async"><span class="xw-app-k">Phone app</span><b>Suki Cart</b><span>A grocery cart calculator: type the price, see what is left of your budget.</span></a></li>
+      <li><a class="xw-app" href="/apps/oras/"><img src="/work/more/icons/oras.webp" alt="" width="256" height="256" loading="lazy" decoding="async"><span class="xw-app-k">iPhone</span><b>Oras</b><span>Retainer invoicing: who to bill today, hours on top, one tap to send.</span></a></li>
+      <li><a class="xw-app" href="/growth/"><img src="/work/more/icons/growth.webp" alt="" width="256" height="256" loading="lazy" decoding="async"><span class="xw-app-k">Mac app</span><b>Growth</b><span>Your AI employees in one animated HQ, every one at a desk, the work moving where you can see it.</span></a></li>
       <li><a class="xw-app" href="https://maymalisabusinessmo.site/" target="_blank" rel="noopener"><span class="xw-mono" aria-hidden="true">?</span><span class="xw-app-k">Free web tool</span><b>Business Checkup</b><span>A 20-second check for small businesses: what is leaking and what to fix first.</span></a></li>
-      <li class="xw-soon"><div class="xw-app"><img src="/work/more/icons/pitaka.webp" alt="" width="256" height="256" loading="lazy"><span class="xw-app-k">iPhone</span><b>Pitaka</b><span>Your IDs on your phone, filling forms for you. No account, no server.</span><em>Coming soon</em></div></li>
-      <li class="xw-soon"><div class="xw-app"><img src="/work/more/icons/resibo.webp" alt="" width="256" height="256" loading="lazy"><span class="xw-app-k">iPhone</span><b>Resibo</b><span>Snap a receipt and it lands in your books.</span><em>Coming soon</em></div></li>
-      <li class="xw-soon"><div class="xw-app"><img src="/work/more/icons/tawag.webp" alt="" width="256" height="256" loading="lazy"><span class="xw-app-k">iPhone</span><b>Tawag</b><span>One button: say it to your AI team and it gets done.</span><em>Coming soon</em></div></li>
-      <li class="xw-soon"><div class="xw-app"><img src="/work/more/icons/blurredy.webp" alt="" width="256" height="256" loading="lazy"><span class="xw-app-k">iPhone</span><b>Blurredy</b><span>Your photo frosts and folds as the phone tips away from you.</span><em>Coming soon</em></div></li>
+      <li class="xw-soon"><div class="xw-app"><img src="/work/more/icons/pitaka.webp" alt="" width="256" height="256" loading="lazy" decoding="async"><span class="xw-app-k">iPhone</span><b>Pitaka</b><span>Your IDs on your phone, filling forms for you. No account, no server.</span><em>Coming soon</em></div></li>
+      <li class="xw-soon"><div class="xw-app"><img src="/work/more/icons/resibo.webp" alt="" width="256" height="256" loading="lazy" decoding="async"><span class="xw-app-k">iPhone</span><b>Resibo</b><span>Snap a receipt and it lands in your books.</span><em>Coming soon</em></div></li>
+      <li class="xw-soon"><div class="xw-app"><img src="/work/more/icons/tawag.webp" alt="" width="256" height="256" loading="lazy" decoding="async"><span class="xw-app-k">iPhone</span><b>Tawag</b><span>One button: say it to your AI team and it gets done.</span><em>Coming soon</em></div></li>
+      <li class="xw-soon"><div class="xw-app"><img src="/work/more/icons/blurredy.webp" alt="" width="256" height="256" loading="lazy" decoding="async"><span class="xw-app-k">iPhone</span><b>Blurredy</b><span>Your photo frosts and folds as the phone tips away from you.</span><em>Coming soon</em></div></li>
     </ul>
   </section>
 
@@ -384,7 +370,7 @@ a.xw-app:focus-visible{outline:2px solid var(--white);outline-offset:3px}
   </section>
 
   <!-- 09 finale: the Brain on Supernova -->
-  <section class="pin s-nova" id="demo-brain" data-scene="nova" style="--len:280;--len-m:260" aria-labelledby="nv-h">
+  <section class="s-nova" id="demo-brain" data-scene="nova" data-play="3800" aria-labelledby="nv-h">
     <div class="stage">
       <div class="nv-film"><video muted playsinline loop preload="none" poster="/work/demos/brain-poster.webp" data-src="/work/demos/brain.mp4" aria-label="The Brain on the Supernova theme, stand-in notes"></video></div>
       <div class="nv-ring" aria-hidden="true"></div>
@@ -396,7 +382,6 @@ a.xw-app:focus-visible{outline:2px solid var(--white);outline-offset:3px}
         <p class="lead"><b>Venice's memory as a map you can fly through:</b> every note a star, every link a line. Search it, recall a note, see what the firm learned today.</p>
         <p class="meta">Filmed on the Supernova theme, on stand-in notes.</p>
       </div>
-      <span class="slide-no" aria-hidden="true">09</span>
     </div>
   </section>
 
@@ -410,7 +395,6 @@ a.xw-app:focus-visible{outline:2px solid var(--white);outline-offset:3px}
   <section class="close" aria-labelledby="cl-h">
     <div class="spot" aria-hidden="true"></div>
     <div class="wrap">
-      <p class="eyebrow" data-reveal>Your turn</p>
       <h2 id="cl-h" class="mega silver" data-reveal>Want something like this, <span class="serif">live?</span></h2>
       <p class="lead" data-reveal>We build the same way for clients: <b>real systems, shipped, not slides.</b></p>
       <div class="ctas" data-reveal>
@@ -432,7 +416,7 @@ a.xw-app:focus-visible{outline:2px solid var(--white);outline-offset:3px}
     </nav>
   </div>
 </footer>
-<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:16px 16px 24px"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal -->
+<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:16px 16px 24px"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" decoding="async" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" decoding="async" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" decoding="async" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal -->
 
 <script src="/assets/v8/launch.js"></script>
 </body>
