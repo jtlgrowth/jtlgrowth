@@ -326,11 +326,21 @@
       el.__globe = { state: state, project: project, land: land, arcs: arcs, pins: pins, mode: mode, getPhi: function () { return phi; }, setPhi: function (v) { phi = v; vel = 0; nightAt = 0; } };
     }
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { visible = e.isIntersecting; if (visible) boot(); if (api && api.toggle) api.toggle(visible); });
+      es.forEach(function (e) { visible = e.isIntersecting; if (visible) bootWhenStill(); if (api && api.toggle) api.toggle(visible); });
     }, { rootMargin: '10% 0px' });
     io.observe(el);
-    /* the build costs one long frame: spend it while the visitor reads the first screen, not in the middle of a scroll */
-    var early = function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(boot, { timeout: 4000 }); else boot(); }, 6500); };
+    /* the first build on a new device holds the page for about a second (Safari prepares the drawing code), so it
+       never runs while the page is moving: it waits until nothing has scrolled for 0.6 s */
+    var lastScroll = 0, waiting = 0;
+    addEventListener('scroll', function () { lastScroll = performance.now(); }, { passive: true });
+    function bootWhenStill() {
+      if (booted || waiting) return;
+      waiting = setInterval(function () {
+        if (performance.now() - lastScroll < 600) return;
+        clearInterval(waiting); waiting = 0; boot();
+      }, 150);
+    }
+    var early = function () { setTimeout(bootWhenStill, 6500); };
     if (document.readyState === 'complete') early(); else addEventListener('load', early);
   }
 
