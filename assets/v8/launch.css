@@ -608,7 +608,7 @@ html.js:not(.still) .b2-film[data-reveal].in{clip-path:inset(0 round var(--radiu
 /* ---- 2026-12-24: 44 px targets on phones for the footer, the logo and single links ---- */
 @media (max-width:760px){
   .foot nav{gap:0 20px}
-  .foot nav a{display:inline-flex;align-items:center;min-height:44px}
+  .foot nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
   .brand{min-height:44px;min-width:44px}
   .textlink{display:inline-flex;align-items:center;min-height:44px}
 }
