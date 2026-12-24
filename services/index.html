@@ -245,50 +245,60 @@ const SETTINGS = {"brand": {"name": "JTL Growth", "home": "https://jtlgrowth.com
       <div class="cmp-cue" aria-hidden="true"><p class="eyebrow">Swipe to compare all four.</p><p class="dots"><i class="on"></i><i></i><i></i><i></i></p></div>
       <div class="cmp-scroll">
         <div class="cmp-grid" role="table" aria-label="The AI employee and what it runs on, compared">
-          <div class="cmp-cell cmp-top" role="columnheader"><span class="chip"><span>AI</span></span><p class="eyebrow">The offer</p><h3 class="h3">AI Employees</h3></div>
-          <div class="cmp-cell cmp-top" role="columnheader"><span class="chip"><span>+</span></span><p class="eyebrow">Inside the quote</p><h3 class="h3">Funnels &amp; Websites</h3></div>
-          <div class="cmp-cell cmp-top" role="columnheader"><span class="chip"><span>+</span></span><p class="eyebrow">Inside the quote</p><h3 class="h3">Automation Systems</h3></div>
-          <div class="cmp-cell cmp-top" role="columnheader"><span class="chip"><span>+</span></span><p class="eyebrow">Add-on</p><h3 class="h3">Ops Portals</h3></div>
-
-          <div class="cmp-cell cmp-dev" role="cell"><div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/hq.webp" alt="" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div></div>
-          <div class="cmp-cell cmp-dev" role="cell"><div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/fwib-dpr1.webp" alt="" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div></div>
-          <div class="cmp-cell cmp-dev" role="cell"><div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/rialto.webp" alt="" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div></div>
-          <div class="cmp-cell cmp-dev" role="cell"><div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/portal.webp" alt="" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div></div>
-
-          <div class="cmp-cell sum" role="cell">Trained agents that answer, qualify and follow up inside your inbox, chat and CRM.</div>
-          <div class="cmp-cell sum" role="cell">Pages engineered around one question: does the visitor take the next step?</div>
-          <div class="cmp-cell sum" role="cell">Your tools, wired together. A lead triggers the sequence, the booking confirms itself.</div>
-          <div class="cmp-cell sum" role="cell">Your team, tasks and pipeline on one screen.</div>
-
-          <div class="cmp-cell" role="cell"><span class="k">Price</span><a href="/ai-employee/#ways" data-setting="content.waysHref" data-attr="href">Buy it built from <span data-setting="content.listPriceShort">USD 1,500</span>, or build it with us from <span data-setting="content.withUsPriceShort">USD 2,500</span> ↗</a></div>
-          <div class="cmp-cell" role="cell"><span class="k">Price</span>Inside your AI employee's quote, or quoted on its own.</div>
-          <div class="cmp-cell" role="cell"><span class="k">Price</span>Inside your AI employee's quote, or quoted on its own.</div>
-          <div class="cmp-cell" role="cell"><span class="k">Price</span>An add-on, quoted in writing.</div>
-
-          <div class="cmp-cell" role="cell"><span class="k">Running here</span><a href="/work/#demo-hq">Venice HQ, our AI team at work, on film ↗</a></div>
-          <div class="cmp-cell" role="cell"><span class="k">Running here</span><a href="/work/#grid">FWIB, this site and five more on the shelf ↗</a></div>
-          <div class="cmp-cell" role="cell"><span class="k">Running here</span><a href="/work/#demo-rialto">Rialto, our own CRM and automations, on film ↗</a></div>
-          <div class="cmp-cell" role="cell"><span class="k">Running here</span><a href="/work/#demo-portal">The AVAS team portal, on film ↗</a></div>
-
-          <div class="cmp-cell" role="cell"><span class="k">01</span>An agent per job, with a written job description and real tools.</div>
-          <div class="cmp-cell" role="cell"><span class="k">01</span>Landing pages and full sites, hand-coded, no builder lock-in.</div>
-          <div class="cmp-cell" role="cell"><span class="k">01</span>CRM and pipeline automation on GoHighLevel or a custom backend.</div>
-          <div class="cmp-cell" role="cell"><span class="k">01</span>One dashboard for people, work in flight and revenue.</div>
-
-          <div class="cmp-cell" role="cell"><span class="k">02</span>Trained on your process, your voice and your edge cases.</div>
-          <div class="cmp-cell" role="cell"><span class="k">02</span>Copy written against the offer, not around it.</div>
-          <div class="cmp-cell" role="cell"><span class="k">02</span>Lead capture, routing, follow-up and reminder sequences.</div>
-          <div class="cmp-cell" role="cell"><span class="k">02</span>Agent seats reporting into the same board your team reads.</div>
-
-          <div class="cmp-cell" role="cell"><span class="k">03</span>Automated replies that disclose they are automated, by policy.</div>
-          <div class="cmp-cell" role="cell"><span class="k">03</span>Analytics and conversion events wired at build time, behind consent.</div>
-          <div class="cmp-cell" role="cell"><span class="k">03</span>Tool-to-tool plumbing so data stops being retyped.</div>
-          <div class="cmp-cell" role="cell"><span class="k">03</span>Client-facing portals where that is the product.</div>
-
-          <div class="cmp-cell" role="cell"><span class="k">04</span>A review loop, so the agent gets corrected instead of trusted blindly.</div>
-          <div class="cmp-cell" role="cell"><span class="k">04</span>Speed, accessibility and search visibility treated as requirements.</div>
-          <div class="cmp-cell" role="cell"><span class="k">04</span>Failure paths designed in: retries, alerts, and a human fallback.</div>
-          <div class="cmp-cell" role="cell"><span class="k">04</span>Built on the same stack we run our own operations on daily.</div>
+          <div class="cmp-row" role="row">
+            <div class="cmp-cell cmp-top" role="columnheader"><span class="chip"><span>AI</span></span><p class="eyebrow">The offer</p><h3 class="h3">AI Employees</h3></div>
+            <div class="cmp-cell cmp-top" role="columnheader"><span class="chip"><span>+</span></span><p class="eyebrow">Inside the quote</p><h3 class="h3">Funnels &amp; Websites</h3></div>
+            <div class="cmp-cell cmp-top" role="columnheader"><span class="chip"><span>+</span></span><p class="eyebrow">Inside the quote</p><h3 class="h3">Automation Systems</h3></div>
+            <div class="cmp-cell cmp-top" role="columnheader"><span class="chip"><span>+</span></span><p class="eyebrow">Add-on</p><h3 class="h3">Ops Portals</h3></div>
+          </div>
+          <div class="cmp-row" role="row">
+            <div class="cmp-cell cmp-dev" role="cell"><div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/hq.webp" alt="" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div></div>
+            <div class="cmp-cell cmp-dev" role="cell"><div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/fwib-dpr1.webp" alt="" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div></div>
+            <div class="cmp-cell cmp-dev" role="cell"><div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/rialto.webp" alt="" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div></div>
+            <div class="cmp-cell cmp-dev" role="cell"><div class="mbp"><div class="mbp-lid"><div class="mbp-scr"><img src="/assets/v8/media/laptop/portal.webp" alt="" loading="lazy" decoding="async"></div></div><div class="mbp-base"></div></div></div>
+          </div>
+          <div class="cmp-row" role="row">
+            <div class="cmp-cell sum" role="cell">Trained agents that answer, qualify and follow up inside your inbox, chat and CRM.</div>
+            <div class="cmp-cell sum" role="cell">Pages engineered around one question: does the visitor take the next step?</div>
+            <div class="cmp-cell sum" role="cell">Your tools, wired together. A lead triggers the sequence, the booking confirms itself.</div>
+            <div class="cmp-cell sum" role="cell">Your team, tasks and pipeline on one screen.</div>
+          </div>
+          <div class="cmp-row" role="row">
+            <div class="cmp-cell" role="cell"><span class="k">Price</span><a href="/ai-employee/#ways" data-setting="content.waysHref" data-attr="href">Buy it built from <span data-setting="content.listPriceShort">USD 1,500</span>, or build it with us from <span data-setting="content.withUsPriceShort">USD 2,500</span> ↗</a></div>
+            <div class="cmp-cell" role="cell"><span class="k">Price</span>Inside your AI employee's quote, or quoted on its own.</div>
+            <div class="cmp-cell" role="cell"><span class="k">Price</span>Inside your AI employee's quote, or quoted on its own.</div>
+            <div class="cmp-cell" role="cell"><span class="k">Price</span>An add-on, quoted in writing.</div>
+          </div>
+          <div class="cmp-row" role="row">
+            <div class="cmp-cell" role="cell"><span class="k">Running here</span><a href="/work/#demo-hq">Venice HQ, our AI team at work, on film ↗</a></div>
+            <div class="cmp-cell" role="cell"><span class="k">Running here</span><a href="/work/#grid">FWIB, this site and five more on the shelf ↗</a></div>
+            <div class="cmp-cell" role="cell"><span class="k">Running here</span><a href="/work/#demo-rialto">Rialto, our own CRM and automations, on film ↗</a></div>
+            <div class="cmp-cell" role="cell"><span class="k">Running here</span><a href="/work/#demo-portal">The AVAS team portal, on film ↗</a></div>
+          </div>
+          <div class="cmp-row" role="row">
+            <div class="cmp-cell" role="cell"><span class="k">01</span>An agent per job, with a written job description and real tools.</div>
+            <div class="cmp-cell" role="cell"><span class="k">01</span>Landing pages and full sites, hand-coded, no builder lock-in.</div>
+            <div class="cmp-cell" role="cell"><span class="k">01</span>CRM and pipeline automation on GoHighLevel or a custom backend.</div>
+            <div class="cmp-cell" role="cell"><span class="k">01</span>One dashboard for people, work in flight and revenue.</div>
+          </div>
+          <div class="cmp-row" role="row">
+            <div class="cmp-cell" role="cell"><span class="k">02</span>Trained on your process, your voice and your edge cases.</div>
+            <div class="cmp-cell" role="cell"><span class="k">02</span>Copy written against the offer, not around it.</div>
+            <div class="cmp-cell" role="cell"><span class="k">02</span>Lead capture, routing, follow-up and reminder sequences.</div>
+            <div class="cmp-cell" role="cell"><span class="k">02</span>Agent seats reporting into the same board your team reads.</div>
+          </div>
+          <div class="cmp-row" role="row">
+            <div class="cmp-cell" role="cell"><span class="k">03</span>Automated replies that disclose they are automated, by policy.</div>
+            <div class="cmp-cell" role="cell"><span class="k">03</span>Analytics and conversion events wired at build time, behind consent.</div>
+            <div class="cmp-cell" role="cell"><span class="k">03</span>Tool-to-tool plumbing so data stops being retyped.</div>
+            <div class="cmp-cell" role="cell"><span class="k">03</span>Client-facing portals where that is the product.</div>
+          </div>
+          <div class="cmp-row" role="row">
+            <div class="cmp-cell" role="cell"><span class="k">04</span>A review loop, so the agent gets corrected instead of trusted blindly.</div>
+            <div class="cmp-cell" role="cell"><span class="k">04</span>Speed, accessibility and search visibility treated as requirements.</div>
+            <div class="cmp-cell" role="cell"><span class="k">04</span>Failure paths designed in: retries, alerts, and a human fallback.</div>
+            <div class="cmp-cell" role="cell"><span class="k">04</span>Built on the same stack we run our own operations on daily.</div>
+          </div>
         </div>
       </div>
     </div>

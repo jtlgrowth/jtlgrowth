@@ -373,13 +373,13 @@ const SETTINGS = {
 <script>
 /* hero clip: runs only while on screen, one pause control (design-standards),
    same pattern as the built-after-the-room clips in workshop/index.html.
-   Reduced motion leaves the poster and native controls. */
+   Reduced motion leaves the poster; the button plays it. */
 (function(){
   var v=document.getElementById('qt-video'),b=document.getElementById('qt-pause');
   if(!v||!b)return;
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,held=false;
   function pressed(p){b.setAttribute('aria-pressed',p?'true':'false');b.setAttribute('aria-label',p?'Play the clip':'Pause the clip')}
-  if(reduced){v.controls=true;b.hidden=true;return}
+  if(reduced){held=true;pressed(true)}
   b.addEventListener('click',function(){ if(v.paused){held=false;v.play().catch(function(){})}else{held=true;v.pause()} });
   v.addEventListener('pause',function(){pressed(true)});
   v.addEventListener('play',function(){pressed(false)});

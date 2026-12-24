@@ -732,7 +732,7 @@ const screen='IntersectionObserver' in window?new IntersectionObserver(entries=>
     else{visible.delete(target);target.pause();setPlayback(target,false);}
   }
 },{threshold:SETTINGS.previewThreshold}):null;
-for(const v of videos){near?.observe(v);screen?.observe(v);if(!near&&v.dataset.poster){v.poster=v.dataset.poster;delete v.dataset.poster;}}
+for(const v of videos){if(motion.matches)setPlayback(v,false);near?.observe(v);screen?.observe(v);if(!near&&v.dataset.poster){v.poster=v.dataset.poster;delete v.dataset.poster;}}
 for(const button of document.querySelectorAll('[data-pp]'))button.addEventListener('click',()=>{
   const v=button.parentElement.querySelector('video');
   if(v.paused){manuallyPaused.delete(v);play(v);}else{manuallyPaused.add(v);v.pause();setPlayback(v,false);}

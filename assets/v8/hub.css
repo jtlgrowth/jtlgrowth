@@ -40,6 +40,7 @@
 .qt-hero .lead{max-width:52ch;font-size:clamp(18px,1.4vw,23px);line-height:1.45;color:var(--cement)}
 .qt-hero .eyebrow{color:var(--cement)}
 .oh-pause{position:absolute;right:var(--gutter);bottom:24px;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--border-strong);border-radius:50%;background:var(--ghost-bg);color:var(--white);cursor:pointer;transition:background-color var(--motion-base)}
+.oh-pause[hidden]{display:none}
 .oh-pause:hover{background:var(--ink-3)}
 .oh-pause svg{width:16px;height:16px}
 .oh-pause .ic-play,.oh-pause[aria-pressed="true"] .ic-pause{display:none}
