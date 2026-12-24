@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Launch Night, inner pages. Colours, type and spacing: PROJECT SETTINGS in /assets/v8/inner.css. This page's parts: /assets/v8/hub.css. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -11,7 +12,6 @@
 <script src="/assets/tracking.js"></script>
 <title>Growth Software · Watch the Demo · JTL Growth</title>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<meta name="theme-color" content="#121212">
 <meta name="description" content="Watch the AI operations software JTL Growth runs on: an animated HQ where every AI employee has a desk and work moves through a visible pipeline.">
 <link rel="canonical" href="https://jtlgrowth.com/growth/">
 <meta property="og:type" content="website">
@@ -20,144 +20,110 @@
 <meta property="og:description" content="The AI operations HQ we run our agency on. Every agent has a desk. Every task is visible.">
 <meta property="og:url" content="https://jtlgrowth.com/growth/">
 <meta property="og:image" content="https://jtlgrowth.com/og-image.png">
+<script src="/assets/visit.js" defer></script><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<style>
-:root{
-  --cement:#E2E2E2;--navy:#181818;--blue:#575757;--wood:#1A1A1A;
-  --wood-warm:#B9B9B9;--gray:#616161;--line:rgba(24,24,24,.14);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--cement);color:var(--navy);font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased}
-::selection{background:var(--navy);color:var(--cement)}
-.inner{width:min(1180px,90vw);margin:0 auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:28px min(5vw,68px);gap:24px;flex-wrap:wrap}
-.logo .lmark{height:22px;width:auto;color:var(--navy)}
-.header-left{display:flex;align-items:center;gap:clamp(16px,3vw,36px);min-width:0}
-.nav{display:flex;gap:clamp(12px,2vw,26px);list-style:none;min-width:0}
-/* the four nav items do not fit beside the logo on a phone. This page has no
-   menu button and its footer does not repeat them, so hiding the row would strand
-   the visitor: wrap it onto its own line instead. */
-@media (max-width:640px){
-  .header-left{flex-wrap:wrap;gap:12px 18px;width:100%}
-  .nav{flex-wrap:wrap;gap:10px 16px;font-size:12px}
-}
-.nav a{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--navy);text-decoration:none;transition:color .3s}
-.nav a:hover{color:var(--blue)}
-.nav-cta{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cement);background:var(--navy);padding:13px 26px;text-decoration:none;transition:background .3s}
-.nav-cta:hover{background:var(--wood)}
-.clip-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;padding:8px 0 0;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-.clip-links a{color:var(--blue);text-decoration:none}
-.clip-links a:hover{color:var(--navy)}
-.kicker{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--blue)}
-.kicker::before{content:"[ ";color:var(--blue)}
-.kicker::after{content:" ]";color:var(--blue)}
-h1{font-family:'Fraunces',Georgia,serif;font-weight:650;font-size:clamp(40px,5.6vw,84px);line-height:1.05;letter-spacing:-.01em;margin-top:24px}
-h1 .accent{font-style:italic}
-.lead{font-size:clamp(16px,1.3vw,19px);line-height:1.6;color:var(--gray);max-width:56ch;margin-top:24px}
-.hero{padding:56px 0 20px;text-align:center}
-.hero .lead{margin-left:auto;margin-right:auto}
-.clips{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px);padding:56px 0 8px}
-.clip-card{background:#141414;border:1px solid rgba(24,24,24,.3);overflow:hidden}
-.clip-card.wide{grid-column:1/-1}
-.clip-card video{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;background:#0c0c0c}
-.clip-card .cap{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:16px 20px;color:var(--cement)}
-.clip-card .cap b{font-family:'Archivo Expanded',sans-serif;font-size:15px;font-weight:600;letter-spacing:-.01em}
-.clip-card .cap span{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(228,228,228,.65)}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:56px 0 0}
-.fact{background:rgba(255,255,255,.42);border:1px solid var(--line);padding:26px 24px}
-.fact b{display:block;font-family:'Archivo Expanded',sans-serif;font-size:17px;font-weight:600}
-.fact span{display:block;font-size:13.5px;line-height:1.6;color:var(--gray);margin-top:8px}
-.cta{padding:80px 0 40px;text-align:center}
-.cta h2{font-family:'Fraunces',Georgia,serif;font-weight:650;font-size:clamp(30px,3.6vw,54px)}
-.cta .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;text-decoration:none;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(24,24,24,.3);color:var(--navy);transition:background .3s,color .3s}
-.btn:hover{background:var(--navy);color:var(--cement)}
-.btn.solid{background:var(--navy);color:var(--cement)}
-.btn.solid:hover{background:#000}
-.footline{padding:40px 0 30px;border-top:1px solid var(--line);margin-top:20px}
-.footline .inner{display:flex;flex-direction:column;gap:10px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--gray)}
-.footline a{color:var(--gray);text-decoration:none}
-.footline a:hover{color:var(--navy)}
-:focus-visible{outline:2px solid #575757;outline-offset:3px}
-@media (max-width:860px){.clips{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
-
-/* v6 (Owner 2026-08-20): the [ NN / LABEL ] bracket chip is retired site-wide.
-   The label survives as a plain eyebrow; the ornament and the index number do not. */
-.kicker::before,.kicker::after{content:none!important}
-.kicker .ki{display:none!important}
-/* phone header: one row, short label, 44px targets */
-.nc-s{display:none}
-@media (max-width:600px){.nc-l{display:none}.nc-s{display:inline}header{padding:14px 5vw}.nav-cta{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}.header-left{flex-wrap:wrap}.nav{order:3;width:100%}.nav a{display:inline-flex;align-items:center;min-height:44px}}
-</style>
-<script src="/assets/visit.js" defer></script></head>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/v8/launch.css">
+<link rel="stylesheet" href="/assets/v8/inner.css">
+<link rel="stylesheet" href="/assets/v8/hub.css">
+</head>
 <body>
-<header>
-  <div class="header-left">
-    <a class="logo" href="/" aria-label="JTL Growth home"><svg class="lmark" viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5" stroke-linecap="butt"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg></a>
-    <ul class="nav">
-      <li><a href="/services/">Services</a></li>
-      <li><a href="/products/">Products</a></li>
-      <li><a href="/workshop/">Workshop</a></li>
-      <li><a href="/work/">Work</a></li>
-    </ul>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="JTL Growth home"><svg class="mark" viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg><span>JTL Growth</span></a>
+    <nav class="nav-links" aria-label="Pages"><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/">Work</a><a href="/blog/">Blog</a></nav>
+    <div class="nav-right">
+      <nav class="menu-wrap" aria-label="Site menu">
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menu-panel">Menu <span class="mcaret" aria-hidden="true">&#9662;</span></button>
+        <div class="menu-panel" id="menu-panel" hidden>
+        <div class="mgroup"><div class="mlabel">Pages</div>
+          <a href="/">Home <span class="mk">&#8599;</span></a>
+          <a href="/services/">Services <span class="mk">&#8599;</span></a>
+          <a href="/quote/">Quote <span class="mk">&#8599;</span></a>
+          <a href="/products/">Products <span class="mk">&#8599;</span></a>
+          <a href="/shop/">Shop <span class="mk">&#8599;</span></a>
+          <a href="/workshop/">Workshop <span class="mk">&#8599;</span></a>
+          <a href="/work/">Work <span class="mk">&#8599;</span></a>
+          <a href="/blog/">Blog <span class="mk">&#8599;</span></a>
+        </div>
+        <div class="mgroup"><div class="mlabel">Explore</div>
+          <a href="/growth/">Growth software · demo <span class="mk">&#8599;</span></a>
+          <a href="/ai-employee/">The AI Employee <span class="mk">&#8599;</span></a>
+          <a href="/inbox-scout/">Inbox Scout <span class="mk">&#8599;</span></a>
+          <a href="/robots-and-coffee/">Robots &amp; Coffee <span class="mk">&#8599;</span></a>
+          <a href="https://jamzjamorol.com/">Jamz Jamorol <span class="mk">&#8599;</span></a>
+          <a href="/group/">The group <span class="mk">&#8599;</span></a>
+          <a href="/apps/">Apps <span class="mk">&#8599;</span></a>
+        </div>
+        </div>
+      </nav>
+      <a class="btn btn-solid nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener"><span>Book a free 30-min call</span></a>
+    </div>
   </div>
-  <a class="nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener"><span class="nc-l">Book a free 30-min call</span><span class="nc-s">Book a call</span></a>
 </header>
 
-<main class="inner">
-  <section class="hero">
-    <div class="kicker">Growth software · live demo</div>
-    <h1>The office that <em class="accent">runs itself.</em></h1>
-    <p class="lead">This is the AI operations HQ we run our agency on: the same system we install for clients. Every AI employee has a desk. Every task is visible. Recorded from the live build, not a mockup.</p>
-  </section>
-
-  <section class="clips" aria-label="Demo recordings">
-    <div class="clip-card wide">
-      <video src="tour.mp4" poster="tour-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Demo: touring the animated HQ, moving between department islands where AI employees work"></video>
-      <div class="cap"><b>The HQ, every agent at a desk</b><span>Dept dive tour</span></div>
+<main id="main" class="hub">
+<section class="hub-hero wrap demo-hero">
+  <div>
+    <p class="eyebrow">Growth software, live demo</p>
+    <h1>The office that <em class="serif">runs itself.</em></h1>
+    <p class="lead">This is the AI operations HQ we run our agency on: the same system we install for clients. Every AI employee has a desk. Every task is visible.</p>
+    <div class="ctas">
+      <a class="btn btn-solid" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener">Book a free 30-min call</a>
+      <a class="btn btn-ghost" href="https://shop.jtlgrowth.com/growth" target="_blank" rel="noopener">See it in the shop</a>
     </div>
-    <div class="clip-card">
-      <video src="circuit.mp4" poster="circuit-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Demo: the work-flow circuit view showing tasks moving through the pipeline"></video>
-      <div class="cap"><b>Work flow</b><span>Circuit view</span></div>
-    </div>
-    <div class="clip-card">
-      <video src="org.mp4" poster="org-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Demo: the org flow chart as recorded, fourteen seats across seven departments, each with its own model routing. The roster is 28 seats today."></video>
-      <div class="cap"><b>Org flow</b><span>Recorded at 14 seats · 28 today · 7 depts</span></div>
-    </div>
-  </section>
-
-  <div class="clip-links">
-    <a href="/work/">See the live systems &rarr;</a>
-    <a href="/services/">See the services &rarr;</a>
   </div>
+  <figure class="clip"><video src="tour.mp4" poster="tour-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Demo: touring the animated HQ, moving between department islands where AI employees work"></video><figcaption><b>The HQ, every agent at a desk.</b> Recorded from the live build, not a mockup.</figcaption></figure>
+</section>
 
-  <section class="facts" aria-label="What the software does">
-    <div class="fact"><b>AI employees, not chat tabs</b><span>Named agents with jobs, tool scopes, and schedules (finance, engineering, copy, research, QA) each visible at its desk.</span></div>
-    <div class="fact"><b>Work you can watch</b><span>Tasks flow through a visible pipeline: queued, working, waiting on you. Nothing disappears into a black box.</span></div>
-    <div class="fact"><b>Installed on your process</b><span>We scope it to your funnel and stack, install it in weeks, and you watch it go live on real work. See <a href="/services/" style="color:var(--navy)">the services</a>.</span></div>
-  </section>
+<section class="sec wrap" aria-labelledby="see-title">
+  <h2 data-reveal id="see-title">Two more views of <em class="serif">the same day.</em></h2>
+  <div class="clips">
+    <figure class="clip" data-reveal><video src="circuit.mp4" poster="circuit-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Demo: the work-flow circuit view showing tasks moving through the pipeline"></video><figcaption><b>Work flow.</b> Tasks moving through the pipeline.</figcaption></figure>
+    <figure class="clip" data-reveal><video src="org.mp4" poster="org-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Demo: the org flow chart as recorded, fourteen seats across seven departments, each with its own model routing."></video><figcaption><b>Org flow.</b> Recorded at 14 seats in 7 departments.</figcaption></figure>
+  </div>
+</section>
 
-  <section class="cta">
-    <h2>Want this running <em style="font-style:italic">your</em> ops?</h2>
-    <div class="row">
-      <a class="btn solid" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener">Book the 30-min call ↗</a>
-      <a class="btn" href="/">Back to the homepage</a>
-    </div>
-  </section>
+<section class="sec wrap" aria-labelledby="what-title">
+  <h2 data-reveal id="what-title">What it <em class="serif">does.</em></h2>
+  <ul class="hub-steps">
+    <li data-reveal><h3>AI employees, not chat tabs</h3><p>Named agents with jobs, tools and schedules, each one at its desk: finance, engineering, copy, research, QA.</p></li>
+    <li data-reveal><h3>Work you can watch</h3><p>Tasks move through a pipeline you can see: queued, working, waiting on you. Nothing disappears into a black box.</p></li>
+    <li data-reveal><h3>Installed on your process</h3><p>We scope it to your funnel and your tools, install it in weeks, and you watch it go live on real work.</p></li>
+  </ul>
+</section>
+
+<section class="sec wrap hub-end">
+  <h2 data-reveal>Want this running <em class="serif">your ops?</em></h2>
+  <div class="ctas" data-reveal>
+    <a class="btn btn-solid" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener">Book a free 30-min call</a>
+    <a class="btn btn-ghost" href="/services/">See the services</a>
+    <a class="btn btn-ghost" href="/work/">See the live systems</a>
+  </div>
+</section>
 </main>
 
-<div class="footline"><div class="inner">
-  <span>&copy; 2026 JTL Growth &middot; Metro Manila, PH &middot; DTI BN 8378934</span>
-  <span><a href="/group/">The group</a> &middot; <a href="https://ayalavirtualassistance.site" target="_blank" rel="noopener">AVAS</a> &middot; <a href="/robots-and-coffee/">Robots &amp; Coffee</a> &middot; <a href="https://filipinawomeninbusiness.com/" target="_blank" rel="noopener">FWIB</a></span>
-  <span><a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/privacy/#cookies">Cookies</a> &middot; <a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a> &middot; <a href="https://www.instagram.com/jtlgrowth" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.facebook.com/jtlgrowth" target="_blank" rel="noopener">Facebook</a></span>
-</div></div>
-
-<script src="/assets/v3-ui.js" defer></script>
+<footer class="foot">
+  <div class="wrap">
+    <p>&copy; 2026 JTL Growth · Metro Manila, PH · DTI BN 8378934</p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/">Work</a><a href="/blog/">Blog</a>
+      <a href="/group/">The group</a><a href="https://ayalavirtualassistance.site" target="_blank" rel="noopener">AVAS</a><a href="/robots-and-coffee/">Robots &amp; Coffee</a><a href="https://filipinawomeninbusiness.com/" target="_blank" rel="noopener">FWIB</a>
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/privacy/#cookies">Cookies</a><a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a>
+      <a href="https://www.instagram.com/jtlgrowth" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/jtlgrowth" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+</footer>
+<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:16px 16px 24px"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" decoding="async" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" decoding="async" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" decoding="async" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal -->
+<script src="/assets/v8/launch.js"></script>
 <script>
 // autoplay the muted loops only when motion is welcome and the clip is on screen
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var vids=[].slice.call(document.querySelectorAll('.clip-card video'));
+  var vids=[].slice.call(document.querySelectorAll('.clip video'));
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(e.isIntersecting){e.target.play().catch(function(){})}
@@ -167,7 +133,5 @@ h1 .accent{font-style:italic}
   vids.forEach(function(v){io.observe(v)});
 })();
 </script>
-
-<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:16px 16px 24px"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal -->
 </body>
 </html>

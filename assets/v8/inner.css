@@ -317,3 +317,10 @@ a.card:nth-child(2n):last-child{grid-column:1/-1}
   .st{padding:6px 10px;font-size:13px}
   .win-pill{font-size:13px}
 }
+
+/* ---------- legal pages: the article column, with a boxed note ---------- */
+.legal .box{padding:clamp(24px,2.6vw,40px);margin-top:28px;border:1px solid var(--border-strong);border-radius:var(--radius-lg)}
+.legal .box h3{margin:0}
+.legal .box p{margin-top:12px}
+.legal .answer.lit{background:var(--bg);color:var(--fg)}
+@media (min-width:1000px){.legal .col>.byline{grid-row:4/span 2}.legal .col>.box{grid-column:2}.legal .col>.tbl{grid-column:2;max-width:none}}

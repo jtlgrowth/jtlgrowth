@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Launch Night, inner pages. Colours, type and spacing: PROJECT SETTINGS in /assets/v8/inner.css. This page's parts: /assets/v8/hub.css. -->
 <!-- template: W-26 landing-template (W-24 apple-gray v3.1 tokens).
      No file download on this page -> #gate section omitted per template
      conflict rule (gate is FILE-downloads-only, never blur page copy);
@@ -91,202 +92,69 @@
   ]
 }
 </script>
+<script src="/assets/visit.js" defer></script><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<style>
-:root{
-  /* W-24 apple-gray v3.1 light register — refkit-locked 2026-08-19 */
-  --white:#F1F3F7; --card:#FFFFFF; --gray:#E9ECF2; --panelc:#E1E5EE;
-  --line:#CDD2DF; --line-soft:#DDE1EA; --ink:#1D1D1F; --mut:#515154;
-  --t1:#E2E6ED; --t2:#C8D2E6; --t3:#9FB2D9; --t4:#4A6FD4;
-  --shell:min(92vw,1280px);
-  --r:14px; --r-sm:8px;
-  --e:cubic-bezier(.2,0,0,1); --t:160ms;
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,sans-serif;
-  --mono:'Space Mono',ui-monospace,Menlo,monospace;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--white);color:var(--ink);font:400 17px/1.6 var(--sans);
-  letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
-img,svg{max-width:100%;display:block}
-h1,h2,h3{letter-spacing:-.03em;line-height:1.08;font-weight:700}
-a{color:inherit}
-::selection{background:var(--ink);color:var(--white)}
-.shell{width:var(--shell);margin-inline:auto;padding-inline:clamp(16px,3vw,32px)}
-section{padding:96px 0;border-bottom:1px solid var(--line-soft)}
-section:last-of-type{border-bottom:0}
-.eyebrow{font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
-  color:var(--mut);margin-bottom:14px}
-.display{font-size:clamp(2rem,1.2rem + 3.4vw,3.8rem)}
-.lede{font-size:clamp(1.02rem,.94rem + .4vw,1.25rem);color:var(--mut);max-width:56ch;
-  line-height:1.5;letter-spacing:-.012em;margin-top:clamp(14px,2vw,22px)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;
-  font:600 15px/1 var(--sans);text-decoration:none;transition:transform var(--t) var(--e),background var(--t) var(--e)}
-.btn-primary{background:var(--ink);color:#fff}
-.btn-primary:hover{transform:translateY(-1px);background:#000}
-.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn-ghost:hover{border-color:var(--ink)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
-.grid{display:grid;gap:20px}
-
-/* site header/footer — not part of W-26, ported from shared subpage chrome */
-header.site{border-bottom:1px solid var(--line-soft);background:var(--white);position:sticky;top:0;z-index:20}
-header.site .shell{display:flex;align-items:center;justify-content:space-between;height:64px;padding-block:0}
-header.site .logo{display:flex;align-items:center}
-header.site .logo svg{height:26px;width:auto;color:var(--ink)}
-header.site .nav-cta{font:600 13.5px/1 var(--sans);background:var(--ink);color:#fff;
-  text-decoration:none;padding:9px 18px;border-radius:999px;transition:background var(--t) var(--e)}
-header.site .nav-cta:hover{background:#000}
-footer.site{padding:30px 0 70px;font:13.5px/1 var(--sans);color:var(--mut)}
-footer.site .shell{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-footer.site a{color:var(--mut)}
-
-/* 01 hook */
-#hook{padding-top:clamp(64px,10vh,120px)}
-#hook .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-#hook .trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-#hook .pill{font:600 12.5px/1 var(--mono);background:var(--gray);border:1px solid var(--line);
-  border-radius:999px;padding:6px 13px;color:var(--mut)}
-
-/* 02 demo — the real, working prompt box (not a mock) */
-#demo .promptwrap{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
-  overflow:hidden;margin-top:32px}
-#demo .promptbar{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px 16px;border-bottom:1px solid var(--line);background:var(--gray)}
-#demo .promptbar span{font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-#demo button.copy{font:700 13.5px/1 var(--sans);background:var(--ink);color:#fff;border:0;
-  border-radius:var(--r-sm);padding:8px 16px;cursor:pointer;transition:background .15s,transform .1s}
-#demo button.copy:hover{background:#000}
-#demo button.copy:active{transform:scale(.97)}
-#demo button.copy.done{background:var(--t4)}
-#demo pre{margin:0;padding:20px;font:13px/1.62 var(--mono);color:var(--ink);
-  white-space:pre-wrap;word-wrap:break-word;max-height:340px;overflow-y:auto}
-#demo .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:22px}
-#demo .how .card{padding:18px 20px}
-#demo .how b{display:block;font-size:14.5px;margin-bottom:3px}
-#demo .how p{font-size:14px;color:var(--mut);line-height:1.5}
-
-/* 03 what's inside / rules */
-#inside .grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-#inside .card .num{font:700 12px/1 var(--mono);color:var(--t4);margin-bottom:10px}
-#inside .card h3{font-size:18px;margin-bottom:8px}
-#inside .card p{color:var(--mut);font-size:14.5px;line-height:1.55}
-
-/* upgrade — installed version, not part of W-26's fixed skeleton, same tokens */
-#upgrade .card{border:2px solid var(--t4);position:relative;max-width:640px}
-#upgrade .tag{position:absolute;top:-12px;left:26px;background:var(--t4);color:#fff;
-  font:800 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
-#upgrade h3{font-size:22px;margin:6px 0 10px}
-#upgrade p{color:var(--mut);font-size:15px;margin-bottom:14px}
-#upgrade ul{list-style:none;margin-bottom:18px}
-#upgrade li{font-size:14.5px;color:var(--mut);padding:5px 0 5px 22px;position:relative}
-#upgrade li::before{content:"•";position:absolute;left:0;color:var(--t4);font-weight:700}
-#upgrade .needs{font-size:13px;color:var(--mut);border-top:1px solid var(--line-soft);padding-top:14px}
-#upgrade .needs b{color:var(--ink)}
-
-/* roster — sibling scouts, same token grid as #inside */
-#roster .grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-#roster .card{padding:18px 20px}
-#roster .card b{font-size:14.5px}
-#roster .card p{font-size:13.5px;color:var(--mut);line-height:1.5;margin-top:3px}
-
-/* 05 checklist — ungated, readable */
-#checklist ul{list-style:none;display:grid;gap:14px;margin-top:28px;max-width:60ch}
-#checklist li{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--ink)}
-#checklist li::before{content:"";flex:0 0 20px;height:20px;margin-top:2px;border-radius:6px;
-  border:1.5px solid var(--t4);background:linear-gradient(135deg,var(--t3),var(--t4))}
-
-/* 06 author card */
-#author .card{display:flex;gap:20px;align-items:center;max-width:560px}
-#author .avatar{width:64px;height:64px;border-radius:50%;background:var(--panelc);
-  flex:0 0 64px;display:flex;align-items:center;justify-content:center;
-  font:700 20px/1 var(--sans);color:var(--mut)}
-#author .name{font-weight:700;font-size:16px}
-#author .role{color:var(--mut);font-size:14px}
-#author .bio{color:var(--mut);font-size:14.5px;margin-top:8px;line-height:1.5}
-
-/* 07 GROWTH CTA — verbatim template lockup */
-#cta{background:var(--ink);color:var(--white);border-bottom:0}
-#cta .kicker{font:600 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;
-  color:var(--mut);padding-bottom:11px}
-#cta .lock{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-#cta .word{display:inline-block;background:var(--white);color:var(--ink);
-  font:700 34px/1 var(--sans);letter-spacing:.16em;padding:9px 22px 10px}
-#cta .tail{font-size:16px;color:#B9BEC9;line-height:1.4;max-width:32ch}
-#cta .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-/* #cta is a dark block, and .btn-primary/.btn-ghost are both authored for the
-   light page: primary is ink-on-ink and ghost is ink text on ink. Invert them
-   here or the two buttons render invisible. */
-#cta .actions .btn-primary{background:var(--white);color:var(--ink)}
-#cta .actions .btn-primary:hover{background:#fff}
-#cta .actions .btn-ghost{color:var(--white);border-color:rgba(255,255,255,.42)}
-#cta .actions .btn-ghost:hover{border-color:var(--white);background:rgba(255,255,255,.08)}
-#cta .foot{display:flex;justify-content:space-between;align-items:baseline;
-  font:12.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
-  color:#7C8190;padding-top:20px;margin-top:20px;border-top:1px solid #2A2E38}
-
-/* E-02 section progress bar — off by default (registry default; page is short) */
-#progress-bar{position:fixed;left:0;right:0;bottom:0;
-  background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);
-  border-top:1px solid var(--line);display:flex;gap:6px;padding:10px 4%;
-  overflow-x:auto;z-index:10}
-html:not([data-progress]) #progress-bar{display:none}
-#progress-bar .chip{flex:0 0 auto;font:600 11px/1 var(--mono);letter-spacing:.1em;
-  color:var(--mut);text-decoration:none;padding:8px 12px;border-radius:999px;
-  border:1px solid transparent;transition:background .25s,color .25s,border-color .25s}
-#progress-bar .chip b{margin-right:6px;font-weight:700}
-#progress-bar .chip.on{background:var(--ink);color:#fff}
-#progress-bar .chip:hover:not(.on){border-color:var(--line)}
-html[data-progress] body{padding-bottom:56px}
-
-@media(max-width:640px){
-  #demo pre{font-size:12px;padding:16px}
-}
-
-/* v6 (Owner 2026-08-20): the [ NN / LABEL ] bracket chip is retired site-wide.
-   The label survives as a plain eyebrow; the ornament and the index number do not. */
-.kicker::before,.kicker::after{content:none!important}
-.kicker .ki{display:none!important}
-@media (max-width:600px){header.site .nav-cta{display:inline-flex;align-items:center;min-height:44px}}
-</style>
-<script src="/assets/visit.js" defer></script></head>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/v8/launch.css">
+<link rel="stylesheet" href="/assets/v8/inner.css">
+<link rel="stylesheet" href="/assets/v8/hub.css">
+</head>
 <body>
-
-<header class="site"><div class="shell">
-  <a class="logo" href="/" aria-label="JTL Growth home">
-    <svg viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5" stroke-linecap="butt"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg>
-  </a>
-  <a class="nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener">Book a free 30-min call</a>
-</div></header>
-
-<main>
-
-<section id="hook" class="shell">
-  <div class="eyebrow">JTL GROWTH · INBOX SCOUT</div>
-  <h1 class="display">Your inbox, already drafted.</h1>
-  <p class="lede">Paste the emails you've been avoiding. Get every reply written back in <b>your</b> voice, ready to read and send. Free, and it works in whatever AI chat you already have open.</p>
-  <div class="actions">
-    <a class="btn btn-primary" href="#demo">Copy the brief</a>
-    <a class="btn btn-ghost" href="#upgrade">Get the installed version</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="JTL Growth home"><svg class="mark" viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg><span>JTL Growth</span></a>
+    <nav class="nav-links" aria-label="Pages"><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/">Work</a><a href="/blog/">Blog</a></nav>
+    <div class="nav-right">
+      <nav class="menu-wrap" aria-label="Site menu">
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menu-panel">Menu <span class="mcaret" aria-hidden="true">&#9662;</span></button>
+        <div class="menu-panel" id="menu-panel" hidden>
+        <div class="mgroup"><div class="mlabel">Pages</div>
+          <a href="/">Home <span class="mk">&#8599;</span></a>
+          <a href="/services/">Services <span class="mk">&#8599;</span></a>
+          <a href="/quote/">Quote <span class="mk">&#8599;</span></a>
+          <a href="/products/">Products <span class="mk">&#8599;</span></a>
+          <a href="/shop/">Shop <span class="mk">&#8599;</span></a>
+          <a href="/workshop/">Workshop <span class="mk">&#8599;</span></a>
+          <a href="/work/">Work <span class="mk">&#8599;</span></a>
+          <a href="/blog/">Blog <span class="mk">&#8599;</span></a>
+        </div>
+        <div class="mgroup"><div class="mlabel">Explore</div>
+          <a href="/growth/">Growth software · demo <span class="mk">&#8599;</span></a>
+          <a href="/ai-employee/">The AI Employee <span class="mk">&#8599;</span></a>
+          <a href="/inbox-scout/">Inbox Scout <span class="mk">&#8599;</span></a>
+          <a href="/robots-and-coffee/">Robots &amp; Coffee <span class="mk">&#8599;</span></a>
+          <a href="https://jamzjamorol.com/">Jamz Jamorol <span class="mk">&#8599;</span></a>
+          <a href="/group/">The group <span class="mk">&#8599;</span></a>
+          <a href="/apps/">Apps <span class="mk">&#8599;</span></a>
+        </div>
+        </div>
+      </nav>
+      <a class="btn btn-solid nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener"><span>Book a free 30-min call</span></a>
+    </div>
   </div>
-  <div class="trust">
-    <span class="pill">No install</span>
-    <span class="pill">No card</span>
-    <span class="pill">Works in free ChatGPT or Claude</span>
-    <span class="pill">60 seconds</span>
+</header>
+
+<main id="main" class="hub">
+<section class="hub-hero wrap" id="hook">
+  <p class="eyebrow">Inbox Scout</p>
+  <h1>Your inbox, <em class="serif">already drafted.</em></h1>
+  <p class="lead">Paste the emails you've been avoiding. Get every reply written back in your voice, ready to read and send. Free, with nothing to install, and it works in whatever AI chat you already have open.</p>
+  <div class="ctas">
+    <a class="btn btn-solid" href="#demo">Copy the brief</a>
+    <a class="btn btn-ghost" href="#upgrade">Get the installed version</a>
   </div>
 </section>
 
-<section id="demo" class="shell">
-  <div class="eyebrow">SEE IT, DON'T READ ABOUT IT</div>
-  <h2>Copy this. Paste it into a new chat.</h2>
-  <p style="color:var(--mut);max-width:64ch;margin-top:14px">This is the actual brief our Inbox Scout runs on. Not a watered-down sample, the real one. Paste it as your first message in any AI chat window and that chat becomes your email drafter.</p>
-
-  <div class="promptwrap">
-    <div class="promptbar">
-      <span>Inbox Scout · drafting brief</span>
-      <button class="copy" id="copyBtn" type="button">Copy</button>
-    </div>
-    <pre id="promptText">You are my Inbox Scout. Your one job is to clear my inbox guilt: I paste emails, you triage them and draft every reply in my voice. You are staff, not a chatbot.
+<section class="sec wrap" id="demo" aria-labelledby="demo-title">
+  <h2 data-reveal id="demo-title">Copy this. Paste it into <em class="serif">a new chat.</em></h2>
+  <p class="lead" data-reveal>This is the actual brief our Inbox Scout runs on, not a watered-down sample. Paste it as your first message and that chat becomes your email drafter.</p>
+  <div class="brief lit" data-reveal>
+    <div class="brief-bar"><span>The drafting brief</span><button class="copy-command" id="copyBtn" type="button">Copy</button></div>
+    <pre id="promptText" tabindex="0">You are my Inbox Scout. Your one job is to clear my inbox guilt: I paste emails, you triage them and draft every reply in my voice. You are staff, not a chatbot.
 
 FIRST, before anything else, interview me. Ask, one question at a time:
 1. My name and what my business does
@@ -321,102 +189,83 @@ If I say "that one needs to be firmer" or "too formal", redraft it and remember 
 
 Start by interviewing me now.</pre>
   </div>
-
-  <div class="how">
-    <div class="card"><b>Batch it</b><p>Paste everything unanswered at once. One triage table beats ten separate chats.</p></div>
-    <div class="card"><b>Paste whole threads</b><p>Give it the full back and forth. A reply that misses context is worse than a late one.</p></div>
-    <div class="card"><b>Coach it once</b><p>Say "firmer" or "warmer" a single time. It holds the preference for every draft after.</p></div>
-  </div>
-</section>
-
-<section id="inside" class="shell">
-  <div class="eyebrow">BEFORE YOU TRUST IT</div>
-  <h2>What it will never do</h2>
-  <div class="grid" style="margin-top:32px">
-    <div class="card"><div class="num">01</div><h3>Touch your inbox</h3><p>No login, no connection, no access. You paste in, it hands drafts back.</p></div>
-    <div class="card"><div class="num">02</div><h3>Send anything</h3><p>Every reply lands in front of you to read first. You send it yourself.</p></div>
-    <div class="card"><div class="num">03</div><h3>Invent a fact</h3><p>No price, date, or promise you didn't give it. Gaps come back marked so you can spot them.</p></div>
-    <div class="card"><div class="num">04</div><h3>Answer a money request</h3><p>Anything asking for payment details or passwords gets flagged to you instead of drafted.</p></div>
-  </div>
-</section>
-
-<section id="upgrade" class="shell">
-  <div class="eyebrow">WANT IT TO REMEMBER YOU TOMORROW?</div>
-  <h2>The pasted version forgets everything when you close the tab.</h2>
-  <div class="card" style="margin-top:32px">
-    <span class="tag">The full scout</span>
-    <h3>Inbox Scout, installed</h3>
-    <p>Same scout, except it lives on your machine and keeps what it learns. Ten minutes once, then it's just there every morning.</p>
-    <ul>
-      <li>Remembers your voice permanently, no re-interviewing</li>
-      <li>Keeps a file on every regular contact, so tone is right from the first line</li>
-      <li>Hands you a clean page of drafts you can copy straight out</li>
-      <li>Runs its own reviewer over every batch before you see it</li>
-    </ul>
-    <a class="btn btn-primary" href="https://www.instagram.com/jtlgrowth/" target="_blank" rel="noopener">Message us for the installed version</a>
-    <p class="needs" style="margin-top:20px">Needs a Mac and a <b>Claude Pro subscription</b> (about $20/month, from claude.ai). That subscription is the engine it runs on, paid to Anthropic, not to us. Windows steps exist, just <a href="mailto:hello@jtlgrowth.com">ask</a>.</p>
-  </div>
-</section>
-
-<section id="roster" class="shell">
-  <div class="eyebrow">ONE OF SIX</div>
-  <h2>Inbox Scout is one of six.</h2>
-  <p style="color:var(--mut);max-width:60ch;margin-top:14px;margin-bottom:0">Each one does a single job properly. They can be merged into one office that shares memory across all of them.</p>
-  <div class="grid" style="margin-top:24px">
-    <div class="card"><b>Lead Scout</b><p>Verified prospects and outreach drafts while you work</p></div>
-    <div class="card"><b>Proposal Scout</b><p>Two line brief becomes a proposal a client says yes to</p></div>
-    <div class="card"><b>Onboarding Scout</b><p>A new client's first day, run for you</p></div>
-    <div class="card"><b>SOP Scout</b><p>Explain how you do something once, keep the SOP forever</p></div>
-    <div class="card"><b>Design Scout</b><p>Landing pages with a studio grade design system built in</p></div>
-    <div class="card"><b>Inbox Scout</b><p>The one you are holding</p></div>
-  </div>
-</section>
-
-<section id="checklist" class="shell">
-  <div class="eyebrow">DO THIS NEXT</div>
-  <h2>Get a drafted inbox in the next five minutes</h2>
-  <ul>
-    <li>Copy the brief above.</li>
-    <li>Paste it as the first message in a new ChatGPT or Claude chat.</li>
-    <li>Answer the four setup questions once.</li>
-    <li>Paste your unanswered emails, batched, get the triage table and every draft back.</li>
+  <ul class="hub-steps">
+    <li data-reveal><h3>Batch it</h3><p>Paste everything unanswered at once. One triage table beats ten separate chats.</p></li>
+    <li data-reveal><h3>Paste whole threads</h3><p>Give it the full back and forth. A reply that misses context is worse than a late one.</p></li>
+    <li data-reveal><h3>Coach it once</h3><p>Say "firmer" or "warmer" a single time. It holds the preference for every draft after.</p></li>
   </ul>
 </section>
 
-<section id="author" class="shell">
-  <div class="card">
-    <div class="avatar" aria-hidden="true">JJ</div>
-    <div>
-      <div class="name"><a href="https://jamzjamorol.com/">Jamz Jamorol</a></div>
-      <div class="role">Founder, JTL Growth</div>
-      <p class="bio">Filipino systems builder and electrical engineer based in Metro Manila. Co-Founder of <a href="https://ayalavirtualassistance.site" target="_blank" rel="noopener">AVAS (Ayala Virtual Assistance Services)</a>.</p>
-    </div>
+<section class="sec wrap" id="inside" aria-labelledby="inside-title">
+  <h2 data-reveal id="inside-title">What it will <em class="serif">never do.</em></h2>
+  <div class="help-list" data-reveal>
+    <div class="help"><h3>Touch your inbox</h3><p>No login, no connection, no access. You paste in, it hands drafts back.</p></div>
+    <div class="help"><h3>Send anything</h3><p>Every reply lands in front of you to read first. You send it yourself.</p></div>
+    <div class="help"><h3>Invent a fact</h3><p>No price, date or promise you didn't give it. Gaps come back marked so you can spot them.</p></div>
+    <div class="help"><h3>Answer a money request</h3><p>Anything asking for payment details or passwords gets flagged to you instead of drafted.</p></div>
   </div>
 </section>
 
-<section id="cta" class="shell">
-  <div class="kicker">To get it</div>
-  <div class="lock">
-    <span class="word">GROWTH</span>
-    <span class="tail">Comment the word.<br>The full build lands in your DMs. Free.</span>
+<section class="sec wrap" id="checklist" aria-labelledby="check-title">
+  <h2 data-reveal id="check-title">A drafted inbox in <em class="serif">five minutes.</em></h2>
+  <ol class="do-list" data-reveal>
+    <li><span>Copy the brief above.</span></li>
+    <li><span>Paste it as the first message in a new ChatGPT or Claude chat.</span></li>
+    <li><span>Answer the four setup questions once.</span></li>
+    <li><span>Paste your unanswered emails in one go. You get the triage table and every draft back.</span></li>
+  </ol>
+</section>
+
+<section class="sec wrap" id="upgrade" aria-labelledby="up-title">
+  <p class="eyebrow" data-reveal>Want it to remember you tomorrow?</p>
+  <h2 data-reveal id="up-title">The pasted version <em class="serif">forgets.</em></h2>
+  <p class="lead" data-reveal>Close the tab and it starts from zero. The installed one lives on your machine and keeps what it learns: ten minutes once, then it's there every morning.</p>
+  <div class="help-list" data-reveal>
+    <div class="help"><h3>Remembers your voice</h3><p>Permanently, so it never interviews you again.</p></div>
+    <div class="help"><h3>Knows your contacts</h3><p>It keeps a file on every regular contact, so the tone is right from the first line.</p></div>
+    <div class="help"><h3>Hands you one clean page</h3><p>Drafts you can copy straight out.</p></div>
+    <div class="help"><h3>Checks its own work</h3><p>It runs its own reviewer over every batch before you see it.</p></div>
   </div>
-  <div class="actions" style="margin-top:24px">
-    <a class="btn btn-primary" href="https://www.instagram.com/jtlgrowth" target="_blank" rel="noopener">Comment on Instagram</a>
+  <p class="lead" data-reveal>It needs a Mac and a Claude Pro subscription, about $20 a month, paid to Anthropic and not to us. Windows steps exist, just <a href="mailto:hello@jtlgrowth.com">ask</a>.</p>
+  <div class="ctas" data-reveal><a class="btn btn-solid" href="https://www.instagram.com/jtlgrowth/" target="_blank" rel="noopener">Message us for the installed version</a></div>
+</section>
+
+<section class="sec wrap" id="roster" aria-labelledby="six-title">
+  <h2 data-reveal id="six-title">Inbox Scout is <em class="serif">one of six.</em></h2>
+  <p class="lead" data-reveal>Each one does a single job properly. They can be merged into one office that shares memory across all of them.</p>
+  <div class="help-list" data-reveal>
+    <div class="help"><h3>Lead Scout</h3><p>Verified prospects and outreach drafts while you work.</p></div>
+    <div class="help"><h3>Proposal Scout</h3><p>A two line brief becomes a proposal a client says yes to.</p></div>
+    <div class="help"><h3>Onboarding Scout</h3><p>A new client's first day, run for you.</p></div>
+    <div class="help"><h3>SOP Scout</h3><p>Explain how you do something once, keep the SOP forever.</p></div>
+    <div class="help"><h3>Design Scout</h3><p>Landing pages with a studio grade design system built in.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap hub-end" id="cta">
+  <h2 data-reveal>Comment <em class="serif">GROWTH.</em></h2>
+  <p class="lead" data-reveal>The full build lands in your DMs. Free.</p>
+  <div class="ctas" data-reveal>
+    <a class="btn btn-solid" href="https://www.instagram.com/jtlgrowth" target="_blank" rel="noopener">Comment on Instagram</a>
     <a class="btn btn-ghost" href="https://www.facebook.com/jtlgrowth" target="_blank" rel="noopener">Comment on Facebook</a>
   </div>
-  <div class="foot"><span><a href="/">jtlgrowth.com</a></span><span>Manila · Worldwide</span></div>
+  <p class="hub-note" data-reveal>Built by <a href="https://jamzjamorol.com/">Jamz Jamorol</a>, founder of JTL Growth.</p>
 </section>
-
 </main>
 
-<footer class="site"><div class="shell" style="flex-direction:column;gap:8px">
-  <span>&copy; 2026 JTL Growth &middot; Metro Manila, PH &middot; DTI BN 8378934</span>
-  <span><a href="/group/">The group</a> &middot; <a href="https://ayalavirtualassistance.site" target="_blank" rel="noopener">AVAS</a> &middot; <a href="/robots-and-coffee/">Robots &amp; Coffee</a> &middot; <a href="https://filipinawomeninbusiness.com/" target="_blank" rel="noopener">FWIB</a></span>
-  <span><a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/privacy/#cookies">Cookies</a> &middot; <a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a> &middot; <a href="https://www.instagram.com/jtlgrowth" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.facebook.com/jtlgrowth" target="_blank" rel="noopener">Facebook</a></span>
-</div></footer>
-<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:16px 16px 24px"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal -->
-
-
+<footer class="foot">
+  <div class="wrap">
+    <p>&copy; 2026 JTL Growth · Metro Manila, PH · DTI BN 8378934</p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/">Work</a><a href="/blog/">Blog</a>
+      <a href="/group/">The group</a><a href="https://ayalavirtualassistance.site" target="_blank" rel="noopener">AVAS</a><a href="/robots-and-coffee/">Robots &amp; Coffee</a><a href="https://filipinawomeninbusiness.com/" target="_blank" rel="noopener">FWIB</a>
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/privacy/#cookies">Cookies</a><a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a>
+      <a href="https://www.instagram.com/jtlgrowth" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/jtlgrowth" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+</footer>
+<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:16px 16px 24px"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" decoding="async" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" decoding="async" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" decoding="async" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal -->
+<script src="/assets/v8/launch.js"></script>
 <script>
   var btn = document.getElementById('copyBtn');
   var pre = document.getElementById('promptText');
@@ -461,6 +310,5 @@ Start by interviewing me now.</pre>
     flash('Selected, press Cmd+C');
   });
 </script>
-<script src="/assets/v3-ui.js" defer></script>
 </body>
 </html>

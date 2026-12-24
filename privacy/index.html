@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Launch Night, inner pages. Colours, type and spacing: PROJECT SETTINGS in /assets/v8/inner.css. This page's parts: /assets/v8/hub.css. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -73,120 +74,96 @@
   ]
 }
 </script>
+<script src="/assets/visit.js" defer></script><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<style>
-  :root{
-    --cement:#E2E2E2; --navy:#181818; --navy-deep:#121212; --ink:#121212;
-    --gray:#6C6C6C; --gray-light:#AFAFAF; --wood-warm:#B9B9B9;
-    --line:rgba(24,24,24,.14); --paper:#F4F4F4;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Archivo',-apple-system,BlinkMacSystemFont,sans-serif;
-    background:var(--paper); color:var(--ink); line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
-
-  header.top{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:10}
-  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{display:flex;align-items:center;color:var(--ink);text-decoration:none}
-  .logo svg{height:26px;width:auto}
-  .navlink{font-size:13.5px;font-weight:600;color:var(--gray);text-decoration:none;letter-spacing:.02em}
-  .navlink:hover{color:var(--ink)}
-
-  .kicker{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
-  h1{font-family:'Fraunces',Georgia,serif;font-weight:650;font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:14px 0 16px}
-  .lede{font-size:18px;color:#3a3a3a;max-width:60ch}
-  .updated{font-family:'Space Mono',monospace;font-size:12.5px;color:var(--gray);margin-top:20px}
-
-  main{padding:56px 0 96px}
-  section{padding:36px 0;border-top:1px solid var(--line)}
-  section:first-of-type{border-top:none;padding-top:0}
-  h2{font-family:'Archivo Expanded','Archivo',sans-serif;font-weight:600;font-size:21px;letter-spacing:-.01em;margin-bottom:12px}
-  h3{font-size:15.5px;font-weight:600;margin:22px 0 6px}
-  p{margin-bottom:14px;max-width:66ch}
-  ul{margin:0 0 14px 0;list-style:none;max-width:66ch}
-  li{position:relative;padding-left:22px;margin-bottom:8px}
-  li:before{content:"•";position:absolute;left:0;color:var(--gray)}
-  a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gray-light)}
-  a:hover{text-decoration-color:var(--ink)}
-  code{font-family:'Space Mono',monospace;font-size:.88em;background:#E8E8E8;padding:1px 5px;border-radius:3px}
-  .box{background:#fff;border:1px solid var(--line);padding:22px 24px;margin:18px 0}
-  .box h3{margin-top:0}
-  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;background:#fff;border:1px solid var(--line)}
-  th{text-align:left;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:400;padding:10px 14px;border-bottom:1px solid var(--line)}
-  td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-  tr:last-child td{border-bottom:none}
-  footer{border-top:1px solid var(--line);padding:28px 0 60px;font-size:13.5px;color:var(--gray)}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-
-/* v6 (Owner 2026-08-20): the [ NN / LABEL ] bracket chip is retired site-wide.
-   The label survives as a plain eyebrow; the ornament and the index number do not. */
-.kicker::before,.kicker::after{content:none!important}
-.kicker .ki{display:none!important}
-</style>
-<script src="/assets/visit.js" defer></script></head>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/v8/launch.css">
+<link rel="stylesheet" href="/assets/v8/inner.css">
+</head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="JTL Growth home"><svg class="mark" viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg><span>JTL Growth</span></a>
+    <nav class="nav-links" aria-label="Pages"><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/">Work</a><a href="/blog/">Blog</a></nav>
+    <div class="nav-right">
+      <nav class="menu-wrap" aria-label="Site menu">
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menu-panel">Menu <span class="mcaret" aria-hidden="true">&#9662;</span></button>
+        <div class="menu-panel" id="menu-panel" hidden>
+        <div class="mgroup"><div class="mlabel">Pages</div>
+          <a href="/">Home <span class="mk">&#8599;</span></a>
+          <a href="/services/">Services <span class="mk">&#8599;</span></a>
+          <a href="/quote/">Quote <span class="mk">&#8599;</span></a>
+          <a href="/products/">Products <span class="mk">&#8599;</span></a>
+          <a href="/shop/">Shop <span class="mk">&#8599;</span></a>
+          <a href="/workshop/">Workshop <span class="mk">&#8599;</span></a>
+          <a href="/work/">Work <span class="mk">&#8599;</span></a>
+          <a href="/blog/">Blog <span class="mk">&#8599;</span></a>
+        </div>
+        <div class="mgroup"><div class="mlabel">Explore</div>
+          <a href="/growth/">Growth software · demo <span class="mk">&#8599;</span></a>
+          <a href="/ai-employee/">The AI Employee <span class="mk">&#8599;</span></a>
+          <a href="/inbox-scout/">Inbox Scout <span class="mk">&#8599;</span></a>
+          <a href="/robots-and-coffee/">Robots &amp; Coffee <span class="mk">&#8599;</span></a>
+          <a href="https://jamzjamorol.com/">Jamz Jamorol <span class="mk">&#8599;</span></a>
+          <a href="/group/">The group <span class="mk">&#8599;</span></a>
+          <a href="/apps/">Apps <span class="mk">&#8599;</span></a>
+        </div>
+        </div>
+      </nav>
+      <a class="btn btn-solid nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener"><span>Book a free 30-min call</span></a>
+    </div>
+  </div>
+</header>
 
-<header class="top"><div class="wrap">
-  <a class="logo" href="/" aria-label="JTL Growth home">
-    <svg viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5" stroke-linecap="butt"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg>
-  </a>
-  <a class="navlink" href="/">jtlgrowth.com</a>
-</div></header>
-
-<main class="wrap">
-  <p class="kicker">Legal</p>
+<main id="main" class="art legal"><div class="wrap"><div class="col">
+  <p class="eyebrow">Legal</p>
   <h1>Privacy Policy</h1>
-  <p class="lede">What we collect, why we collect it, how long we keep it, and how to make us delete it. Written to be read, not to be survived.</p>
-  <p class="updated">Last updated 3 December 2026</p>
+<p class="byline">Last updated 3 December 2026</p>
+<div class="answer lit">What we collect, why we collect it, how long we keep it, and how to make us delete it. Written to be read, not to be survived.</div>
 
-  <section style="margin-top:44px">
-    <h2>Who we are</h2>
+  <h2>Who we are</h2>
     <p>JTL Growth builds AI and automation systems for businesses. We operate from the Philippines and serve clients worldwide. This policy covers <a href="/">jtlgrowth.com</a> and the messaging integrations described below.</p>
     <p>Questions, corrections, or deletion requests: <a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a>.</p>
-  </section>
+  
 
-  <section id="cookies">
-    <h2>The website, and cookies</h2>
+  <h2 id="cookies">The website, and cookies</h2>
     <p>We use Google Analytics 4 to understand which pages people read. It sets cookies and records the usual analytics signals: pages viewed, approximate location derived from IP, device and browser type, and how you arrived.</p>
     <p>We also use PostHog to see where the site confuses people. It records which pages you open, what you click, and a replay of the visit with every field you type in hidden. It also sees your IP address and keeps it with the visit, which gives your approximate location. It sets its own cookie, never learns your name, and runs no advertising.</p>
     <p>We also use Microsoft Clarity to see the site as a heatmap: where people click, how far they scroll, and a replay of the visit with what you type and sensitive text such as email addresses hidden. It sets cookies of its own and Microsoft&rsquo;s, and it runs no advertising here. Microsoft explains what it does with the data in its <a href="https://privacy.microsoft.com/privacystatement">privacy statement</a>.</p>
     <p>All three are <strong>off by default</strong> and only run if you consent. Decline, and none of them loads. The one thing that runs whatever you choose is the visit log described just below, which sets no cookies.</p>
     <p>A bar at the bottom of the page asks once, and your answer stays on this device. <a href="#cookies" data-consent-reset>Change your choice</a> any time.</p>
     <p>We do not sell data, we do not run advertising pixels on this site, and we do not build profiles of visitors.</p>
-  </section>
+  
 
-  <section id="visit-log">
-    <h2>Visit log</h2>
+  <h2 id="visit-log">Visit log</h2>
     <p>When you open a page we record which page, the day, your country, your network (for example your internet provider) and device type, and a scrambled code made from your IP address and browser. The code uses a secret that we throw away after the day ends, so after that it cannot be traced back to you or matched with another day or another website. Our visit log never stores your IP address itself. We do this for security, to count visits and to spot bots, because it is in our legitimate interest to keep our sites safe and working. We share it with no one except Cloudflare, which runs the service for us. Records are deleted automatically after 30 days (a platform backup copy of the scrambled records can persist up to 30 days longer). Because the code cannot be traced back to you, we cannot look up your own record, but you can object at any time by emailing hello@jtlgrowth.com. We set no cookies and keep nothing on your device for this.</p>
-  </section>
+  
 
-  <section>
-    <h2>The Instagram integration</h2>
+  <h2>The Instagram integration</h2>
     <p>Our Instagram account <a href="https://www.instagram.com/jtlgrowth/" target="_blank" rel="noopener">@jtlgrowth</a> runs an automated reply. If you comment a keyword on one of our posts, our system sends you one direct message containing the free resource that post offered. The reply identifies itself as automated.</p>
 
     <h3>What Meta sends us</h3>
     <p>When you comment on one of our posts, Meta sends our server a webhook containing:</p>
-    <ul>
+    <ul class="pts">
       <li>your Instagram-scoped user ID: an identifier specific to our app, not your Instagram password, email, or phone number</li>
       <li>your username and the text of the comment you posted publicly</li>
       <li>the comment ID and the ID of the post it was left on</li>
     </ul>
 
     <h3>What we actually keep</h3>
-    <table>
-      <tr><th>Data</th><th>Why</th><th>Kept for</th></tr>
-      <tr><td>Comment ID</td><td>So we never message you twice about the same comment</td><td>8 days, then deleted automatically</td></tr>
-      <tr><td>Comment text</td><td>Read once in memory to check for the keyword</td><td>Not stored</td></tr>
-      <tr><td>Your user ID and username</td><td>Used once to address the reply</td><td>Not stored</td></tr>
-    </table>
+    <div class="tbl"><table><thead><tr><th>Data</th><th>Why</th><th>Kept for</th></tr></thead><tbody>
+<tr><td data-label="Data">Comment ID</td><td data-label="Why">So we never message you twice about the same comment</td><td data-label="Kept for">8 days, then deleted automatically</td></tr>
+<tr><td data-label="Data">Comment text</td><td data-label="Why">Read once in memory to check for the keyword</td><td data-label="Kept for">Not stored</td></tr>
+<tr><td data-label="Data">Your user ID and username</td><td data-label="Why">Used once to address the reply</td><td data-label="Kept for">Not stored</td></tr>
+</tbody></table></div>
     <p>If you reply to our message and a real conversation starts, that conversation lives in our Instagram inbox like any other message, and stays until you or we delete it.</p>
 
     <h3>What we never do</h3>
-    <ul>
+    <ul class="pts">
       <li>send you anything you did not ask for by commenting</li>
       <li>add you to an email list because you commented</li>
       <li>sell, rent, or share your data with third parties</li>
@@ -195,24 +172,23 @@
 
     <div class="box">
       <h3>Deleting your data</h3>
-      <p style="margin-bottom:8px">Email <a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a> from any address, or send a direct message to <a href="https://www.instagram.com/jtlgrowth/" target="_blank" rel="noopener">@jtlgrowth</a>, and say you want your data removed. Include your Instagram username so we can find it.</p>
-      <p style="margin-bottom:0">We delete everything we hold about you and confirm within 30 days. There is nothing to appeal and no retention we argue for. The only thing we store is a comment ID that expires on its own within 8 days anyway. You can also revoke our app's access at any time from Instagram: <em>Settings → Apps and Websites</em>.</p>
+      <p>Email <a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a> from any address, or send a direct message to <a href="https://www.instagram.com/jtlgrowth/" target="_blank" rel="noopener">@jtlgrowth</a>, and say you want your data removed. Include your Instagram username so we can find it.</p>
+      <p>We delete everything we hold about you and confirm within 30 days. There is nothing to appeal and no retention we argue for. The only thing we store is a comment ID that expires on its own within 8 days anyway. You can also revoke our app's access at any time from Instagram: <em>Settings → Apps and Websites</em>.</p>
     </div>
-  </section>
+  
 
-  <section id="inbox">
-    <h2>Messages you send to a business we run the inbox for</h2>
+  <h2 id="inbox">Messages you send to a business we run the inbox for</h2>
     <p>We run a shared inbox called Rialto for our own businesses (JTL Growth and Ayala Virtual Assistance Services) and for clients who ask us to. When you send a message to one of those Facebook Pages or Instagram accounts, Meta passes it to Rialto so a person on that business's team can read it and answer you.</p>
 
     <h3>What Meta sends us</h3>
-    <ul>
+    <ul class="pts">
       <li>an ID that Meta makes for you and that business only: not your password, email, or phone number</li>
       <li>your name as Meta shows it</li>
       <li>the text of your message and the time you sent it</li>
     </ul>
 
     <h3>What we do with it</h3>
-    <ul>
+    <ul class="pts">
       <li>show your message in that business's inbox, so the team sees it in one place</li>
       <li>prepare a suggested reply with an AI model run by Anthropic. A person reads it, changes it if needed, and decides to send it. Nothing is sent to you automatically.</li>
       <li>record the reply that person sends, so the next person on the team sees the whole conversation</li>
@@ -220,14 +196,13 @@
     <p>We only reply inside the windows Meta allows: within 24 hours of your last message, or up to 7 days later for a reply written by a person.</p>
 
     <h3>What we keep</h3>
-    <table>
-      <tr><th>Data</th><th>Why</th><th>Kept for</th></tr>
-      <tr><td>Your messages and the replies</td><td>So the conversation can continue</td><td>Until you ask us to delete them, plus up to 30 days in backups</td></tr>
-      <tr><td>Your name and Meta ID</td><td>So your messages stay in one conversation</td><td>Until you ask us to delete them, plus up to 30 days in backups</td></tr>
-    </table>
+    <div class="tbl"><table><thead><tr><th>Data</th><th>Why</th><th>Kept for</th></tr></thead><tbody>
+<tr><td data-label="Data">Your messages and the replies</td><td data-label="Why">So the conversation can continue</td><td data-label="Kept for">Until you ask us to delete them, plus up to 30 days in backups</td></tr>
+<tr><td data-label="Data">Your name and Meta ID</td><td data-label="Why">So your messages stay in one conversation</td><td data-label="Kept for">Until you ask us to delete them, plus up to 30 days in backups</td></tr>
+</tbody></table></div>
 
     <h3>What we never do</h3>
-    <ul>
+    <ul class="pts">
       <li>send you marketing you did not ask for</li>
       <li>sell, rent, or share your messages with anyone outside that business and the services listed below</li>
       <li>use your messages to train AI models</li>
@@ -235,12 +210,11 @@
 
     <div class="box">
       <h3>Deleting your data</h3>
-      <p style="margin-bottom:0">Follow the steps on <a href="/data-deletion/">our data deletion page</a>. We delete your messages and your name from Rialto and confirm within 30 days. When the business is one of our clients, we do it on their behalf, and their own privacy policy also applies.</p>
+      <p>Follow the steps on <a href="/data-deletion/">our data deletion page</a>. We delete your messages and your name from Rialto and confirm within 30 days. When the business is one of our clients, we do it on their behalf, and their own privacy policy also applies.</p>
     </div>
-  </section>
+  
 
-  <section>
-    <h2>The follow gate on Products and Workshop</h2>
+  <h2>The follow gate on Products and Workshop</h2>
     <p>Some downloads on <a href="/products/">/products/</a> and <a href="/workshop/">/workshop/</a> are offered behind a follow gate: you're asked to follow us on a platform, then given the file.</p>
 
     <h3>What we collect</h3>
@@ -252,18 +226,16 @@
 
     <div class="box">
       <h3>Deleting your data</h3>
-      <p style="margin-bottom:0">Email <a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a> from any address, or send a direct message to <a href="https://www.instagram.com/jtlgrowth/" target="_blank" rel="noopener">@jtlgrowth</a>, and say you want your data removed.</p>
+      <p>Email <a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a> from any address, or send a direct message to <a href="https://www.instagram.com/jtlgrowth/" target="_blank" rel="noopener">@jtlgrowth</a>, and say you want your data removed.</p>
     </div>
-  </section>
+  
 
-  <section>
-    <h2>Clients</h2>
+  <h2>Clients</h2>
     <p>When we build systems for a client, we handle data inside <em>their</em> tools (their CRM, their inbox, their calendar) under their instructions. In that work we are a processor, not the owner of the data, and the client's own privacy policy governs it. We do not copy client data into our own systems beyond what a specific engagement requires.</p>
-  </section>
+  
 
-  <section>
-    <h2>Third parties we rely on</h2>
-    <ul>
+  <h2>Third parties we rely on</h2>
+    <ul class="pts">
       <li><strong>Google Analytics</strong>: website measurement, consent-gated</li>
       <li><strong>PostHog</strong>: website measurement and visit replays with typed fields hidden, consent-gated</li>
       <li><strong>Microsoft Clarity</strong>: website heatmaps and visit replays with typed fields hidden, consent-gated</li>
@@ -275,27 +247,29 @@
       <li><strong>Vercel</strong>: hosting for the webhook endpoint that powers the Instagram reply</li>
     </ul>
     <p>Each processes data under its own terms. We choose them for reliability, not for data sharing, and none of them receive data from us for advertising purposes.</p>
-  </section>
+  
 
-  <section>
-    <h2>Your rights</h2>
+  <h2>Your rights</h2>
     <p>Wherever you live, you can ask us what we hold about you, ask us to correct it, ask us to delete it, or object to us processing it. Email <a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a> and we will answer within 30 days. We do not require a specific form or legal language: a plain sentence is enough.</p>
-  </section>
+  
 
-  <section>
-    <h2>Changes</h2>
+  <h2>Changes</h2>
     <p>If this policy changes materially, we update the date at the top and the change is visible in this page's public history. We do not quietly broaden what we collect.</p>
-  </section>
-</main>
+</div></div></main>
 
-<footer><div class="wrap">
-  <span>JTL Growth: AI and automation systems</span>
-  <span><a href="/group/">The group</a> &middot; <a href="https://ayalavirtualassistance.site" target="_blank" rel="noopener">AVAS</a> &middot; <a href="/robots-and-coffee/">Robots &amp; Coffee</a> &middot; <a href="https://filipinawomeninbusiness.com/" target="_blank" rel="noopener">FWIB</a></span>
-  <span><a href="/">Home</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/privacy/#cookies">Cookies</a> &middot; <a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a> &middot; <a href="https://www.instagram.com/jtlgrowth" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.facebook.com/jtlgrowth" target="_blank" rel="noopener">Facebook</a></span>
-</div></footer>
-<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:16px 16px 24px"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal -->
+<footer class="foot">
+  <div class="wrap">
+    <p>&copy; 2026 JTL Growth · Metro Manila, PH · DTI BN 8378934</p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/">Work</a><a href="/blog/">Blog</a>
+      <a href="/group/">The group</a><a href="https://ayalavirtualassistance.site" target="_blank" rel="noopener">AVAS</a><a href="/robots-and-coffee/">Robots &amp; Coffee</a><a href="https://filipinawomeninbusiness.com/" target="_blank" rel="noopener">FWIB</a>
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/privacy/#cookies">Cookies</a><a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a>
+      <a href="https://www.instagram.com/jtlgrowth" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/jtlgrowth" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+</footer>
+<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:16px 16px 24px"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" decoding="async" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" decoding="async" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" decoding="async" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal -->
+<script src="/assets/v8/launch.js"></script>
 
-
-<script src="/assets/v3-ui.js" defer></script>
 </body>
 </html>

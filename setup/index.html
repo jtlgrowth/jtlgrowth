@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Launch Night, inner pages. Colours, type and spacing: PROJECT SETTINGS in /assets/v8/inner.css. This page's parts: /assets/v8/hub.css. -->
 <!-- template: W-26-lite · setup slug.
      Tokens + components extracted from the live homepage (jtlgrowth.com), not
      invented: --ink/--cement/--navy/--wood/--gray/--blue, Fraunces + Archivo +
@@ -20,277 +21,182 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script src="/assets/visit.js" defer></script>
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<style>
-  :root{
-    --ink:#121212;--navy:#181818;--navy-deep:#121212;--wood:#1A1A1A;--wood-warm:#B9B9B9;
-    --cement:#E2E2E2;--cement-deep:#D5D5D5;--gray:#6C6C6C;--gray-light:#AFAFAF;
-    --blue:#575757;--blue-soft:#9E9E9E;--line:rgba(24,24,24,.14);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{font-family:'Archivo',sans-serif;background:var(--cement);color:var(--navy);
-       line-height:1.6;-webkit-font-smoothing:antialiased}
-  .shell{max-width:920px;margin:0 auto;padding:0 5vw}
-  a{color:inherit}
-
-  /* header — same lockup as the homepage */
-  header{display:flex;align-items:center;justify-content:space-between;
-         padding:26px 5vw;max-width:1280px;margin:0 auto}
-  .logo{display:inline-flex;align-items:center;font-family:'Archivo Expanded',sans-serif;
-        font-weight:700;font-size:17px;letter-spacing:.02em;color:var(--navy);text-decoration:none}
-  .logo .lmark{height:22px;width:auto;display:inline-block;color:inherit}
-  .nav-cta{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;
-           text-transform:uppercase;color:var(--cement);background:var(--navy);border:none;
-           padding:13px 26px;cursor:pointer;transition:background .3s;text-decoration:none}
-  .nav-cta:hover{background:var(--wood)}
-
-  /* section label */
-  .kicker{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;
-          text-transform:uppercase;font-weight:700;color:var(--blue);
-          display:inline-flex;align-items:baseline}
-  .kicker .ki{color:var(--wood-warm);font-weight:700}
-  .kicker .ki::after{content:"\00a0/\00a0";color:var(--blue);font-weight:400}
-
-  /* hero */
-  .hero{padding:34px 0 6px}
-  h1{font-family:'Fraunces',Georgia,serif;font-weight:650;font-size:clamp(44px,8vw,88px);
-     line-height:.95;letter-spacing:-.02em;margin:20px 0 0}
-  h1 em{font-style:italic}
-  .lede{font-size:18px;color:var(--blue);max-width:52ch;margin-top:22px}
-  .lede b{color:var(--navy);font-weight:600}
-
-  section{padding:44px 0 0}
-  h2{font-family:'Fraunces',Georgia,serif;font-weight:650;font-size:clamp(26px,3.4vw,34px);
-     letter-spacing:-.015em;line-height:1.1;margin:18px 0 6px;color:var(--navy)}
-
-  /* copy-command — ported from the homepage FINAL CTA panel */
-  .gift{margin:0 0 22px;max-width:100%}
-  .gift .glabel{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.2em;
-                text-transform:uppercase;color:var(--blue);font-weight:400;margin-bottom:10px}
-  .gift .box{display:flex;align-items:flex-start;gap:12px;background:#141414;border:1px solid #3A3A3A;
-             border-radius:13px;padding:13px 13px 13px 17px;
-             box-shadow:0 14px 34px -18px rgba(0,0,0,.4)}
-  .gift .cmd{font-family:'Space Mono',ui-monospace,monospace;color:#E3E3E3;font-size:12px;
-             line-height:1.7;flex:1;min-width:0;
-             white-space:pre-wrap;overflow-wrap:anywhere}
-  .gift .cmd .d{color:#8A8A8A;user-select:none;-webkit-user-select:none}
-  .gift .copy{display:flex;align-items:center;gap:6px;background:#3A3A3A;color:#EDEDED;border:0;
-              border-radius:8px;padding:9px 13px;font:600 10.5px 'Archivo';letter-spacing:.08em;
-              text-transform:uppercase;cursor:pointer;transition:.18s;flex-shrink:0;
-              position:sticky;top:0}
-  .gift .copy:hover{background:#555}
-  .gift .copy.done{color:#CBCBCB}
-  .oslabel{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.2em;
-           text-transform:uppercase;color:var(--blue);margin-bottom:10px}
-  .oslabel b{color:var(--navy);font-weight:700}
-
-  /* steps */
-  ol.steps{list-style:none;counter-reset:s;margin-top:20px;max-width:56ch}
-  ol.steps li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:13px;
-              font-size:16px;color:var(--blue)}
-  ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;
-       font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--wood-warm);
-       border:1px solid var(--line);border-radius:50%;width:24px;height:24px;
-       display:flex;align-items:center;justify-content:center}
-  ol.steps b{color:var(--navy);font-weight:600}
-  code{font-family:'Space Mono',ui-monospace,monospace;font-size:.9em;
-       background:var(--cement-deep);border-radius:4px;padding:2px 6px;color:var(--navy)}
-
-  /* troubleshooting */
-  .fix{border-top:1px solid var(--line);padding:18px 0}
-  .fix p{font-size:15.5px;color:var(--blue);margin-top:6px;max-width:60ch}
-  .fix h3{font-size:15px;font-weight:600;color:var(--navy)}
-  .more{margin-top:22px;font-size:15.5px;color:var(--blue)}
-  .more a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
-
-  /* before you start */
-  .prep{margin-top:26px;border:1px solid var(--line);border-radius:14px;
-        background:rgba(255,255,255,.35);padding:16px 20px;max-width:60ch}
-  .prep .kicker{margin-bottom:8px}
-  .prep ul{list-style:none}
-  .prep li{font-size:15.5px;color:var(--blue);padding-left:18px;position:relative;margin-top:5px}
-  .prep li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--navy)}
-  .prep b{color:var(--navy);font-weight:600}
-  .fix .os{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.14em;
-           text-transform:uppercase;color:var(--navy);font-weight:700;margin-right:6px}
-
-  footer{margin-top:72px;border-top:1px solid var(--line);padding:26px 0 60px}
-  .footline{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
-            font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;
-            text-transform:uppercase;color:var(--gray-light)}
-
-  @media(max-width:640px){
-    header{padding:18px 5vw}
-    .nav-cta{padding:11px 18px;font-size:11.5px}
-    .gift .box{flex-direction:column;align-items:stretch;gap:10px}
-    .gift .copy{justify-content:center}
-  }
-</style>
-<script src="/assets/visit.js" defer></script></head>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/v8/launch.css">
+<link rel="stylesheet" href="/assets/v8/inner.css">
+<link rel="stylesheet" href="/assets/v8/hub.css">
+</head>
 <body>
-
-<header>
-  <a class="logo" href="/" aria-label="JTL Growth home"><svg class="lmark" viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5" stroke-linecap="butt"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg></a>
-  <a class="nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener">Book a free 30-min call</a>
-</header>
-
-<main class="shell">
-
-  <div class="hero">
-    <div class="kicker"><span class="ki">01</span>Setup</div>
-    <h1>One command.<br><em>That’s the setup.</em></h1>
-    <p class="lede">It installs the Claude Code CLI plus <b>Git and Node.js</b> (our setup and
-      hire skills run on Node), then checks that the result actually works. Copy the line for
-      your computer, paste it into the terminal, press Enter.</p>
-
-    <div class="prep">
-      <div class="kicker">Before you start</div>
-      <ul>
-        <li><b>A paid Claude plan</b> (Pro or higher). Free accounts cannot sign in to Claude Code.</li>
-        <li><b>Your laptop’s admin password.</b> The installer may ask for it once.</li>
-        <li><b>Laptop charged</b>, charger with you.</li>
-        <li><b>On a Mac, allow ten minutes:</b> Apple may download its developer tools first.</li>
-      </ul>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="JTL Growth home"><svg class="mark" viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg><span>JTL Growth</span></a>
+    <nav class="nav-links" aria-label="Pages"><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/">Work</a><a href="/blog/">Blog</a></nav>
+    <div class="nav-right">
+      <nav class="menu-wrap" aria-label="Site menu">
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menu-panel">Menu <span class="mcaret" aria-hidden="true">&#9662;</span></button>
+        <div class="menu-panel" id="menu-panel" hidden>
+        <div class="mgroup"><div class="mlabel">Pages</div>
+          <a href="/">Home <span class="mk">&#8599;</span></a>
+          <a href="/services/">Services <span class="mk">&#8599;</span></a>
+          <a href="/quote/">Quote <span class="mk">&#8599;</span></a>
+          <a href="/products/">Products <span class="mk">&#8599;</span></a>
+          <a href="/shop/">Shop <span class="mk">&#8599;</span></a>
+          <a href="/workshop/">Workshop <span class="mk">&#8599;</span></a>
+          <a href="/work/">Work <span class="mk">&#8599;</span></a>
+          <a href="/blog/">Blog <span class="mk">&#8599;</span></a>
+        </div>
+        <div class="mgroup"><div class="mlabel">Explore</div>
+          <a href="/growth/">Growth software · demo <span class="mk">&#8599;</span></a>
+          <a href="/ai-employee/">The AI Employee <span class="mk">&#8599;</span></a>
+          <a href="/inbox-scout/">Inbox Scout <span class="mk">&#8599;</span></a>
+          <a href="/robots-and-coffee/">Robots &amp; Coffee <span class="mk">&#8599;</span></a>
+          <a href="https://jamzjamorol.com/">Jamz Jamorol <span class="mk">&#8599;</span></a>
+          <a href="/group/">The group <span class="mk">&#8599;</span></a>
+          <a href="/apps/">Apps <span class="mk">&#8599;</span></a>
+        </div>
+        </div>
+      </nav>
+      <a class="btn btn-solid nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener"><span>Book a free 30-min call</span></a>
     </div>
   </div>
+</header>
 
-  <section>
-    <div class="gift">
-      <div class="oslabel"><b>Mac</b> &middot; or Linux</div>
-      <div class="glabel">Open Terminal: press ⌘ Space, type "Terminal", press Enter</div>
-      <div class="box">
-        <span class="cmd" id="cmd-mac"><span class="d">$</span> curl -fsSL https://raw.githubusercontent.com/jtlgrowth/claude-code-installer/main/install.sh | bash</span>
-        <button class="copy" data-for="cmd-mac">Copy ⧉</button>
+<main id="main" class="hub">
+<div class="wrap">
+  <section class="hub-hero">
+    <h1>One command.<br><span class="serif">That’s the setup.</span></h1>
+    <p class="lead">It installs the Claude Code CLI plus <b>Git and Node.js</b> (our setup and
+      hire skills run on Node), then checks that the result actually works. Copy the line for
+      your computer, paste it into the terminal, press Enter.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="install-title">
+    <p class="eyebrow" data-reveal>Choose your terminal</p>
+    <h2 data-reveal id="install-title">Copy <em class="serif">one line.</em></h2>
+    <div class="cmd-list lit" data-reveal>
+      <div class="cmd-item">
+        <div class="os-label">Mac <span>or Linux</span></div>
+        <div class="terminal-cue">Open Terminal: press ⌘ Space, type "Terminal", press Enter</div>
+        <div class="command-box">
+          <code id="cmd-mac"><span class="prompt">$ </span>curl -fsSL https://raw.githubusercontent.com/jtlgrowth/claude-code-installer/main/install.sh | bash</code>
+          <button class="copy-command" type="button" data-for="cmd-mac">Copy</button>
+        </div>
       </div>
-    </div>
-
-    <div class="gift">
-      <div class="oslabel"><b>Windows</b> &middot; PowerShell</div>
-      <div class="glabel">Open PowerShell: press the Windows key, type "PowerShell", press Enter</div>
-      <div class="box">
-        <span class="cmd" id="cmd-win"><span class="d">&gt;</span> irm https://raw.githubusercontent.com/jtlgrowth/claude-code-installer/main/install.ps1 | iex</span>
-        <button class="copy" data-for="cmd-win">Copy ⧉</button>
+      <div class="cmd-item">
+        <div class="os-label">Windows <span>PowerShell</span></div>
+        <div class="terminal-cue">Open PowerShell: press the Windows key, type "PowerShell", press Enter</div>
+        <div class="command-box">
+          <code id="cmd-win"><span class="prompt">&gt; </span>irm https://raw.githubusercontent.com/jtlgrowth/claude-code-installer/main/install.ps1 | iex</code>
+          <button class="copy-command" type="button" data-for="cmd-win">Copy</button>
+        </div>
       </div>
-    </div>
-
-    <div class="gift">
-      <div class="oslabel"><b>Windows</b> &middot; Command Prompt</div>
-      <div class="glabel">Use this one if the window says "Command Prompt" or "cmd", or if the line above turned red</div>
-      <div class="box">
-        <span class="cmd" id="cmd-wincmd"><span class="d">&gt;</span> powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/jtlgrowth/claude-code-installer/main/install.ps1 | iex"</span>
-        <button class="copy" data-for="cmd-wincmd">Copy ⧉</button>
+      <div class="cmd-item">
+        <div class="os-label">Windows <span>Command Prompt</span></div>
+        <div class="terminal-cue">Use this one if the window says "Command Prompt" or "cmd", or if the line above turned red</div>
+        <div class="command-box">
+          <code id="cmd-wincmd"><span class="prompt">&gt; </span>powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/jtlgrowth/claude-code-installer/main/install.ps1 | iex"</code>
+          <button class="copy-command" type="button" data-for="cmd-wincmd">Copy</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="kicker"><span class="ki">02</span>Then</div>
-    <h2>Six steps and it’s yours.</h2>
-    <ol class="steps">
-      <li><b>Close the terminal and open a new one.</b> Not optional: the new window is
+  <section class="sec" aria-labelledby="prep-title">
+    <h2 data-reveal id="prep-title">Before <em class="serif">you start.</em></h2>
+    <div class="help-list" data-reveal>
+      <div class="help"><h3>A paid Claude plan</h3><p>Pro or higher. Free accounts cannot sign in to Claude Code.</p></div>
+      <div class="help"><h3>Your laptop’s admin password</h3><p>The installer may ask for it once.</p></div>
+      <div class="help"><h3>Laptop charged</h3><p>Keep the charger with you.</p></div>
+      <div class="help"><h3>On a Mac, allow ten minutes</h3><p>Apple may download its developer tools first.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="next-title">
+    <p class="eyebrow" data-reveal>Then</p>
+    <h2 data-reveal id="next-title">Six steps and <em class="serif">it’s yours.</em></h2>
+    <ol class="do-list" data-reveal>
+      <li><span><b>Close the terminal and open a new one.</b> Not optional: the new window is
         what picks up what was just installed. On Windows, PowerShell or Command Prompt
-        both work from here.</li>
-      <li><b>Check Node:</b> type <code>node --version</code> and press Enter. It should say
-        <b>v20</b> or higher. Anything else: <a href="#fix-node">the fix is one line</a>.</li>
-      <li>Type <code>claude</code> and press Enter.</li>
-      <li>Type <code>/login</code> and sign in. Claude Code is running.</li>
-      <li><b>Get the skills:</b> open <a href="/skills/">jtlgrowth.com/skills</a>, enter the
-        access code from the room, run the line for your computer.</li>
-      <li><b>Name it:</b> open a new window, type <code>claude</code>, then <code>/setup</code>.
+        both work from here.</span></li>
+      <li><span><b>Check Node:</b> type <span class="inline-code">node --version</span> and press Enter. It should say
+        <b>v20</b> or higher. Anything else: <a href="#fix-node">the fix is one line</a>.</span></li>
+      <li><span>Type <span class="inline-code">claude</span> and press Enter.</span></li>
+      <li><span>Type <span class="inline-code">/login</span> and sign in. Claude Code is running.</span></li>
+      <li><span><b>Get the skills:</b> open <a href="/skills/">jtlgrowth.com/skills</a>, enter the
+        access code from the room, run the line for your computer.</span></li>
+      <li><span><b>Name it:</b> open a new window, type <span class="inline-code">claude</span>, then <span class="inline-code">/setup</span>.
         It asks four questions. The last one is the word you type to open it, like
-        <code>ana</code>. From then on: new window, type <code>ana</code>, press Enter.</li>
+        <span class="inline-code">ana</span>. From then on: new window, type <span class="inline-code">ana</span>, press Enter.</span></li>
     </ol>
   </section>
 
-  <section id="fix">
-    <div class="kicker"><span class="ki">03</span>If it doesn’t work</div>
-    <h2>Seven things go wrong. All seven are quick.</h2>
-
-    <div class="fix">
-      <h3><code>claude: command not found</code> or <code>'claude' is not recognized</code></h3>
-      <p>You’re in the terminal window you had open before installing. Close it, open a
+  <section class="sec" aria-labelledby="fix-title" id="fix">
+    <p class="eyebrow" data-reveal>If it doesn’t work</p>
+    <h2 data-reveal id="fix-title">Seven things go wrong. <em class="serif">All seven are quick.</em></h2>
+    <div class="help-list" data-reveal>
+      <div class="help"><h3><span class="inline-code">claude: command not found</span> or <span class="inline-code">'claude' is not recognized</span></h3><div><p>You’re in the terminal window you had open before installing. Close it, open a
         new one, try again. Still there on Windows? Run the install line once more (it
-        saves the path for new windows), then open a new window.</p>
-    </div>
-
-    <div class="fix" id="fix-node">
-      <h3><code>node</code> is not recognized, not found, or older than v20</h3>
-      <p>Open a new window first: the install may have just put it there. Still missing?
-        Paste one line, then open a new window and check <code>node --version</code> again.</p>
-      <p><span class="os">Windows</span> PowerShell or Command Prompt:
-        <code>winget install OpenJS.NodeJS.LTS</code></p>
-      <p><span class="os">Mac</span> <code>brew install node</code></p>
-      <p>No winget or no Homebrew: download the LTS installer from
+        saves the path for new windows), then open a new window.</p></div></div>
+      <div class="help" id="fix-node"><h3><span class="inline-code">node</span> is not recognized, not found, or older than v20</h3><div><p>Open a new window first: the install may have just put it there. Still missing?
+        Paste one line, then open a new window and check <span class="inline-code">node --version</span> again.</p><p><span class="os">Windows</span> PowerShell or Command Prompt:
+        <span class="inline-code">winget install OpenJS.NodeJS.LTS</span></p><p><span class="os">Mac</span> <span class="inline-code">brew install node</span></p><p>No winget or no Homebrew: download the LTS installer from
         <a href="https://nodejs.org/en/download" target="_blank" rel="noopener">nodejs.org</a>,
-        run it, open a new window.</p>
-    </div>
-
-    <div class="fix">
-      <h3>Windows says <code>'irm' is not recognized</code></h3>
-      <p>You are in Command Prompt, not PowerShell. Windows Terminal opens whichever one
+        run it, open a new window.</p></div></div>
+      <div class="help"><h3>Windows says <span class="inline-code">'irm' is not recognized</span></h3><div><p>You are in Command Prompt, not PowerShell. Windows Terminal opens whichever one
         is set as your default. Use the <b>Command Prompt</b> box above instead. It runs
-        the same install, and it works in both windows.</p>
-    </div>
-
-    <div class="fix">
-      <h3>Windows says running scripts is disabled</h3>
-      <p>Paste <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass</code>
+        the same install, and it works in both windows.</p></div></div>
+      <div class="help"><h3>Windows says running scripts is disabled</h3><div><p>Paste <span class="inline-code">Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass</span>
         first, press Enter, then paste the install command again. It applies to that one
-        window only. The Command Prompt box above already includes this.</p>
+        window only. The Command Prompt box above already includes this.</p></div></div>
+      <div class="help"><h3>Mac: a popup asks to install the Command Line Tools</h3><div><p>Click <b>Install</b> and wait for it to finish (a few minutes on event wifi). Then
+        paste the install line again. It picks up where it stopped.</p></div></div>
+      <div class="help"><h3>It asks for a password and nothing shows when you type</h3><div><p>That is normal: the terminal hides passwords. Type your laptop login password and
+        press Enter.</p></div></div>
+      <div class="help"><h3>Typing your name (like <span class="inline-code">ana</span>) does nothing</h3><div><p>Open a new window. The name works in Terminal, PowerShell and Command Prompt, but
+        only in windows opened after <span class="inline-code">/setup</span> finished. On Windows, closing it
+        with Ctrl+C may ask <span class="inline-code">Terminate batch job (Y/N)?</span>: type <span class="inline-code">Y</span>,
+        nothing is lost.</p></div></div>
     </div>
-
-    <div class="fix">
-      <h3>Mac: a popup asks to install the Command Line Tools</h3>
-      <p>Click <b>Install</b> and wait for it to finish (a few minutes on event wifi). Then
-        paste the install line again. It picks up where it stopped.</p>
-    </div>
-
-    <div class="fix">
-      <h3>It asks for a password and nothing shows when you type</h3>
-      <p>That is normal: the terminal hides passwords. Type your laptop login password and
-        press Enter.</p>
-    </div>
-
-    <div class="fix">
-      <h3>Typing your name (like <code>ana</code>) does nothing</h3>
-      <p>Open a new window. The name works in Terminal, PowerShell and Command Prompt, but
-        only in windows opened after <code>/setup</code> finished. On Windows, closing it
-        with Ctrl+C may ask <code>Terminate batch job (Y/N)?</code>: type <code>Y</code>,
-        nothing is lost.</p>
-    </div>
-
-    <p class="more">Anything else: the full manual walkthrough, every step separately, is
+    <p class="lead source-note" data-reveal>Anything else: the full manual walkthrough, every step separately, is
       <a href="https://jtlgrowth.github.io/claude-code-installer/">here</a>. Or send us the
       last 20 lines of the output at
       <a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a>. The error text is the
       useful part, a screenshot of the whole window isn’t.</p>
   </section>
 
-  <section>
-    <div class="kicker"><span class="ki">04</span>What you just ran</div>
-    <h2>Nothing hidden.</h2>
-    <p class="lede">The script is open source, MIT, and short enough to read before you
+  <section class="sec" aria-labelledby="src-title">
+    <p class="eyebrow" data-reveal>What you just ran</p>
+    <h2 data-reveal id="src-title">Nothing <em class="serif">hidden.</em></h2>
+    <p class="lead" data-reveal>The script is open source, MIT, and short enough to read before you
       run it:
       <a href="https://github.com/jtlgrowth/claude-code-installer" target="_blank" rel="noopener"><b>the installer</b></a>.
       It doesn’t download Claude Code itself. It calls Anthropic’s own
       installer, which fetches a checksum-verified binary. Running the command again later
       is safe: it updates what’s out of date and leaves everything you’ve set up alone.</p>
   </section>
-
-  <footer>
-    <div class="footline">
-      <span>© 2026 JTL Growth · Metro Manila, PH</span>
-      <span>AI &amp; Automation Systems</span>
-    </div>
-  </footer>
-<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:16px 16px 24px"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal -->
-
-
+</div>
 </main>
 
+<footer class="foot">
+  <div class="wrap">
+    <p>&copy; 2026 JTL Growth · Metro Manila, PH · DTI BN 8378934</p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/">Work</a><a href="/blog/">Blog</a>
+      <a href="/group/">The group</a><a href="https://ayalavirtualassistance.site" target="_blank" rel="noopener">AVAS</a><a href="/robots-and-coffee/">Robots &amp; Coffee</a><a href="https://filipinawomeninbusiness.com/" target="_blank" rel="noopener">FWIB</a>
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/privacy/#cookies">Cookies</a><a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a>
+      <a href="https://www.instagram.com/jtlgrowth" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/jtlgrowth" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+</footer>
+<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:16px 16px 24px"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" decoding="async" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" decoding="async" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" decoding="async" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal -->
+<script src="/assets/v8/launch.js"></script>
 <script>
-  document.querySelectorAll('.copy').forEach(function(btn){
+  document.querySelectorAll('.copy-command').forEach(function(btn){
     btn.addEventListener('click', async function(){
       var el = document.getElementById(btn.dataset.for);
       // strip the leading prompt glyph: it is decoration, not part of the command
@@ -305,12 +211,12 @@
         try { document.execCommand('copy'); } catch(_){}
         document.body.removeChild(ta);
       }
-      btn.classList.add('done'); btn.textContent = 'Copied ✓';
+      btn.classList.add('done'); btn.textContent = 'Copied';
       // A new bucket rather than a rename: 'mac' and 'windows' keep meaning what
       // they meant before, so the numbers stay comparable across the change.
       var osLabel = {'cmd-mac':'mac','cmd-win':'windows','cmd-wincmd':'windows-cmd'}[btn.dataset.for] || 'windows';
       if (window.gtag) gtag('event','copy_install_command',{os: osLabel});
-      setTimeout(function(){ btn.classList.remove('done'); btn.textContent = 'Copy ⧉'; }, 1600);
+      setTimeout(function(){ btn.classList.remove('done'); btn.textContent = 'Copy'; }, 1600);
     });
   });
 </script>
