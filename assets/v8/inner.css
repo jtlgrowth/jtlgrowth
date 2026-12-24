@@ -48,7 +48,7 @@ b,strong{font-weight:600}
 .niche::before{left:-26%;right:22%}
 .art::before,.hub::before{left:26%;right:-26%;opacity:.7}
 .niche>*,.art>*,.hub>*{position:relative}
-.niche h1,.niche h2,.art h1,.hub h1,.hub h2{font-family:var(--font-display);font-weight:800;padding-bottom:.14em;margin-bottom:-.14em;background:linear-gradient(180deg,var(--white) 30%,var(--silver-2) 125%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.niche h1,.niche h2,.art h1,.hub h1:not(.fw-h1),.hub h2:not(.w45-q,.w45-done-title){font-family:var(--font-display);font-weight:800;padding-bottom:.14em;margin-bottom:-.14em;background:linear-gradient(180deg,var(--white) 30%,var(--silver-2) 125%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* =========================================================
    ARTICLES, COMPARISONS, PRICE GUIDES
