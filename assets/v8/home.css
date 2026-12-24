@@ -1,5 +1,6 @@
 /* Home, Launch Night (2026-12-24, Owner pick A). Page pieces on top of launch.css.
-   The page scrolls with the browser: nothing here is pinned, snapped or moved sideways.
+   The browser scrolls the page, always. On a laptop (html.side) that same scroll carries the sections sideways, last block
+   of this file: the wheel is never caught, eased or snapped. Phones, tablets and calm mode read it top to bottom.
    Colours are tokens from the page's PROJECT SETTINGS block. */
 
 html{scroll-padding-top:calc(var(--nav-h) + 16px)}
@@ -82,7 +83,7 @@ html.js .wf[data-n] li .wf-ic,html.js .wf[data-n] li::after{transition:backgroun
 .hm-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,88px);margin-top:clamp(48px,8vh,96px);align-items:start}
 .hm-who:nth-child(2){margin-top:clamp(0px,14vh,152px)}
 .hm-who .face{display:block;overflow:hidden;border-radius:var(--radius-lg);background:var(--ink-3)}
-.hm-who .face img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 44%}
+.hm-who .face img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 44%}
 .hm-who .role{margin-top:24px;color:var(--muted)}
 .hm-who .role b{color:var(--white);font-weight:600}
 .hm-who h3{margin-top:8px;font:700 clamp(28px,2.9vw,46px)/1.08 var(--font-display);letter-spacing:-.03em;color:var(--white)}
@@ -161,7 +162,8 @@ html.js .wf[data-n] li .wf-ic,html.js .wf[data-n] li::after{transition:backgroun
 .gift .done .ok path{animation:draw .17s .3s ease-out forwards}
 .hm-reach{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:17px;color:var(--muted)}
 .hm-reach a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg);text-decoration-color:var(--line-strong)}
-.hm-badges{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:clamp(56px,9vh,104px)}
+.hm-badges{position:relative;z-index:2;border-top:1px solid var(--line);padding-bottom:32px}
+.hm-far,.hm-bar,.hm-cue{display:none}
 
 /* the doors to Work and the Shop (work-prompts.js) are light cards on this dark page */
 .wp-toast,.wp-dlg{--navy:var(--ink);--gray:var(--grey-3);--line:rgba(18,18,18,.18)}
@@ -207,3 +209,83 @@ html.js .wf[data-n] li .wf-ic,html.js .wf[data-n] li::after{transition:backgroun
   .hm-copy h1{font-size:clamp(52px,6vw,96px)}
   .hm-lap{width:min(100%,92vh);justify-self:center}
 }
+
+/* ---------- the sideways walk (laptops) ----------
+   .hm-run is as tall as the walk is long, .hm-stage stays on screen, .hm-track travels. One screen of scroll moves about one
+   screen sideways (home.js sets --dist and --len). Where the browser can tie an animation to the scroll it does the moving
+   itself, off the main thread; elsewhere home.js copies the scroll position each frame. */
+html.side{overscroll-behavior-x:none;scroll-padding-top:0}
+html.side .hm-run{position:relative;height:calc(100vh + var(--len,7200px));view-timeline:--walk block;view-timeline-inset:0}   /* inset 0: without it the page's scroll-padding starts the walk early */
+html.side .hm-stage{position:sticky;top:0;height:100vh;overflow:clip;--room:calc(100vh - var(--nav-h))}
+html.side .hm-track{position:relative;display:flex;width:max-content;height:100vh;will-change:transform}
+html.side .hm-far{display:block;position:absolute;inset:0 auto 0 0;will-change:transform}
+html.side .hm-bar{display:block;position:absolute;inset:auto 0 0;height:2px;background:var(--grey-2);transform-origin:0 50%;transform:scaleX(0)}
+@supports (animation-timeline:view()){
+  html.side .hm-track,html.side .hm-far,html.side .hm-bar{animation:hm-walk linear both;animation-timeline:--walk;animation-range:contain 0% contain 100%}
+  html.side .hm-far{animation-name:hm-far}
+  html.side .hm-bar{animation-name:hm-bar}
+}
+@keyframes hm-walk{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(var(--dist,0px) * -1),0,0)}}
+@keyframes hm-far{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(var(--dist,0px) * -.45),0,0)}}
+@keyframes hm-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* the lights hang further back, so they pass slower than the work */
+.hm-far i{position:absolute;top:0;width:86vw;height:100vh;background:url(media/higgy/stage-16x9.webp) center 30%/cover no-repeat;opacity:.55;-webkit-mask-image:radial-gradient(60% 88% at 50% 0,#000 30%,transparent 100%);mask-image:radial-gradient(60% 88% at 50% 0,#000 30%,transparent 100%)}
+.hm-far i:nth-child(1){left:58vw}
+.hm-far i:nth-child(2){left:190vw}
+.hm-far i:nth-child(3){left:300vw}
+
+html.side .hm-track>section{flex:none;height:100vh;margin:0}
+html.side .hm-sec{display:flex;align-items:center;padding:calc(var(--nav-h) + 24px) clamp(72px,8vw,176px) 40px}
+html.side .hm-sec .wrap{width:auto;margin:0;display:flex;align-items:center;gap:clamp(72px,8vw,176px)}
+html.side .hm-head{flex:none;width:min(41vw,900px);max-width:none}
+html.side .hm-head h2{font-size:min(clamp(44px,6.2vw,124px),13.4vh)}
+html.side [data-reveal]:not(.in){transform:translateX(48px)}
+
+html.side .hm-hero{width:100vw;min-height:0}
+/* the travelling layer is its own group, so the light cannot blend into the page: it fades out at its sides instead */
+html.side .hm-hero .spot,html.side .hm-close .spot{-webkit-mask-image:radial-gradient(56% 92% at 50% 0,#000 34%,transparent 100%);mask-image:radial-gradient(56% 92% at 50% 0,#000 34%,transparent 100%)}
+html.side .hm-cue{display:flex;align-items:center;gap:16px;position:absolute;z-index:3;left:clamp(var(--gutter),5vw,96px);bottom:32px;font-size:16px;font-weight:600;color:var(--fg)}
+.hm-cue svg{width:56px;height:21px}
+
+html.side .hm-film{flex:none;width:min(60vw,calc((var(--room) - 216px) * 1.5));margin:0}
+html.side .hm-cap{margin-top:28px;gap:8px 24px}
+html.side .hm-cap p{max-width:64ch;font-size:17px;line-height:1.5}
+html.side .hm-trio{display:flex;align-items:center;gap:clamp(56px,6vw,128px);margin:0}
+html.side .hm-trio a{flex:none;width:min(38vw,calc((var(--room) - 316px) * 1.42))}
+html.side .hm-trio a:nth-child(odd){margin-top:min(9vh,88px)}
+html.side .hm-trio a:nth-child(even){margin-bottom:min(9vh,88px)}
+html.side .hm-more{margin:0;white-space:nowrap}
+
+html.side .hm-rows{flex:none;width:84vw;margin:0}
+html.side .hm-rows a{grid-template-columns:43.5vw minmax(0,1fr) 40px;padding:min(2.9vh,34px) 0}
+html.side .hm-rows .nm{font-size:min(4.3vw,8.6vh);white-space:nowrap}
+html.side .hm-rows .ds{font-size:17px;line-height:1.45}
+
+html.side .hm-two{display:flex;align-items:center;gap:clamp(88px,9vw,200px);margin:0}
+html.side .hm-who{display:grid;grid-template-columns:auto minmax(0,min(28vw,520px));grid-template-rows:1fr auto auto auto auto 1fr;column-gap:clamp(32px,3.4vw,72px)}
+html.side .hm-who:nth-child(2){margin-top:0}
+html.side .hm-who .face{grid-column:1;grid-row:1/-1;align-self:center;height:min(calc(var(--room) - 144px),44vw);aspect-ratio:7/8}
+html.side .hm-who .face img{height:100%;aspect-ratio:auto}
+html.side .hm-who>:not(.face){grid-column:2}
+html.side .hm-who .role{grid-row:2;margin-top:0}
+html.side .hm-who h3{grid-row:3;font-size:min(clamp(28px,2.9vw,46px),6vh)}
+html.side .hm-who .story{grid-row:4}
+html.side .hm-who .links{grid-row:5}
+
+html.side .hm-globe{width:112vw;background:linear-gradient(90deg,transparent,var(--screen-off) 16%,var(--screen-off) 84%,transparent)}
+html.side .hm-globe .wrap{width:100%;display:grid}
+html.side .hm-globe .hm-head{width:auto}
+html.side .hm-globe .hm-head h2{font-size:min(clamp(44px,4.9vw,88px),12vh)}
+html.side .jp-globe{width:min(100%,680px,calc(var(--room) - 96px))}
+
+html.side .hm-asked .hm-head{position:static;width:min(34vw,760px)}
+html.side .hm-asked .wrap>div:last-child{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);gap:0 clamp(48px,5vw,104px)}
+html.side .hm-qa{width:min(31vw,520px);padding:min(3.4vh,32px) 0}
+html.side .hm-qa:nth-child(3n+1){border-top:0}
+
+html.side .hm-close{width:100vw;overflow:visible;display:flex;align-items:center;padding:calc(var(--nav-h) + 16px) 0 24px}
+html.side .hm-close .wrap{width:min(var(--container-max),100% - 2 * var(--gutter));margin-inline:auto}
+html.side .hm-close .txt{gap:min(24px,2.6vh)}
+html.side .hm-close .mega{font-size:min(clamp(56px,8.4vw,150px),17vh)}
+html.side .hm-phone .scr{min-height:min(540px,calc(var(--room) - 128px));padding-block:52px 24px}

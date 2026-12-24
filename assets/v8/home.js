@@ -1,4 +1,4 @@
-/* Home, Launch Night. The page scrolls with the browser; this file only plays the hero once,
+/* Home, Launch Night. The page scrolls with the browser; this file measures the sideways walk, plays the hero once,
    turns the two devices toward the pointer, and copies the audit prompt. */
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
@@ -49,6 +49,73 @@
     lean(hero, $('.lap3d', hero), '--mx', '--my');
     lean($('.hm-close'), $('.hm-phone a'), '--px', '--py');
   }
+
+  /* ---------- the sideways walk (laptops, html.side) ----------
+     The browser owns the scroll. This only says how long the walk is, and answers what a sideways page would otherwise
+     lose: section links, the Tab key, a sideways swipe on a trackpad and the arrow keys. */
+  const root = document.documentElement, run = $('.hm-run'), track = $('.hm-track'), far = $('.hm-far'), bar = $('.hm-bar');
+  const wide = matchMedia('(min-width:1100px) and (min-height:620px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  const tied = CSS.supports('animation-timeline: view()');
+  const isSide = () => root.classList.contains('side');
+  let dist = 0, gain = 1.6;
+  const at = () => Math.max(0, Math.min(dist, (scrollY - run.offsetTop) * gain));
+  const paint = () => {
+    if (tied) return;
+    const x = isSide() ? at() : 0;
+    track.style.transform = isSide() ? `translate3d(${-x}px,0,0)` : '';
+    far.style.transform = isSide() ? `translate3d(${-x * 0.45}px,0,0)` : '';
+    bar.style.transform = isSide() ? `scaleX(${dist ? x / dist : 0})` : '';
+  };
+  const measure = () => {
+    const was = dist ? at() / dist : 0, inside = isSide() && dist && scrollY > run.offsetTop && at() < dist;
+    root.classList.toggle('side', wide.matches);
+    if (!wide.matches) { dist = 0; paint(); return; }
+    const d = Math.max(0, track.scrollWidth - innerWidth), g = Math.max(1.3, Math.min(1.9, innerWidth / innerHeight));
+    if (d === dist && g === gain) return;
+    dist = d; gain = g;
+    run.style.setProperty('--dist', d + 'px');
+    run.style.setProperty('--len', Math.round(d / g) + 'px');
+    if (inside) scrollTo({ top: run.offsetTop + (was * d) / g, behavior: 'instant' });   // a resize keeps your place
+    paint();
+  };
+  const walkTo = (el, behavior) => {
+    const x = el.getBoundingClientRect().left - track.getBoundingClientRect().left;
+    const spare = el.matches('section') ? 0 : Math.max(0, (innerWidth - el.offsetWidth) / 2);
+    scrollTo({ top: run.offsetTop + Math.max(0, Math.min(dist, x - spare)) / gain, behavior });
+  };
+  const target = (hash) => { const el = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1))); return el && el !== track && track.contains(el) ? el : null; };
+  measure();
+  addEventListener('resize', measure);
+  wide.addEventListener('change', measure);
+  new ResizeObserver(measure).observe(track);
+  if (document.fonts) document.fonts.ready.then(measure);
+  if (!tied) { let raf = 0; addEventListener('scroll', () => { raf = raf || requestAnimationFrame(() => { raf = 0; paint(); }); }, { passive: true }); }
+
+  addEventListener('load', () => {
+    if (!isSide()) return;
+    const el = target(location.hash);
+    if (el) walkTo(el, 'instant');
+    // the next pictures wait off to the right, where lazy loading does not look: fetch and decode them ahead of the walk
+    track.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; if (i.decode) i.decode().catch(() => {}); });
+  });
+  document.addEventListener('click', (e) => {
+    const a = isSide() && !e.defaultPrevented && e.target.closest('a[href*="#"]');
+    if (!a || a.pathname !== location.pathname || a.host !== location.host) return;
+    const el = target(a.hash);
+    if (el) { e.preventDefault(); history.pushState(null, '', a.hash); walkTo(el, 'smooth'); }
+  });
+  track.addEventListener('focusin', (e) => {
+    if (!isSide() || !e.target.matches(':focus-visible')) return;
+    const r = e.target.getBoundingClientRect();
+    if (r.left < 24 || r.right > innerWidth - 24) walkTo(e.target, 'instant');
+  });
+  addEventListener('wheel', (e) => {
+    if (isSide() && !e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) scrollBy({ top: e.deltaX / gain, behavior: 'instant' });
+  }, { passive: true });
+  addEventListener('keydown', (e) => {
+    if (!isSide() || e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') || e.target.closest('input,textarea,select,[contenteditable],[role=dialog],[role=menu]')) return;
+    scrollBy({ top: (e.key === 'ArrowRight' ? 0.45 : -0.45) * innerHeight, behavior: 'smooth' });
+  });
 
   /* ---------- the free audit prompt ---------- */
   const gift = document.getElementById('giftcopy');
