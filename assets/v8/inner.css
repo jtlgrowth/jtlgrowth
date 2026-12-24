@@ -35,7 +35,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 24px)}
 b,strong{font-weight:600}
 
 /* ---------- lit: the same roles, turned over. Everything inside (buttons, lines, small text) follows. ---------- */
-.win,.fix.feature,.plan.lead,.art .cta,a.card:first-child{
+.win,.fix.feature,.plan.lead,.art .cta,a.card:first-child,.lit{
   --bg:var(--white); --surface:var(--paper); --fg:var(--ink); --muted:var(--grey-3); --read:var(--grey-3);
   --border:var(--ink-line); --border-strong:var(--ink-line-strong); --line-strong:var(--ink-line-strong);
   --accent:var(--ink); --accent-on:var(--white); --accent-hover:var(--ink-3); --ghost-bg:transparent; --ghost-hover:var(--ink-hover);
@@ -43,12 +43,12 @@ b,strong{font-weight:600}
 }
 
 /* ---------- the light over the first screen ---------- */
-.niche,.art{position:relative;overflow:clip}
-.niche::before,.art::before{content:"";position:absolute;inset:0 0 auto;height:100vh;height:100svh;background:url(media/higgy/stage-16x9.webp) center 24%/cover no-repeat;mix-blend-mode:lighten;pointer-events:none;-webkit-mask-image:linear-gradient(#000 52%,transparent 94%);mask-image:linear-gradient(#000 52%,transparent 94%)}
+.niche,.art,.hub{position:relative;overflow:clip}
+.niche::before,.art::before,.hub::before{content:"";position:absolute;inset:0 0 auto;height:100vh;height:100svh;background:url(media/higgy/stage-16x9.webp) center 24%/cover no-repeat;mix-blend-mode:lighten;pointer-events:none;-webkit-mask-image:linear-gradient(#000 52%,transparent 94%);mask-image:linear-gradient(#000 52%,transparent 94%)}
 .niche::before{left:-26%;right:22%}
-.art::before{left:26%;right:-26%;opacity:.7}
-.niche>*,.art>*{position:relative}
-.niche h1,.niche h2,.art h1{font-family:var(--font-display);font-weight:800;padding-bottom:.14em;margin-bottom:-.14em;background:linear-gradient(180deg,var(--white) 30%,var(--silver-2) 125%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.art::before,.hub::before{left:26%;right:-26%;opacity:.7}
+.niche>*,.art>*,.hub>*{position:relative}
+.niche h1,.niche h2,.art h1,.hub h1,.hub h2{font-family:var(--font-display);font-weight:800;padding-bottom:.14em;margin-bottom:-.14em;background:linear-gradient(180deg,var(--white) 30%,var(--silver-2) 125%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* =========================================================
    ARTICLES, COMPARISONS, PRICE GUIDES
@@ -292,7 +292,7 @@ a.card:nth-child(2n):last-child{grid-column:1/-1}
   .win{transform:none}
 }
 @media (max-width:760px){
-  .niche::before,.art::before,.final::before{left:0;right:0;background-image:url(media/higgy/stage-9x16.webp);background-position:center top}
+  .niche::before,.art::before,.hub::before,.final::before{left:0;right:0;background-image:url(media/higgy/stage-9x16.webp);background-position:center top}
   .niche .hero .byline{color:var(--cement);text-shadow:0 1px 8px var(--scrim-max),0 0 3px var(--scrim-max)}
   .pains-head{display:none}
   .pains{margin-top:40px}

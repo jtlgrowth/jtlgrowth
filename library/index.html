@@ -1,18 +1,16 @@
 <!DOCTYPE html>
-<!-- Source library (live 2026-11-14, Owner Telegram 1276). Header, footer, type and tokens copied from prompts/index.html. -->
+<!-- Launch Night, inner pages. Colours, type and spacing: PROJECT SETTINGS in /assets/v8/inner.css. This page's parts: /assets/v8/hub.css. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script defer src="/assets/tracking.js"></script>
-<meta name="color-scheme" content="light dark">
 <script>
 try {
   const stored = localStorage.getItem('jtl-theme');
   if (stored === 'light' || stored === 'dark') document.querySelector('meta[name="color-scheme"]').content = stored;
 } catch {}
 </script>
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion");</script>
 <title>Source library · motion pieces and their prompts · JTL Growth</title>
 <meta name="description" content="Twenty-nine motion and interface pieces built with Claude. Browse them free, then leave an email to copy the prompt that rebuilds any one.">
 <link rel="canonical" href="https://jtlgrowth.com/library/">
@@ -25,210 +23,15 @@ try {
 <meta property="og:url" content="https://jtlgrowth.com/library/">
 <meta property="og:image" content="https://jtlgrowth.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<script src="/assets/visit.js" defer></script>
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<style>
-:root{
-  color-scheme:light dark;
-  --cement:light-dark(#E2E2E2,#121212);
-  --cement-deep:light-dark(#D5D5D5,#1A1A1A);
-  --navy:light-dark(#181818,#E2E2E2);
-  --navy-deep:light-dark(#121212,#EDEDED);
-  --blue:light-dark(#575757,#9E9E9E);
-  --blue-soft:light-dark(#9E9E9E,#8A8A8A);
-  --wood:light-dark(#1A1A1A,#D5D5D5);
-  --wood-deep:light-dark(#0D0D0D,#FFFFFF);
-  --wood-warm:light-dark(#B9B9B9,#B9B9B9);
-  --ink:light-dark(#121212,#E2E2E2);
-  --gray:light-dark(#616161,#A6A6A6);
-  --gray-light:light-dark(#AFAFAF,#5A5A5A);
-  --line:light-dark(rgba(24,24,24,.14),rgba(226,226,226,.15));
-  --t1:light-dark(#C9C9C9,#2E2E2E);
-  --t2:light-dark(#969696,#555555);
-  --t3:light-dark(#616161,#8F8F8F);
-  --t4:light-dark(#181818,#E2E2E2);
-  --surface:var(--cement);--text:var(--navy);--muted:var(--gray);--border:var(--line);
-}
-:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
-:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
-
-body,h1,h2,h3,p,ul,pre,button,input{margin:0;padding:0}
-:where(html,body,header,nav,main,section,article,div,aside,footer,a,button,input,pre,ul,li,svg,video,img){box-sizing:border-box}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{font-family:'Archivo',sans-serif;background:var(--cement);color:var(--navy);-webkit-font-smoothing:antialiased;line-height:1.6}
-::selection{background:var(--navy);color:var(--cement)}
-.wrap{width:min(1240px,90vw);margin:0 auto}
-.eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--blue)}
-h1,h2,h3.disp{font-family:'Fraunces',Georgia,serif;font-weight:650;line-height:1.05;letter-spacing:-.01em}
-h1 .accent,h2 .accent{font-style:italic;color:inherit}
-h1{font-size:clamp(42px,6vw,88px)}
-h2{font-size:clamp(30px,3.8vw,56px)}
-.lead{font-size:clamp(16px,1.3vw,19px);line-height:1.65;color:var(--gray);max-width:56ch}
-a{color:inherit}
-
-/* ---------- header (same chrome as every v6 page) ---------- */
-header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px min(5vw,68px);background:color-mix(in srgb,var(--cement) 86%,transparent);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border-bottom:1px solid var(--line)}
-.logo .lmark{height:22px;width:auto;display:inline-block;color:inherit}
-.logo{display:inline-flex;align-items:center;color:var(--navy);text-decoration:none}
-.hdr-right{display:flex;align-items:center;gap:12px}
-.nav-row{display:flex;align-items:center;gap:clamp(14px,1.9vw,30px);margin-left:clamp(20px,3vw,52px);margin-right:auto}
-.nav-row a{font:700 11px 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:7px;padding:6px 0;transition:text-decoration-color .25s,opacity .25s;opacity:.72}
-.nav-row a:hover,.nav-row a:focus-visible,.nav-row a[aria-current="page"]{opacity:1;text-decoration-color:currentColor}
-.nav-cta{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cement);background:var(--navy);border:none;padding:12px 22px;cursor:pointer;transition:background .3s;font-family:inherit;text-decoration:none}
-.nav-cta:hover{background:var(--wood)}
-/* phone header: short label, 44px targets, nothing overlaps the logo */
-.nc-s{display:none}
-@media (max-width:600px){
-  .hdr-right .nc-l{display:none}.hdr-right .nc-s{display:inline}
-  #hdr .hdr-right{gap:8px}
-  #hdr .nav-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;white-space:nowrap}
-  #hdr .menu-btn{min-height:44px;padding:0 12px}
-  #hdr .tgl{width:44px;height:44px;flex:none}
-}
-@media (max-width:340px){#hdr .tgl{display:none}}
-.menu-wrap{position:relative}
-.menu-btn{display:inline-flex;align-items:center;gap:9px;font:700 11px 'Space Mono',monospace;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1px solid rgba(24,24,24,.35);color:var(--navy);padding:11px 16px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.menu-btn:hover,.menu-btn[aria-expanded="true"]{background:var(--navy);color:var(--cement);border-color:var(--navy)}
-.menu-btn .mcaret{font-size:9px;transition:transform .25s}
-.menu-btn[aria-expanded="true"] .mcaret{transform:rotate(180deg)}
-[data-theme="dark"] .menu-btn{border-color:rgba(226,226,226,.4)}
-.tgl{width:39px;height:39px;border:1px solid rgba(24,24,24,.35);background:transparent;color:var(--navy);cursor:pointer;display:inline-grid;place-items:center;transition:background .25s,color .25s,border-color .25s;padding:0}
-.tgl svg{width:16px;height:16px}
-.tgl:hover{background:var(--navy);color:var(--cement);border-color:var(--navy)}
-[data-theme="dark"] .tgl{border-color:rgba(226,226,226,.4)}
-.tgl .moon{display:none}
-[data-theme="dark"] .tgl .sun{display:none}
-[data-theme="dark"] .tgl .moon{display:block}
-.menu-panel{position:absolute;top:calc(100% + 10px);right:0;min-width:min(300px,86vw);background:#121212;border:1px solid rgba(226,226,226,.16);box-shadow:0 24px 64px rgba(0,0,0,.45);padding:10px;z-index:130}
-.menu-panel .mlabel{font:700 9px 'Space Mono',monospace;letter-spacing:.24em;text-transform:uppercase;color:#A3A3A3;padding:8px 12px 6px}
-.menu-panel a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:11px 12px;color:#D6D6D6;font:500 14px/1.3 'Archivo',sans-serif;text-decoration:none;transition:background .18s,color .18s}
-.menu-panel a:hover,.menu-panel a:focus-visible{background:rgba(226,226,226,.1);color:#FFF}
-.menu-panel .mk{font:700 9.5px 'Space Mono',monospace;letter-spacing:.14em;color:#9E9E9E}
-.mgroup + .mgroup{border-top:1px solid rgba(226,226,226,.14);margin-top:8px;padding-top:8px}
-.skip-link{position:absolute;left:-9999px;top:0;background:var(--navy);color:var(--cement);padding:12px 18px;z-index:200;font:700 11px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
-.skip-link:focus{left:12px;top:12px}
-:focus-visible{outline:2px solid var(--wood);outline-offset:3px}
-
-/* ---------- page shell ---------- */
-main{padding-top:clamp(120px,13vh,168px)}
-section{padding:clamp(56px,7vw,110px) 0}
-section + section{border-top:1px solid var(--line)}
-.page-hero{padding-top:0}
-.page-hero h1{margin-top:16px}
-.page-hero .lead{margin-top:26px}
-
-/* ---------- reveal on scroll ---------- */
-.rv{opacity:1;transform:none}
-@media(prefers-reduced-motion:no-preference){
-  .motion .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-  .motion .rv.in{opacity:1;transform:none}
-  .rv.d1{transition-delay:.07s}.rv.d2{transition-delay:.15s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.34s}
-}
-
-/* ---------- chips + footer ---------- */
-.hub-row{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
-.hub-chip{display:inline-flex;align-items:center;gap:14px;border:1px solid rgba(24,24,24,.25);padding:14px 20px;min-height:44px;text-decoration:none;color:var(--navy);font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:background .3s,color .3s,border-color .3s;background:transparent;cursor:pointer}
-.hub-chip .arr{font-family:'Archivo',sans-serif;font-weight:400;transition:transform .3s}
-.hub-chip:hover{background:var(--navy);color:var(--cement);border-color:var(--navy)}
-.hub-chip:hover .arr{transform:translate(3px,-3px)}
-[data-theme="dark"] .hub-chip{border-color:rgba(226,226,226,.3)}
-.footline{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:clamp(40px,6vw,90px)}
-.footline .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}
-.footline a{color:var(--gray);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:3px}
-.footline a:hover{color:var(--navy);text-decoration-color:var(--wood-warm)}
-@media (max-width:860px){
-  .nav-row{display:none}
-  header{padding:14px 5vw}
-  .menu-panel{position:fixed;left:5vw;right:5vw;top:62px;min-width:0}
-  .hub-chip{width:100%;justify-content:space-between}
-}
-
-/* W-41 hero standard (Owner 2026-09-16, "all of our center based hero sections, ganyan ung size ng font"):
-   the centred-hero type scale and breather on the page hero. Spec: library/hero-center/w-41-hero-center.html,
-   registry W-41. Fraunces stays the JTL display face; the sizes, gaps and button are the standard's. */
-.page-hero .eyebrow,.oh-copy .eyebrow{font-size:12px;letter-spacing:.22em}
-.page-hero h1,.oh-copy h1{font-size:clamp(40px,6.3vw,92px);margin-top:32px}
-.page-hero .lead,.oh-copy .lead{font-size:20px;line-height:1.7;max-width:58ch;margin-top:32px}
-.page-hero:not(.qt-hero){padding-top:88px;padding-bottom:88px}
-.oh-copy{width:min(980px,86vw)}
-.page-hero .hub-row{margin-top:48px;gap:16px}
-.page-hero .hub-chip{font:600 22px/1 'Archivo',sans-serif;letter-spacing:0;text-transform:none;padding:24px 48px;min-height:70px;gap:16px}
-.page-hero .hub-chip .arr{font-size:18px}
-@media (max-width:760px){
-  .page-hero:not(.qt-hero){padding-top:48px;padding-bottom:64px}
-  .page-hero .eyebrow,.oh-copy .eyebrow{font-size:9.5px;letter-spacing:.14em}
-  .page-hero h1,.oh-copy h1{font-size:clamp(30px,8.4vw,40px);margin-top:24px}
-  .page-hero .lead,.oh-copy .lead{font-size:16px;line-height:1.7;margin-top:24px;max-width:42ch}
-  .page-hero .hub-row{margin-top:32px;gap:12px}
-  .page-hero .hub-chip{font-size:16px;padding:16px 28px;min-height:0;width:100%;max-width:330px;justify-content:center}
-}
-
-</style>
-<style>
-/* ---------- library page ---------- */
-.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,4vw,48px)}
-.lib-card{border:1px solid var(--line);background:var(--cement);display:flex;flex-direction:column;min-width:0}
-.lib-vid{position:relative;aspect-ratio:16/10;background:#0D0D0D;overflow:hidden;border-bottom:1px solid var(--line)}
-.lib-vid video,.lib-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.lib-vid.contain img{object-fit:contain}
-.lib-pp{position:absolute;right:10px;bottom:10px;width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(226,226,226,.5);background:rgba(18,18,18,.72);color:#EDEDED;cursor:pointer;padding:0}
-.lib-pp svg{width:18px;height:18px}
-.lib-pp:hover{background:#121212;border-color:#EDEDED}
-.lib-body{padding:clamp(16px,2vw,22px);display:flex;flex-direction:column;gap:12px;flex:1}
-.lib-body h3{font-family:'Archivo Expanded',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em;line-height:1.25}
-.lib-line{font-size:16px;line-height:1.55;color:var(--gray)}
-.lib-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
-.lib-tags li{font:700 10.5px/1 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:7px 9px;color:var(--navy)}
-.lib-get{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid var(--navy);background:var(--navy);color:var(--cement);font:700 11px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;width:100%}
-.lib-get svg,.lib-copy svg,.lib-send svg{width:16px;height:16px;flex:none}
-.lib-get:hover{background:var(--wood);border-color:var(--wood)}
-.lib-gate{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
-.lib-gate[hidden],.lib-out[hidden]{display:none}
-.lib-gate label{font:700 11px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
-.lib-gate input[type=email]{width:100%;min-height:48px;padding:0 14px;border:1px solid rgba(24,24,24,.35);background:transparent;color:inherit;font:400 16px 'Archivo',sans-serif;border-radius:0}
-[data-theme="dark"] .lib-gate input[type=email]{border-color:rgba(226,226,226,.4)}
-.lib-send{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:1px solid var(--navy);background:var(--navy);color:var(--cement);font:700 11px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:0 20px}
-.lib-send:hover{background:var(--wood)}
-.lib-send[disabled]{opacity:.6;cursor:wait}
-.lib-note{font-size:13.5px;line-height:1.5;color:var(--gray)}
-.lib-note a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.lib-err{font-size:14px;font-weight:600;min-height:0}
-.lib-err:empty{display:none}
-.lib-out{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:12px}
-.lib-out pre{font:400 13px/1.65 'Space Mono',monospace;color:var(--navy);background:rgba(24,24,24,.035);border:1px solid var(--line);padding:14px 16px;white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto}
-[data-theme="dark"] .lib-out pre{background:rgba(226,226,226,.04)}
-.lib-copy{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:1px solid var(--navy);background:transparent;color:var(--navy);font:700 11px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:0 20px}
-.lib-copy:hover,.lib-copy.done{background:var(--navy);color:var(--cement)}
-.lib-pack{border:1px solid var(--line);padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:18px;align-items:flex-start}
-.lib-pack h2{max-width:20ch}
-.lib-pack .lead{margin-top:0}
-.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (max-width:860px){
-  .lib-pack .hub-row{width:100%}
-  .lib-send,.lib-copy{width:100%}
-}
-@media (prefers-reduced-motion:reduce){.lib-pp{display:none}}
-
-/* Native state wins over component display values. */
-[hidden]{display:none!important}
-.lib-body{min-inline-size:0}
-.lib-out pre{overflow-wrap:anywhere;overscroll-behavior:contain}
-.lib-gate input[aria-invalid="true"]{outline:2px solid currentColor;outline-offset:2px}
-.lib-status{font-size:13.5px;line-height:1.5;color:var(--gray)}
-.lib-status:empty{margin:0;block-size:0}
-@media(pointer:coarse){
-  .logo{min-inline-size:44px;min-block-size:44px}
-  .tgl{min-inline-size:44px;min-block-size:44px}
-  .menu-btn,.nav-cta{min-block-size:44px;display:inline-flex;align-items:center}
-  .footline a{display:inline-flex;align-items:center;min-inline-size:44px;min-block-size:44px}
-}
-@media(prefers-reduced-motion:reduce){
-  .hub-chip .arr,.menu-btn .mcaret{transition:none;transform:none!important}
-  .lib-pp{display:none}
-}
-</style>
-<script src="/assets/visit.js" defer></script></head>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/v8/launch.css">
+<link rel="stylesheet" href="/assets/v8/inner.css">
+<link rel="stylesheet" href="/assets/v8/hub.css">
+</head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <!-- Lucide icons, ISC license: https://lucide.dev -->
 <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
@@ -237,35 +40,27 @@ section + section{border-top:1px solid var(--line)}
 <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
 </defs></svg>
-<header id="hdr">
-  <a class="logo" href="/" aria-label="JTL Growth: home"><svg class="lmark" viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5" stroke-linecap="butt"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg></a>
-  <nav class="nav-row" aria-label="Primary">
-    <a href="/services/">Services</a>
-    <a href="/quote/">Quote</a>
-    <a href="/products/">Products</a>
-    <a href="/workshop/">Workshop</a>
-    <a href="/work/">Work</a>
-    <a href="/library/" aria-current="page">Library</a>
-  </nav>
-  <div class="hdr-right">
-    <button class="tgl" id="tgl" type="button" aria-label="Toggle dark mode">
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-    </button>
-    <nav class="menu-wrap" aria-label="Site menu">
-      <button class="menu-btn magnet" id="menu-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menu-panel">Menu <span class="mcaret" aria-hidden="true">&#9662;</span></button>
-      <div class="menu-panel" id="menu-panel" hidden>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="JTL Growth home"><svg class="mark" viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg><span>JTL Growth</span></a>
+    <nav class="nav-links" aria-label="Pages"><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/">Work</a><a href="/blog/">Blog</a></nav>
+    <div class="nav-right">
+      <nav class="menu-wrap" aria-label="Site menu">
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menu-panel">Menu <span class="mcaret" aria-hidden="true">&#9662;</span></button>
+        <div class="menu-panel" id="menu-panel" hidden>
         <div class="mgroup"><div class="mlabel">Pages</div>
           <a href="/">Home <span class="mk">&#8599;</span></a>
           <a href="/services/">Services <span class="mk">&#8599;</span></a>
           <a href="/quote/">Quote <span class="mk">&#8599;</span></a>
           <a href="/products/">Products <span class="mk">&#8599;</span></a>
+          <a href="/shop/">Shop <span class="mk">&#8599;</span></a>
           <a href="/workshop/">Workshop <span class="mk">&#8599;</span></a>
           <a href="/work/">Work <span class="mk">&#8599;</span></a>
-          <a href="/library/" aria-current="page">Library <span class="mk">&#8599;</span></a>
+          <a href="/blog/">Blog <span class="mk">&#8599;</span></a>
         </div>
         <div class="mgroup"><div class="mlabel">Explore</div>
-          <a href="/growth/">Growth software &middot; demo <span class="mk">&#8599;</span></a>
+          <a href="/growth/">Growth software · demo <span class="mk">&#8599;</span></a>
           <a href="/ai-employee/">The AI Employee <span class="mk">&#8599;</span></a>
           <a href="/inbox-scout/">Inbox Scout <span class="mk">&#8599;</span></a>
           <a href="/robots-and-coffee/">Robots &amp; Coffee <span class="mk">&#8599;</span></a>
@@ -273,24 +68,25 @@ section + section{border-top:1px solid var(--line)}
           <a href="/group/">The group <span class="mk">&#8599;</span></a>
           <a href="/apps/">Apps <span class="mk">&#8599;</span></a>
         </div>
-      </div>
-    </nav>
-    <a class="nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener">Book a call</a>
+        </div>
+      </nav>
+      <a class="btn btn-solid nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener"><span>Book a free 30-min call</span></a>
+    </div>
   </div>
 </header>
 
-<main id="main">
-<section class="page-hero wrap">
-  <p class="eyebrow rv">JTL Growth &middot; Source library</p>
-  <h1 class="rv d1">Watch it move. <em class="accent">Get the prompt.</em></h1>
-  <p class="lead rv d2">Twenty-nine pieces we built with Claude, each one a single page of code. Browse them free. Leave your email to copy the prompt that rebuilds any one of them.</p>
+<main id="main" class="hub">
+<section class="hub-hero wrap">
+  <p class="eyebrow">Source library</p>
+  <h1>Watch it move. <em class="serif">Get the prompt.</em></h1>
+  <p class="lead">Twenty-nine pieces we built with Claude, each one a single page of code. Browse them free. Leave your email to copy the prompt that rebuilds any one of them.</p>
 </section>
 
-<section class="wrap" id="gallery" aria-label="Gallery">
+<section class="sec wrap" id="gallery" aria-label="Gallery">
   <h2 class="visually-hidden">The twenty-nine pieces</h2>
   <div class="lib-grid">
   <article class="lib-card" id="w-33" data-piece="w-33">
-    <div class="lib-vid"><video width="640" height="400" muted loop playsinline preload="none" poster="/library/previews/w-33.webp" data-src="/library/previews/w-33.mp4" aria-label="Looping preview of Aurora landing"></video><button class="lib-pp" type="button" aria-label="Pause preview of Aurora landing" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" muted loop playsinline preload="none" poster="/library/previews/w-33.webp" data-film="/library/previews/w-33.mp4" aria-label="Looping preview of Aurora landing"></video><button class="lib-pp" type="button" aria-label="Pause preview of Aurora landing" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-w-33">Aurora landing</h3>
       <p class="lib-line">A one-screen hero over slow grey silk drifting in one direction.</p>
@@ -310,7 +106,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="w-34" data-piece="w-34">
-    <div class="lib-vid"><video width="640" height="400" muted loop playsinline preload="none" poster="/library/previews/w-34.webp" data-src="/library/previews/w-34.mp4" aria-label="Looping preview of Shader studio"></video><button class="lib-pp" type="button" aria-label="Pause preview of Shader studio" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" muted loop playsinline preload="none" poster="/library/previews/w-34.webp" data-film="/library/previews/w-34.mp4" aria-label="Looping preview of Shader studio"></video><button class="lib-pp" type="button" aria-label="Pause preview of Shader studio" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-w-34">Shader studio</h3>
       <p class="lib-line">Three shader presets, five sliders, a live render and a Copy GLSL button.</p>
@@ -330,7 +126,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="w-35" data-piece="w-35">
-    <div class="lib-vid"><video width="640" height="400" muted loop playsinline preload="none" poster="/library/previews/w-35.webp" data-src="/library/previews/w-35.mp4" aria-label="Looping preview of Exploded view"></video><button class="lib-pp" type="button" aria-label="Pause preview of Exploded view" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" muted loop playsinline preload="none" poster="/library/previews/w-35.webp" data-film="/library/previews/w-35.mp4" aria-label="Looping preview of Exploded view"></video><button class="lib-pp" type="button" aria-label="Pause preview of Exploded view" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-w-35">Exploded view</h3>
       <p class="lib-line">A glass speaker taken apart on one slider, with three labelled callouts.</p>
@@ -350,7 +146,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="w-36" data-piece="w-36">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-36.webp" data-src="/library/previews/w-36.mp4" aria-label="Looping preview of Dial portfolio"></video><button class="lib-pp" type="button" aria-label="Pause preview of Dial portfolio" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-36.webp" data-film="/library/previews/w-36.mp4" aria-label="Looping preview of Dial portfolio"></video><button class="lib-pp" type="button" aria-label="Pause preview of Dial portfolio" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-w-36">Dial portfolio</h3>
       <p class="lib-line">A retro 3D device. Turn the dial through seven pieces, one click at a time.</p>
@@ -370,7 +166,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="w-37" data-piece="w-37">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-37.webp" data-src="/library/previews/w-37.mp4" aria-label="Looping preview of Logo studio"></video><button class="lib-pp" type="button" aria-label="Pause preview of Logo studio" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-37.webp" data-film="/library/previews/w-37.mp4" aria-label="Looping preview of Logo studio"></video><button class="lib-pp" type="button" aria-label="Pause preview of Logo studio" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-w-37">Logo studio</h3>
       <p class="lib-line">Twelve forms, weight, rotation, padding and a contour mode, with Copy SVG.</p>
@@ -390,7 +186,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="w-38" data-piece="w-38">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-38.webp" data-src="/library/previews/w-38.mp4" aria-label="Looping preview of Identity wall"></video><button class="lib-pp" type="button" aria-label="Pause preview of Identity wall" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-38.webp" data-film="/library/previews/w-38.mp4" aria-label="Looping preview of Identity wall"></video><button class="lib-pp" type="button" aria-label="Pause preview of Identity wall" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-w-38">Identity wall</h3>
       <p class="lib-line">An endless grid of invented brand marks. Open one for its brand sheet.</p>
@@ -410,7 +206,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="w-39" data-piece="w-39">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-39.webp" data-src="/library/previews/w-39.mp4" aria-label="Looping preview of Kinetic type"></video><button class="lib-pp" type="button" aria-label="Pause preview of Kinetic type" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-39.webp" data-film="/library/previews/w-39.mp4" aria-label="Looping preview of Kinetic type"></video><button class="lib-pp" type="button" aria-label="Pause preview of Kinetic type" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-w-39">Kinetic type</h3>
       <p class="lib-line">A 15-second type film: four two-word lines, hard cuts, one-way wipes.</p>
@@ -430,7 +226,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="w-40" data-piece="w-40">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-40.webp" data-src="/library/previews/w-40.mp4" aria-label="Looping preview of Glass globe"></video><button class="lib-pp" type="button" aria-label="Pause preview of Glass globe" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-40.webp" data-film="/library/previews/w-40.mp4" aria-label="Looping preview of Glass globe"></video><button class="lib-pp" type="button" aria-label="Pause preview of Glass globe" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-w-40">Glass globe</h3>
       <p class="lib-line">A tiny street block under glass that turns one way, forever.</p>
@@ -450,7 +246,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="w-31" data-piece="w-31">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-31.webp" data-src="/library/previews/w-31.mp4" aria-label="Looping preview of Scroll scene"></video><button class="lib-pp" type="button" aria-label="Pause preview of Scroll scene" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-31.webp" data-film="/library/previews/w-31.mp4" aria-label="Looping preview of Scroll scene"></video><button class="lib-pp" type="button" aria-label="Pause preview of Scroll scene" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-w-31">Scroll scene</h3>
       <p class="lib-line">A scroll-driven walk through layered planes, with captions you can swap.</p>
@@ -470,7 +266,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="w-24" data-piece="w-24">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-24.webp" data-src="/library/previews/w-24.mp4" aria-label="Looping preview of Greyscale page"></video><button class="lib-pp" type="button" aria-label="Pause preview of Greyscale page" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-24.webp" data-film="/library/previews/w-24.mp4" aria-label="Looping preview of Greyscale page"></video><button class="lib-pp" type="button" aria-label="Pause preview of Greyscale page" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-w-24">Greyscale page</h3>
       <p class="lib-line">A full landing page in grey, black and white, where type carries everything.</p>
@@ -490,7 +286,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="e-07" data-piece="e-07">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/e-07.webp" data-src="/library/previews/e-07.mp4" aria-label="Looping preview of Value stack card"></video><button class="lib-pp" type="button" aria-label="Pause preview of Value stack card" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/e-07.webp" data-film="/library/previews/e-07.mp4" aria-label="Looping preview of Value stack card"></video><button class="lib-pp" type="button" aria-label="Pause preview of Value stack card" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-e-07">Value stack card</h3>
       <p class="lib-line">A price card that adds up each part (sample numbers) before it shows the price.</p>
@@ -530,7 +326,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="e-31" data-piece="e-31">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/e-31.webp" data-src="/library/previews/e-31.mp4" aria-label="Looping preview of Tier pyramid"></video><button class="lib-pp" type="button" aria-label="Pause preview of Tier pyramid" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/e-31.webp" data-film="/library/previews/e-31.mp4" aria-label="Looping preview of Tier pyramid"></video><button class="lib-pp" type="button" aria-label="Pause preview of Tier pyramid" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-e-31">Tier pyramid</h3>
       <p class="lib-line">A stepped pyramid that builds tier by tier, with a locked dashed summit.</p>
@@ -550,7 +346,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="e-30" data-piece="e-30">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/e-30.webp" data-src="/library/previews/e-30.mp4" aria-label="Looping preview of Blur tease gate"></video><button class="lib-pp" type="button" aria-label="Pause preview of Blur tease gate" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/e-30.webp" data-film="/library/previews/e-30.mp4" aria-label="Looping preview of Blur tease gate"></video><button class="lib-pp" type="button" aria-label="Pause preview of Blur tease gate" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-e-30">Blur tease gate</h3>
       <p class="lib-line">Real content blurred behind an email card, then clear the moment the email is sent.</p>
@@ -570,7 +366,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="e-32" data-piece="e-32">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/e-32.webp" data-src="/library/previews/e-32.mp4" aria-label="Looping preview of Level slider"></video><button class="lib-pp" type="button" aria-label="Pause preview of Level slider" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/e-32.webp" data-film="/library/previews/e-32.mp4" aria-label="Looping preview of Level slider"></video><button class="lib-pp" type="button" aria-label="Pause preview of Level slider" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-e-32">Level slider</h3>
       <p class="lib-line">A six-stop scale that fills to 4.5 and names the stop on purpose.</p>
@@ -610,7 +406,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="e-18" data-piece="e-18">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/e-18.webp" data-src="/library/previews/e-18.mp4" aria-label="Looping preview of Section progress bar"></video><button class="lib-pp" type="button" aria-label="Pause preview of Section progress bar" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/e-18.webp" data-film="/library/previews/e-18.mp4" aria-label="Looping preview of Section progress bar"></video><button class="lib-pp" type="button" aria-label="Pause preview of Section progress bar" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-e-18">Section progress bar</h3>
       <p class="lib-line">A sticky bottom bar of numbered chips that follows your scroll and jumps on click.</p>
@@ -630,7 +426,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="e-22" data-piece="e-22">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/e-22.webp" data-src="/library/previews/e-22.mp4" aria-label="Looping preview of Install log card"></video><button class="lib-pp" type="button" aria-label="Pause preview of Install log card" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/e-22.webp" data-film="/library/previews/e-22.mp4" aria-label="Looping preview of Install log card"></video><button class="lib-pp" type="button" aria-label="Pause preview of Install log card" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-e-22">Install log card</h3>
       <p class="lib-line">A terminal-style card that ticks off five build steps, then shows a status line.</p>
@@ -650,7 +446,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="e-23" data-piece="e-23">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/e-23.webp" data-src="/library/previews/e-23.mp4" aria-label="Looping preview of Code tab panel"></video><button class="lib-pp" type="button" aria-label="Pause preview of Code tab panel" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/e-23.webp" data-film="/library/previews/e-23.mp4" aria-label="Looping preview of Code tab panel"></video><button class="lib-pp" type="button" aria-label="Pause preview of Code tab panel" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-e-23">Code tab panel</h3>
       <p class="lib-line">Five language tabs over one snippet panel, with a Copy for AI button.</p>
@@ -670,7 +466,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="e-27" data-piece="e-27">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/e-27.webp" data-src="/library/previews/e-27.mp4" aria-label="Looping preview of Onboarding stepper"></video><button class="lib-pp" type="button" aria-label="Pause preview of Onboarding stepper" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/e-27.webp" data-film="/library/previews/e-27.mp4" aria-label="Looping preview of Onboarding stepper"></video><button class="lib-pp" type="button" aria-label="Pause preview of Onboarding stepper" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-e-27">Onboarding stepper</h3>
       <p class="lib-line">A vertical rail where each step stays dim until the one before it is done.</p>
@@ -690,7 +486,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="m3-01" data-piece="m3-01">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/m3-01.webp" data-src="/library/previews/m3-01.mp4" aria-label="Looping preview of Spring buttons"></video><button class="lib-pp" type="button" aria-label="Pause preview of Spring buttons" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/m3-01.webp" data-film="/library/previews/m3-01.mp4" aria-label="Looping preview of Spring buttons"></video><button class="lib-pp" type="button" aria-label="Pause preview of Spring buttons" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-m3-01">Spring buttons</h3>
       <p class="lib-line">Five button styles, a joined group and FABs that morph shape on press.</p>
@@ -710,7 +506,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="m3-01b" data-piece="m3-01b">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/m3-01b.webp" data-src="/library/previews/m3-01b.mp4" aria-label="Looping preview of Hover cards"></video><button class="lib-pp" type="button" aria-label="Pause preview of Hover cards" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/m3-01b.webp" data-film="/library/previews/m3-01b.mp4" aria-label="Looping preview of Hover cards"></video><button class="lib-pp" type="button" aria-label="Pause preview of Hover cards" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-m3-01b">Hover cards</h3>
       <p class="lib-line">Three card styles whose corners grow and lift on hover, plus toggle chips.</p>
@@ -730,7 +526,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="m3-01c" data-piece="m3-01c">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/m3-01c.webp" data-src="/library/previews/m3-01c.mp4" aria-label="Looping preview of Switch and wavy progress"></video><button class="lib-pp" type="button" aria-label="Pause preview of Switch and wavy progress" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/m3-01c.webp" data-film="/library/previews/m3-01c.mp4" aria-label="Looping preview of Switch and wavy progress"></video><button class="lib-pp" type="button" aria-label="Pause preview of Switch and wavy progress" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-m3-01c">Switch and wavy progress</h3>
       <p class="lib-line">A springy switch, a slider with a bar handle and a wavy progress line.</p>
@@ -750,7 +546,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="m3-01d" data-piece="m3-01d">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/m3-01d.webp" data-src="/library/previews/m3-01d.mp4" aria-label="Looping preview of Snap carousel"></video><button class="lib-pp" type="button" aria-label="Pause preview of Snap carousel" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/m3-01d.webp" data-film="/library/previews/m3-01d.mp4" aria-label="Looping preview of Snap carousel"></video><button class="lib-pp" type="button" aria-label="Pause preview of Snap carousel" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-m3-01d">Snap carousel</h3>
       <p class="lib-line">A scroll-snap row of tall tonal slides whose corners round off on hover.</p>
@@ -770,7 +566,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="m3-01e" data-piece="m3-01e">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/m3-01e.webp" data-src="/library/previews/m3-01e.mp4" aria-label="Looping preview of Field and nav bar"></video><button class="lib-pp" type="button" aria-label="Pause preview of Field and nav bar" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/m3-01e.webp" data-film="/library/previews/m3-01e.mp4" aria-label="Looping preview of Field and nav bar"></video><button class="lib-pp" type="button" aria-label="Pause preview of Field and nav bar" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-m3-01e">Field and nav bar</h3>
       <p class="lib-line">A labelled text field and a bottom nav bar with a sliding active pill.</p>
@@ -790,7 +586,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="m3-01f" data-piece="m3-01f">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/m3-01f.webp" data-src="/library/previews/m3-01f.mp4" aria-label="Looping preview of Morph blob hero"></video><button class="lib-pp" type="button" aria-label="Pause preview of Morph blob hero" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/m3-01f.webp" data-film="/library/previews/m3-01f.mp4" aria-label="Looping preview of Morph blob hero"></video><button class="lib-pp" type="button" aria-label="Pause preview of Morph blob hero" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-m3-01f">Morph blob hero</h3>
       <p class="lib-line">A landing hero with a slowly morphing gradient blob and floating chips.</p>
@@ -810,7 +606,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="w-45" data-piece="w-45">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-45.webp" data-src="/library/previews/w-45.mp4" aria-label="Looping preview of One-question form"></video><button class="lib-pp" type="button" aria-label="Pause preview of One-question form" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-45.webp" data-film="/library/previews/w-45.mp4" aria-label="Looping preview of One-question form"></video><button class="lib-pp" type="button" aria-label="Pause preview of One-question form" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-w-45">One-question form</h3>
       <p class="lib-line">A lead form that asks one question at a time, with a segmented progress bar.</p>
@@ -830,7 +626,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="w-49" data-piece="w-49">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-49.webp" data-src="/library/previews/w-49.mp4" aria-label="Looping preview of Book-a-call pop-up"></video><button class="lib-pp" type="button" aria-label="Pause preview of Book-a-call pop-up" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-49.webp" data-film="/library/previews/w-49.mp4" aria-label="Looping preview of Book-a-call pop-up"></video><button class="lib-pp" type="button" aria-label="Pause preview of Book-a-call pop-up" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-w-49">Book-a-call pop-up</h3>
       <p class="lib-line">A pop-up that asks two taps of questions, then names what you picked and offers a booking link.</p>
@@ -850,7 +646,7 @@ section + section{border-top:1px solid var(--line)}
     </div>
   </article>
   <article class="lib-card" id="w-50" data-piece="w-50">
-    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-50.webp" data-src="/library/previews/w-50.mp4" aria-label="Looping preview of Social button"></video><button class="lib-pp" type="button" aria-label="Pause preview of Social button" data-pp><svg><use href="#i-pause"/></svg></button></div>
+    <div class="lib-vid"><video width="640" height="400" loading="lazy" muted loop playsinline preload="none" data-poster="/library/previews/w-50.webp" data-film="/library/previews/w-50.mp4" aria-label="Looping preview of Social button"></video><button class="lib-pp" type="button" aria-label="Pause preview of Social button" data-pp><svg><use href="#i-pause"/></svg></button></div>
     <div class="lib-body">
       <h3 id="title-w-50">Social button</h3>
       <p class="lib-line">A floating round button that opens a stack of social and contact links.</p>
@@ -872,94 +668,38 @@ section + section{border-top:1px solid var(--line)}
   </div>
 </section>
 
-<section class="wrap" id="pack">
-  <div class="lib-pack rv">
+<section class="sec wrap" id="pack">
+  <div class="lib-pack lit" data-reveal>
     <p class="eyebrow">In the package</p>
     <h2>The full prompt pack comes with our packages.</h2>
     <p class="lead">Every package we quote includes the prompts behind these pieces. Funnels &amp; Websites is where most of them end up. We quote every engagement in writing, so there is no price list.</p>
-    <div class="hub-row">
-      <a class="hub-chip" href="/services/#t1">See Funnels &amp; Websites <span class="arr">&#8599;</span></a>
-      <a class="hub-chip" href="/quote/">Request a quote <span class="arr">&#8599;</span></a>
+    <div class="ctas">
+      <a class="btn btn-solid" href="/services/#t1">See Funnels &amp; Websites</a>
+      <a class="btn btn-ghost" href="/quote/">Request a quote</a>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="footline">
+<footer class="foot">
   <div class="wrap">
-    <span>&copy; 2026 JTL Growth &middot; Metro Manila, PH &middot; DTI BN 8378934</span>
-    <span><a href="/">Home</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/privacy/#cookies">Cookies</a> &middot; <a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a></span>
+    <p>&copy; 2026 JTL Growth · Metro Manila, PH · DTI BN 8378934</p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/">Work</a><a href="/blog/">Blog</a>
+      <a href="/group/">The group</a><a href="https://ayalavirtualassistance.site" target="_blank" rel="noopener">AVAS</a><a href="/robots-and-coffee/">Robots &amp; Coffee</a><a href="https://filipinawomeninbusiness.com/" target="_blank" rel="noopener">FWIB</a>
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/privacy/#cookies">Cookies</a><a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a>
+      <a href="https://www.instagram.com/jtlgrowth" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/jtlgrowth" target="_blank" rel="noopener">Facebook</a>
+    </nav>
   </div>
 </footer>
-<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><aside aria-label="Business registrations" class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:16px 16px 24px"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" style="width:195px;max-width:100%;height:auto"></a></aside><!-- /bir-seal -->
-
-
-
+<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:16px 16px 24px"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" decoding="async" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" decoding="async" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" decoding="async" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal -->
+<script src="/assets/v8/launch.js"></script>
 <script type="module">
 // Modern Web Guidance implementation. Brand, content and all 29 prompts are retained.
 const SETTINGS = {previewMargin:'300px 0px',previewThreshold:.35,feedbackMs:2200};
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-const schemeMeta = document.querySelector('meta[name="color-scheme"]');
-const root = document.documentElement;
 function read(key, storage='localStorage') {try{return window[storage].getItem(key);}catch{return null;}}
 function store(key,value,storage='localStorage') {try{value===null?window[storage].removeItem(key):window[storage].setItem(key,value);}catch{}}
-function syncTheme() {
-  const override=schemeMeta.content;
-  const theme=override==='light'||override==='dark'?override:systemTheme.matches?'dark':'light';
-  root.dataset.theme=theme;
-  document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#121212':'#E2E2E2';
-  dispatchEvent(new Event('jtl-theme'));
-}
-function toggleTheme() {
-  const target=root.dataset.theme==='dark'?'light':'dark';
-  const override=target===(systemTheme.matches?'dark':'light')?null:target;
-  store('jtl-theme',override);schemeMeta.content=override||'light dark';syncTheme();
-}
-window.jtlToggleTheme=toggleTheme;
-document.getElementById('tgl').addEventListener('click',toggleTheme);
-systemTheme.addEventListener('change',syncTheme);
-window.addEventListener('storage',event=>{if(event.key==='jtl-theme'){schemeMeta.content=event.newValue==='light'||event.newValue==='dark'?event.newValue:'light dark';syncTheme();}});
-syncTheme();
-
-// Preserve the existing non-modal navigation disclosure, including arrow navigation.
-const menuButton=document.getElementById('menu-btn');
-const menu=document.getElementById('menu-panel');
-function setMenu(open,returnFocus=false) {
-  menuButton.setAttribute('aria-expanded',String(open));menu.hidden=!open;
-  if(open)menu.querySelector('a')?.focus();else if(returnFocus)menuButton.focus();
-}
-menuButton.addEventListener('click',()=>setMenu(menu.hidden));
-document.addEventListener('click',event=>{if(!menu.hidden&&!menu.contains(event.target)&&!menuButton.contains(event.target))setMenu(false);});
-menu.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false);});
-document.addEventListener('keydown',event=>{
-  if(menu.hidden)return;
-  if(event.key==='Escape'){event.preventDefault();setMenu(false,true);return;}
-  if(event.key==='ArrowDown'||event.key==='ArrowUp'){
-    event.preventDefault();const items=[...menu.querySelectorAll('a')];const i=items.indexOf(document.activeElement);
-    items[Math.max(0,Math.min(items.length-1,i+(event.key==='ArrowDown'?1:-1)))]?.focus();
-  }
-});
-menu.addEventListener('focusout',()=>queueMicrotask(()=>{if(!menu.contains(document.activeElement)&&document.activeElement!==menuButton)setMenu(false);}));
-
-// Existing magnetic effect, with live preference handling and no movement under reduce.
-for(const el of document.querySelectorAll('.nav-cta,.hub-chip,.menu-btn')) {
-  el.style.transition='transform .3s cubic-bezier(.34,1.56,.64,1)';
-  el.addEventListener('mousemove',event=>{
-    if(motion.matches||!matchMedia('(pointer: fine)').matches)return;
-    const rect=el.getBoundingClientRect();
-    el.style.transform=`translate(${(event.clientX-rect.left-rect.width/2)/rect.width*10}px,${(event.clientY-rect.top-rect.height/2)/rect.height*8}px)`;
-  });
-  el.addEventListener('mouseleave',()=>el.style.transform='');
-  el.addEventListener('mousedown',()=>{if(!motion.matches)el.style.transform+=' scale(.96)';});
-  el.addEventListener('mouseup',()=>el.style.transform=el.style.transform.replace(' scale(.96)',''));
-}
-const reveals=[...document.querySelectorAll('.rv')];
-const revealObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{
-  for(const {target,isIntersecting} of entries)if(isIntersecting){target.classList.add('in');revealObserver.unobserve(target);}
-},{rootMargin:'0px 0px -12% 0px',threshold:.06}):null;
-if(!motion.matches&&revealObserver)for(const el of reveals){el.classList.add('pending');revealObserver.observe(el);}
-
 // Retain on-screen loops and explicit Play/Pause. Offscreen posters are deferred too.
 const videos=[...document.querySelectorAll('.lib-vid video')];
 const manuallyPaused=new WeakSet();
@@ -974,7 +714,7 @@ function setPlayback(v,playing) {
 }
 function loadMedia(v) {
   if(v.dataset.poster){v.poster=v.dataset.poster;delete v.dataset.poster;}
-  if(!v.getAttribute('src'))v.src=v.dataset.src;
+  if(!v.getAttribute('src'))v.src=v.dataset.film;
 }
 async function play(v) {
   loadMedia(v);
@@ -1000,8 +740,6 @@ for(const button of document.querySelectorAll('[data-pp]'))button.addEventListen
 motion.addEventListener('change',()=>{
   if(motion.matches){
     for(const v of videos){v.pause();setPlayback(v,false);}
-    for(const el of reveals){el.classList.remove('pending');el.classList.add('in');revealObserver?.unobserve(el);}
-    for(const el of document.querySelectorAll('.nav-cta,.hub-chip,.menu-btn'))el.style.transform='';
   }else for(const v of videos)if(visible.has(v)&&!manuallyPaused.has(v))play(v);
 });
 
