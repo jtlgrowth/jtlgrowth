@@ -2,11 +2,12 @@
 <html lang="en"><head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Door check-in for the FWIB Gala Night team. PIN needed.">
 <title>FWIB Gala Night door check-in</title>
 <meta charset="utf-8">
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts/inter.css">
 <style>
   :root{--pink:#E0218A;--blush:#fde7f2;--ink:#0d0d0d;--gold:#C8A24A;--muted:#6b6b6b;--ok:#1f8a4c;--warn:#c4521a}
   *{box-sizing:border-box} body{margin:0;font-family:Inter,-apple-system,Arial,sans-serif;background:#faf7f8;color:var(--ink)}
@@ -42,7 +43,7 @@
   #msg.hi{color:var(--ink);font-weight:800;font-size:17px}
 </style></head>
 <body>
-<header><div class="row"><div><div class="brand">FWIB <em>Gala Night</em></div><small>Door check-in · 13 Dec 2026</small></div><span id="count">...</span></div></header>
+<header><div class="row"><div><h1 class="brand" style="margin:0">FWIB <em>Gala Night</em></h1><small>Door check-in · 13 Dec 2026</small></div><span id="count">...</span></div></header>
 <main>
   <div id="pinBox"><input id="pin" type="password" inputmode="numeric" placeholder="Door PIN" style="margin:0 0 12px"><button class="pink" onclick="setPin()">Start</button></div>
   <div id="app" style="display:none">

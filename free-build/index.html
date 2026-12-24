@@ -11,7 +11,7 @@
   ladder ramp           -> --t1 --t2 --t3 --t4
   panel grounds         -> --bg-hero --bg-about --bg-contact        (the JS bg morph reads these)
   menu dropdown         -> --menu-bg --menu-mut --menu-fg --menu-kick (constant dark in both themes, on purpose)
-  fonts                 -> the fonts.googleapis.com <link> in <head> plus --font-display --font-body --font-mono:
+  fonts                 -> /assets/fonts/fonts.css plus --font-display --font-body --font-mono:
                            the one accepted two-place value, change both. Selectors still name Fraunces, Archivo and
                            Space Mono directly, so a family swap is a find-and-replace on those three names
   radius                -> --radius-sm --radius-md --radius-lg are 0 (the v6 register is square-cornered); pill is --radius-pill
@@ -58,9 +58,7 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 <meta property="og:url" content="https://jtlgrowth.com/free-build/">
 <meta property="og:image" content="https://jtlgrowth.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Expanded:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,650;1,9..144,650&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
 /* PROJECT SETTINGS */
 :root{
@@ -261,7 +259,7 @@ section + section{border-top:1px solid var(--line)}
 .qt-submit{font:600 13px 'Archivo',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--cement);background:var(--navy);border:none;padding:16px 28px;min-height:44px;cursor:pointer;transition:background .25s}
 .qt-submit:hover{background:var(--wood)}
 .qt-note{font-size:13px;color:var(--gray)}
-.qt-warn{margin:14px auto 22px;max-width:560px;box-sizing:border-box;padding:14px 16px;border-left:3px solid var(--fg);background:color-mix(in srgb,var(--fg) 5%,transparent);font:500 15px/1.55 var(--font-body);color:var(--fg)}
+.qt-warn{margin:14px auto 22px;max-width:560px;box-sizing:border-box;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--fg) 5%,transparent);font:500 15px/1.55 var(--font-body);color:var(--fg)}
 .qt-note a{color:var(--navy);border-bottom:1px solid var(--wood-warm)}
 .qt-panel{margin-top:26px;border:1px solid var(--line);padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:14px;max-width:760px}
 .qt-panel[hidden]{display:none}
@@ -461,7 +459,7 @@ addEventListener("DOMContentLoaded",function(){
 .fw-lead{margin:16px 0 22px;font:500 16px/1.55 var(--font-body);color:var(--muted);max-width:52ch}
 .fw-label{display:block;margin:18px 0 8px;font:600 16px/1.3 var(--font-body);color:var(--fg)}
 .fw-note{margin:0 0 6px;font:500 16px/1.55 var(--font-body);color:var(--muted)}
-.fw-custom{padding:12px 14px;border:1px solid var(--border);border-left:3px solid var(--fg);border-radius:var(--radius-sm);background:var(--chip-bg);color:var(--fg-2)}
+.fw-custom{padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--chip-bg);color:var(--fg-2)}
 .w45-root .w45-note.fw-hint{margin:-8px 0 16px;font-size:16px}
 .fw-area{display:block;width:100%;min-height:104px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);color:var(--fg);font:500 16px/1.5 var(--font-body);resize:vertical;margin:0}
 .fw-area::placeholder{color:var(--muted);opacity:1}
@@ -538,7 +536,7 @@ addEventListener("DOMContentLoaded",function(){
 /* upsell opt-in: interest only, never pre-ticked, quieter than the answer chips (Owner pick 2026-10-26) */
 .fw-upsell{margin-top:14px;padding:12px 14px;border:1px dashed var(--border);border-radius:var(--radius-md);font-size:16px;color:var(--fg-2);align-items:center}
 .fw-upsell input{width:22px;height:22px;flex:none}
-.fw-part{margin:0 0 14px;padding:12px 14px;border:1px solid var(--border);border-left:3px solid var(--fg);border-radius:var(--radius-sm);background:var(--chip-bg);font:500 16px/1.55 var(--font-body);color:var(--fg)}
+.fw-part{margin:0 0 14px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--chip-bg);font:500 16px/1.55 var(--font-body);color:var(--fg)}
 /* domain picker */
 .fw-dom-row{display:flex;gap:8px}
 .fw-dom-row .w45-input{flex:1 1 auto;min-width:0}

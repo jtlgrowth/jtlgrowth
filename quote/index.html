@@ -11,7 +11,7 @@
   ladder ramp           -> --t1 --t2 --t3 --t4
   panel grounds         -> --bg-hero --bg-about --bg-contact        (the JS bg morph reads these)
   menu dropdown         -> --menu-bg --menu-mut --menu-fg --menu-kick (constant dark in both themes, on purpose)
-  fonts                 -> the fonts.googleapis.com <link> in <head> plus --font-display --font-body --font-mono:
+  fonts                 -> /assets/fonts/fonts.css plus --font-display --font-body --font-mono:
                            the one accepted two-place value, change both. Selectors still name Fraunces, Archivo and
                            Space Mono directly, so a family swap is a find-and-replace on those three names
   radius                -> --radius-sm --radius-md --radius-lg are 0 (the v6 register is square-cornered); pill is --radius-pill
@@ -43,20 +43,18 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 <title>Request a quote · JTL Growth</title>
-<meta name="description" content="One public from-price: the AI employee. Every other build is quoted in writing. Tell us the bottleneck and get the quote in two business days: the count, where it stops, the timeline.">
+<meta name="description" content="One public from-price: the AI employee. Every other build is quoted in writing. Tell us the bottleneck and get the quote in two business days.">
 <link rel="canonical" href="https://jtlgrowth.com/quote/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="theme-color" content="#121212">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Request a quote · JTL Growth">
-<meta property="og:description" content="One public from-price: the AI employee. Every other build is quoted in writing. Tell us the bottleneck and get the quote in two business days: the count, where it stops, the timeline.">
+<meta property="og:description" content="One public from-price: the AI employee. Every other build is quoted in writing. Tell us the bottleneck and get the quote in two business days.">
 <meta property="og:url" content="https://jtlgrowth.com/quote/">
 <meta property="og:image" content="https://jtlgrowth.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Expanded:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,650;1,9..144,650&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
 /* PROJECT SETTINGS */
 :root{
@@ -257,7 +255,7 @@ section + section{border-top:1px solid var(--line)}
 .qt-submit{font:600 13px 'Archivo',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--cement);background:var(--navy);border:none;padding:16px 28px;min-height:44px;cursor:pointer;transition:background .25s}
 .qt-submit:hover{background:var(--wood)}
 .qt-note{font-size:13px;color:var(--gray)}
-.qt-warn{margin:14px auto 22px;max-width:560px;box-sizing:border-box;padding:14px 16px;border-left:3px solid var(--fg);background:color-mix(in srgb,var(--fg) 5%,transparent);font:500 15px/1.55 var(--font-body);color:var(--fg)}
+.qt-warn{margin:14px auto 22px;max-width:560px;box-sizing:border-box;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--fg) 5%,transparent);font:500 15px/1.55 var(--font-body);color:var(--fg)}
 .qt-note a{color:var(--navy);border-bottom:1px solid var(--wood-warm)}
 .qt-panel{margin-top:26px;border:1px solid var(--line);padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:14px;max-width:760px}
 .qt-panel[hidden]{display:none}

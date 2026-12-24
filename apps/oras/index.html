@@ -16,9 +16,7 @@
 <meta property="og:description" content="Retainer-first invoicing for people who bill the same clients every month.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://jtlgrowth.com/shots/oras.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts/geist-mono.css"><link rel="stylesheet" href="/assets/fonts/geist.css">
 <style>
 :root{
   --bg:#ffffff; --ink:#0a0a0a;
@@ -91,6 +89,9 @@ footer a:hover{color:var(--ink)}
   footer{flex-wrap:wrap;row-gap:10px}
   .grouprow{flex-basis:100%;opacity:.82}
   .grouprow a{margin-right:0}
+/* phone header */
+nav .links a{font-size:13px;display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:480px){nav{flex-wrap:wrap;gap:4px 16px;padding:12px 0}nav .links{display:flex;gap:20px;width:100%}nav .links a{margin-left:0}}
 </style>
 <script src="/assets/visit.js" defer></script></head>
 <body>
