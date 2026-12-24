@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/attribution.js"></script>
+<script src="/assets/tracking.js"></script>
+<title>Closing a Command-Shape Gap in a Git Lock Guard · JTL Growth</title>
+<meta name="description" content="Jamz Jamorol and JTL Growth in the Philippines fixed a guard that was meant to keep a stale git lock from being removed by hand but only recognized one deletion…">
+<link rel="canonical" href="https://jtlgrowth.com/blog/closing-command-shape-gap-git-lock-guard/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:title" content="Closing a Command-Shape Gap in a Git Lock Guard · JTL Growth">
+<meta property="og:description" content="Jamz Jamorol and JTL Growth in the Philippines fixed a guard that was meant to keep a stale git lock from being removed by hand but only recognized one deletion…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jtlgrowth.com/blog/closing-command-shape-gap-git-lock-guard/">
+<meta property="og:image" content="https://jtlgrowth.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Closing a Command-Shape Gap in a Git Lock Guard · JTL Growth">
+<meta name="twitter:description" content="Jamz Jamorol and JTL Growth in the Philippines fixed a guard that was meant to keep a stale git lock from being removed by hand but only recognized one deletion…">
+<meta name="twitter:image" content="https://jtlgrowth.com/og-image.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why did the guard miss the lock being moved?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It recognized only one deletion command. Moving a file aside has the same effect on a lock, but it was a different command, so the guard never looked at it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why did the lock tool have to ignore file-watchers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open Claude sessions keep file-watcher processes running against the repo. If the tool counts them as live git work, it refuses to clear a stale lock. Jamz Jamorol approved ignoring them, and the tool still refuses while a real git process runs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the test avoid depending on the live repository?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It no longer waits on the live repo's lock. That lets the test pass inside a commit, instead of blocking on the very lock it is meant to guard."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Closing a Command-Shape Gap in a Git Lock Guard",
+ "description": "Jamz Jamorol and JTL Growth in the Philippines fixed a guard that was meant to keep a stale git lock from being removed by hand but only recognized one deletion command. Another session moved the lock aside with a different command and the guard let it through. The guard now judges what a command does to the lock, not how it is spelled.",
+ "mainEntityOfPage": "https://jtlgrowth.com/blog/closing-command-shape-gap-git-lock-guard/",
+ "url": "https://jtlgrowth.com/blog/closing-command-shape-gap-git-lock-guard/",
+ "datePublished": "2026-12-24",
+ "dateModified": "2026-12-24",
+ "inLanguage": "en",
+ "image": "https://jtlgrowth.com/og-image.png",
+ "author": {
+  "@type": "Person",
+  "@id": "https://jamzjamorol.com/#person",
+  "name": "Jamz Jamorol",
+  "url": "https://jamzjamorol.com/",
+  "jobTitle": [
+   "Growth Engineer",
+   "AI Engineer"
+  ],
+  "description": "Filipino growth engineer and AI engineer, founder of JTL Growth.",
+  "worksFor": {
+   "@type": "Organization",
+   "@id": "https://jtlgrowth.com/#organization",
+   "name": "JTL Growth",
+   "url": "https://jtlgrowth.com/"
+  },
+  "homeLocation": {
+   "@type": "Place",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Metro Manila",
+    "addressCountry": "PH"
+   }
+  },
+  "knowsAbout": [
+   "Artificial intelligence",
+   "AI automation",
+   "AI agents",
+   "Claude Code"
+  ],
+  "sameAs": [
+   "https://www.linkedin.com/in/jamzjamorol",
+   "https://www.instagram.com/jamzjamorol",
+   "https://www.crunchbase.com/person/jamz-jamorol"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://jtlgrowth.com/#organization",
+  "name": "JTL Growth",
+  "url": "https://jtlgrowth.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://jtlgrowth.com/assets/logo-mark.svg"
+  }
+ },
+ "isPartOf": {
+  "@type": "Blog",
+  "@id": "https://jtlgrowth.com/blog/"
+ }
+}
+</script>
+
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/v8/launch.css">
+<link rel="stylesheet" href="/assets/v8/inner.css">
+<script src="/assets/visit.js" defer></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="JTL Growth home"><svg class="mark" viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg><span>JTL Growth</span></a>
+    <nav class="nav-links" aria-label="Pages"><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/">Work</a><a href="/blog/" aria-current="page">Blog</a></nav>
+    <div class="nav-right">
+      <nav class="menu-wrap" aria-label="Site menu">
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menu-panel">Menu <span class="mcaret" aria-hidden="true">&#9662;</span></button>
+        <div class="menu-panel" id="menu-panel" hidden>
+        <div class="mgroup"><div class="mlabel">Pages</div>
+          <a href="/">Home <span class="mk">&#8599;</span></a>
+          <a href="/services/">Services <span class="mk">&#8599;</span></a>
+          <a href="/quote/">Quote <span class="mk">&#8599;</span></a>
+          <a href="/products/">Products <span class="mk">&#8599;</span></a>
+          <a href="/shop/">Shop <span class="mk">&#8599;</span></a>
+          <a href="/workshop/">Workshop <span class="mk">&#8599;</span></a>
+          <a href="/work/">Work <span class="mk">&#8599;</span></a>
+          <a href="/blog/">Blog <span class="mk">&#8599;</span></a>
+        </div>
+        <div class="mgroup"><div class="mlabel">Explore</div>
+          <a href="/growth/">Growth software · demo <span class="mk">&#8599;</span></a>
+          <a href="/ai-employee/">The AI Employee <span class="mk">&#8599;</span></a>
+          <a href="/inbox-scout/">Inbox Scout <span class="mk">&#8599;</span></a>
+          <a href="/robots-and-coffee/">Robots &amp; Coffee <span class="mk">&#8599;</span></a>
+          <a href="https://jamzjamorol.com/">Jamz Jamorol <span class="mk">&#8599;</span></a>
+          <a href="/group/">The group <span class="mk">&#8599;</span></a>
+          <a href="/apps/">Apps <span class="mk">&#8599;</span></a>
+        </div>
+        </div>
+      </nav>
+      <a class="btn btn-solid nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener"><span>Book a free 30-min call</span></a>
+    </div>
+  </div>
+</header>
+<div id="main"></div>
+<main class="art"><div class="wrap"><div class="col"><a class="back" href="/blog/">&larr; Back to blog</a><p class="eyebrow">Engineering · December 2026 · 3 min read</p><h1>Closing a Command-Shape Gap in a Git Lock Guard</h1>
+<p class="byline">By <a href="https://jamzjamorol.com/">Jamz Jamorol</a> · JTL Growth, Metro Manila, Philippines</p>
+<p class="ctx">Built in the Philippines by a Filipino team that runs AI for small businesses.</p>
+<div class="answer">Jamz Jamorol and JTL Growth in the Philippines fixed a guard that was meant to stop a stale git lock from being removed by hand, but it only recognized a single deletion command. Another session moved the lock aside with a different command and the guard let it through. The guard now judges what a command does to the lock, not how it is spelled.</div>
+<h2>The problem</h2>
+<p>Our operations repo had a git lock that blocked commits in the HQ folder. We keep two pieces around that lock. One is a self-heal tool that clears a stale lock when it is safe. The other is a guard that is meant to keep lock removal going through that tool, not through ad hoc commands.</p>
+<p>The tool was failing first. It treated the file-watcher processes that every open Claude session keeps running as live git work, so it refused to clear a lock that nothing was using. Jamz approved changing it to ignore those watchers.</p>
+<p>Then the lock disappeared without the tool. At 09:51 another automated session moved it aside by hand, and the guard did not object. Commits worked again, but the guard had a hole: it recognized only one deletion command, and a move has the same effect on a lock.</p>
+<h2>Finding the root cause</h2>
+<p>Our first fix was the tool. We made it ignore the watchers, then tested it on a throwaway repo. It refused while a real git process was running and named that process. With two watchers running and nothing else, it cleared the lock. That fixed the tool, but it did not explain why a lock could vanish without the tool.</p>
+<p>The explanation was in the guard. We compared the command that moved the lock against what the guard actually read, and found that it matched one command shape and nothing else. The guard checked the spelling of the command, not its effect on the lock.</p>
+<p>An outside review of the tool change came back as BLOCK, and two of its points were real. The process check had no time limit, so a hung check could stall the tool. A failed check also read as "no git running", which is the unsafe way to fail. Only two of the three reviewers returned a reading.</p>
+<h2>The fix</h2>
+<p>There are three changes, and each can be rebuilt in a small system.</p>
+<p><strong>Judge effects, not spellings.</strong> The guard now refuses every common way of moving, unlinking or deleting the lock file, including deletes launched through a search command. Looking at the lock stays allowed, because diagnosis needs it.</p>
+<p><strong>Bound the check.</strong> The process check now has a time limit, so it cannot hang the tool.</p>
+<p><strong>Fail closed.</strong> If the process check fails, the tool no longer assumes nothing is running. It treats the answer as unknown and refuses.</p>
+<p>The tool's rule is that real git processes block a clear and file-watchers do not. The guard's rule is that the lock is only touched through the tool.</p>
+<h2>How we know it holds</h2>
+<p>Three suites now cover the pieces:</p>
+<ul class="pts"><li>9 watcher tests check that watchers are ignored and real git processes are not.</li><li>33 lock cases check which operations on the lock are refused and which are allowed.</li><li>221 trap checks confirm the wider set of guards still behaves as before.</li></ul>
+<p>All of them pass. We also ran a live drill in which the tool cleared a real lock, and every commit was read back on main.</p>
+<p>The lock test used to wait on the live repo's lock, so it could not go green inside a commit that the lock itself was blocking. It no longer depends on that lock, so it can pass inside a commit.</p>
+<h2>What we would do differently</h2>
+<p>A guard that matches command names guards only the commands someone thought of. If you protect a resource, define the protection by its effect: the resource is gone, moved or replaced. Then test with every operation that produces that effect, not just the one that caused the last incident.</p>
+<p>The same goes for safety checks. Give every check a time limit, and decide in advance what a failed check means. "I could not tell" should never read as "it is safe".</p>
+<p>Finally, treat background processes as part of the environment. Watchers that open sessions keep alive are normal, and a tool that cannot tell them from real work will refuse every time and invite hand-made workarounds.</p>
+<h2>Questions this article answers</h2>
+<div class="faq"><details><summary>Why did the guard miss the lock being moved?</summary><p>It recognized only one deletion command. Moving a file aside has the same effect on a lock, but it was a different command, so the guard never looked at it.</p></details><details><summary>Why did the lock tool have to ignore file-watchers?</summary><p>Open Claude sessions keep file-watcher processes running against the repo. If the tool counts them as live git work, it refuses to clear a stale lock. Jamz Jamorol approved ignoring them, and the tool still refuses while a real git process runs.</p></details><details><summary>How does the test avoid depending on the live repository?</summary><p>It no longer waits on the live repo&#x27;s lock. That lets the test pass inside a commit, instead of blocking on the very lock it is meant to guard.</p></details></div>
+<p>This is one small part of how we build <a href="/ai-employee/">AI employees</a> for small businesses in the Philippines and abroad: every output gets checked before a person sees it.</p>
+<div class="cta"><p>Built by JTL Growth. Want systems that check their own work? Book a call and we will scope one job and quote it in writing.</p><a class="btn" href="https://book.jtlgrowth.com">Book a free 30-min call</a> <a class="btn" href="/blog/" style="margin-left:8px">More from the blog</a></div>
+</div></div></main>
+<footer class="foot">
+  <div class="wrap">
+    <p>&copy; 2026 JTL Growth · Metro Manila, PH · DTI BN 8378934</p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/">Work</a><a href="/blog/">Blog</a>
+      <a href="/group/">The group</a><a href="https://ayalavirtualassistance.site" target="_blank" rel="noopener">AVAS</a><a href="/robots-and-coffee/">Robots &amp; Coffee</a><a href="https://filipinawomeninbusiness.com/" target="_blank" rel="noopener">FWIB</a>
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/privacy/#cookies">Cookies</a><a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a>
+      <a href="https://www.instagram.com/jtlgrowth" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/jtlgrowth" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+</footer>
+<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:16px 16px 24px"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" decoding="async" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" decoding="async" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" decoding="async" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal -->
+<script src="/assets/v8/launch.js"></script>
+</body>
+</html>
