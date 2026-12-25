@@ -435,3 +435,9 @@ Jamz Jamorol and JTL Growth in the Philippines fixed a guard that was meant to k
 - Why did the guard miss the lock being moved? It recognized only one deletion command. Moving a file aside has the same effect on a lock, but it was a different command, so the guard never looked at it.
 - Why did the lock tool have to ignore file-watchers? Open Claude sessions keep file-watcher processes running against the repo. If the tool counts them as live git work, it refuses to clear a stale lock. Jamz Jamorol approved ignoring them, and the tool still refuses while a real git process runs.
 - How does the test avoid depending on the live repository? It no longer waits on the live repo's lock. That lets the test pass inside a commit, instead of blocking on the very lock it is meant to guard.
+
+## /blog/load-monitor-reliable-on-jammed-machine/: Keeping a Load Monitor Reliable When the Machine It Watches Is Jammed
+Jamz Jamorol of JTL Growth in the Philippines runs a load monitor that must warn when a heavily used Mac is struggling, even when that Mac is too jammed to answer. We made a missing reading count as strained, and made a failed warning banner unable to stop the check, so it is retried on the next tick.
+- What should a monitor report when it cannot read the machine? It should not report OK. In our monitor, a missing reading now counts as STRAINED, because a machine too busy to answer is not evidence of health.
+- Why can a warning banner fail during overload? The banner runs on the same jammed machine. In our case it timed out, and three ticks ended in error with no warning shown. A banner failure can no longer stop the tick, and the banner is retried on the next one.
+- Did fixing the monitor make the Mac faster? No. The monitor changes make the warning dependable. Shutting down one finished simulator reduced the process count from 1,275 to 989, but the machine was still heavily loaded at our last reading.

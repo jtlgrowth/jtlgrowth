@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/attribution.js"></script>
+<script src="/assets/tracking.js"></script>
+<title>Keeping a Load Monitor Reliable When the Machine It Watches Is Jammed · JTL Growth</title>
+<meta name="description" content="Jamz Jamorol of JTL Growth in the Philippines runs a load monitor that must warn when a heavily used Mac is struggling, even when that Mac is too jammed to answer.">
+<link rel="canonical" href="https://jtlgrowth.com/blog/load-monitor-reliable-on-jammed-machine/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:title" content="Keeping a Load Monitor Reliable When the Machine It Watches Is Jammed · JTL Growth">
+<meta property="og:description" content="Jamz Jamorol of JTL Growth in the Philippines runs a load monitor that must warn when a heavily used Mac is struggling, even when that Mac is too jammed to answer.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jtlgrowth.com/blog/load-monitor-reliable-on-jammed-machine/">
+<meta property="og:image" content="https://jtlgrowth.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Keeping a Load Monitor Reliable When the Machine It Watches Is Jammed · JTL Growth">
+<meta name="twitter:description" content="Jamz Jamorol of JTL Growth in the Philippines runs a load monitor that must warn when a heavily used Mac is struggling, even when that Mac is too jammed to answer.">
+<meta name="twitter:image" content="https://jtlgrowth.com/og-image.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What should a monitor report when it cannot read the machine?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It should not report OK. In our monitor, a missing reading now counts as STRAINED, because a machine too busy to answer is not evidence of health."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why can a warning banner fail during overload?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The banner runs on the same jammed machine. In our case it timed out, and three ticks ended in error with no warning shown. A banner failure can no longer stop the tick, and the banner is retried on the next one."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Did fixing the monitor make the Mac faster?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The monitor changes make the warning dependable. Shutting down one finished simulator reduced the process count from 1,275 to 989, but the machine was still heavily loaded at our last reading."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Keeping a Load Monitor Reliable When the Machine It Watches Is Jammed",
+ "description": "Jamz Jamorol of JTL Growth in the Philippines runs a load monitor that must warn when a heavily used Mac is struggling, even when that Mac is too jammed to answer. We made a missing reading count as strained, and made a failed warning banner unable to stop the check, so it is retried on the next tick.",
+ "mainEntityOfPage": "https://jtlgrowth.com/blog/load-monitor-reliable-on-jammed-machine/",
+ "url": "https://jtlgrowth.com/blog/load-monitor-reliable-on-jammed-machine/",
+ "datePublished": "2026-11-17",
+ "dateModified": "2026-11-17",
+ "inLanguage": "en",
+ "image": "https://jtlgrowth.com/og-image.png",
+ "author": {
+  "@type": "Person",
+  "@id": "https://jamzjamorol.com/#person",
+  "name": "Jamz Jamorol",
+  "url": "https://jamzjamorol.com/",
+  "jobTitle": [
+   "Growth Engineer",
+   "AI Engineer"
+  ],
+  "description": "Filipino growth engineer and AI engineer, founder of JTL Growth.",
+  "worksFor": {
+   "@type": "Organization",
+   "@id": "https://jtlgrowth.com/#organization",
+   "name": "JTL Growth",
+   "url": "https://jtlgrowth.com/"
+  },
+  "homeLocation": {
+   "@type": "Place",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Metro Manila",
+    "addressCountry": "PH"
+   }
+  },
+  "knowsAbout": [
+   "Artificial intelligence",
+   "AI automation",
+   "AI agents",
+   "Claude Code"
+  ],
+  "sameAs": [
+   "https://www.linkedin.com/in/jamzjamorol",
+   "https://www.instagram.com/jamzjamorol",
+   "https://www.crunchbase.com/person/jamz-jamorol"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://jtlgrowth.com/#organization",
+  "name": "JTL Growth",
+  "url": "https://jtlgrowth.com/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://jtlgrowth.com/assets/logo-mark.svg"
+  }
+ },
+ "isPartOf": {
+  "@type": "Blog",
+  "@id": "https://jtlgrowth.com/blog/"
+ }
+}
+</script>
+
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/v8/launch.css">
+<link rel="stylesheet" href="/assets/v8/inner.css">
+<script src="/assets/visit.js" defer></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="JTL Growth home"><svg class="mark" viewBox="288 703 1315 626" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="141.5"><path d="M624 774H1267"/><path d="M846 706V1122A134.5 134.5 0 0 1 711.5 1256.5H494A134.5 134.5 0 0 1 359.5 1122"/><path d="M1195 706V1122A134.5 134.5 0 0 0 1329.5 1256.5H1602"/></g></svg><span>JTL Growth</span></a>
+    <nav class="nav-links" aria-label="Pages"><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/">Work</a><a href="/blog/" aria-current="page">Blog</a></nav>
+    <div class="nav-right">
+      <nav class="menu-wrap" aria-label="Site menu">
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menu-panel">Menu <span class="mcaret" aria-hidden="true">&#9662;</span></button>
+        <div class="menu-panel" id="menu-panel" hidden>
+        <div class="mgroup"><div class="mlabel">Pages</div>
+          <a href="/">Home <span class="mk">&#8599;</span></a>
+          <a href="/services/">Services <span class="mk">&#8599;</span></a>
+          <a href="/quote/">Quote <span class="mk">&#8599;</span></a>
+          <a href="/products/">Products <span class="mk">&#8599;</span></a>
+          <a href="/shop/">Shop <span class="mk">&#8599;</span></a>
+          <a href="/workshop/">Workshop <span class="mk">&#8599;</span></a>
+          <a href="/work/">Work <span class="mk">&#8599;</span></a>
+          <a href="/blog/">Blog <span class="mk">&#8599;</span></a>
+        </div>
+        <div class="mgroup"><div class="mlabel">Explore</div>
+          <a href="/growth/">Growth software · demo <span class="mk">&#8599;</span></a>
+          <a href="/ai-employee/">The AI Employee <span class="mk">&#8599;</span></a>
+          <a href="/inbox-scout/">Inbox Scout <span class="mk">&#8599;</span></a>
+          <a href="/robots-and-coffee/">Robots &amp; Coffee <span class="mk">&#8599;</span></a>
+          <a href="https://jamzjamorol.com/">Jamz Jamorol <span class="mk">&#8599;</span></a>
+          <a href="/group/">The group <span class="mk">&#8599;</span></a>
+          <a href="/apps/">Apps <span class="mk">&#8599;</span></a>
+        </div>
+        </div>
+      </nav>
+      <a class="btn btn-solid nav-cta" href="https://book.jtlgrowth.com/" target="_blank" rel="noopener"><span>Book a free 30-min call</span></a>
+    </div>
+  </div>
+</header>
+<div id="main"></div>
+<main class="art"><div class="wrap"><div class="col"><a class="back" href="/blog/">&larr; Back to blog</a><p class="eyebrow">Engineering · November 2026 · 3 min read</p><h1>Keeping a Load Monitor Reliable When the Machine It Watches Is Jammed</h1>
+<p class="byline">By <a href="https://jamzjamorol.com/">Jamz Jamorol</a> · JTL Growth, Metro Manila, Philippines</p>
+<p class="ctx">Built in the Philippines by a Filipino team that runs AI for small businesses.</p>
+<div class="answer">Jamz Jamorol of JTL Growth in the Philippines runs a load monitor that must warn when a heavily used Mac is struggling, even when that Mac is too jammed to answer. We made a missing reading count as strained, and made a failed warning banner unable to stop the check, so it is retried on the next tick.</div>
+<h2>The problem</h2>
+<p>Our monitor was meant to check the load on our Mac, which we call the Pro, and put a warning banner on screen when it was strained. On November 18, 2026, Philippine time, the Pro that Jamz Jamorol works on was badly slowed. Between 01:26 and 02:20 we measured:</p>
+<ul class="pts"><li>Load average of 750 to 810, where under 10 is normal</li><li>235 MB of free memory on a 32 GB machine, with work that wanted about 43 GB</li><li>7.1 GB of 8.2 GB swap in use</li><li>1,141 processes, 404 of them belonging to two iOS simulators</li><li><code>ps</code> stalled for about 8 minutes, with 151 calls piled up</li></ul>
+<p>This was mainly a memory problem, with constant screen redrawing second.</p>
+<p>The monitor had two gaps. When it could not read the Pro, it could answer "OK". Later, when it did reach STRAINED, its own banner timed out on the jammed machine. The ticks at 02:46, 03:01 and 03:20 ended in error, and no warning appeared. Up to 03:25, the monitor still had not warned.</p>
+<h2>Finding the root cause</h2>
+<p>The first fix, in place at about 01:52, addressed the false "OK". A missing reading became STRAINED. That change was needed, because silence from an overloaded machine should not count as health.</p>
+<p>It was not the whole cause. It corrected the verdict, but a verdict still had to reach the screen. When we followed up on the earlier warning about the monitor, we found it was outdated on one point and still right on another. The false "OK" was gone, yet no warning had been delivered.</p>
+<p>The remaining fault was in delivery. The banner depended on the very machine that was in trouble. When the banner timed out, the failure took the whole tick down with it. The condition that made a warning necessary also made the warning step fail.</p>
+<h2>The fix</h2>
+<p>The design separates what the monitor concludes from whether it can announce it.</p>
+<ul class="pts"><li><strong>Treat no reading as a bad sign.</strong> If the monitor cannot read the machine, the result is STRAINED, never OK.</li><li><strong>Contain banner failures.</strong> Showing the banner is an action that can fail. A failure there can no longer stop the tick.</li><li><strong>Retry on the next tick.</strong> A banner that did not get through is attempted again.</li></ul>
+<p>To build a small version, run a periodic check, compute the state first, and wrap the notification so its errors and timeouts are handled inside the check. Keep enough information to try again on the following run.</p>
+<p>We also relieved some load by hand. At 03:23 we shut down a simulator whose test had finished and that nothing was using. The process count fell from 1,275 to 989. We left two others alone: one was still building, and one was open in the Simulator app.</p>
+<h2>How we know it holds</h2>
+<p>The monitor's self-test passed 25 of 25, and it includes rows for the banner and for a stall. We then ran a real tick by hand at 03:25. It read STRAINED, and the banner appeared on the Pro.</p>
+<p>The limit of that evidence matters. We had not yet seen the system scheduler, launchd, run a tick from the new code.</p>
+<p>The Pro itself was still under heavy load. At about 03:17 it had jammed again, with load between 600 and 950 and 7.7 GB of swap in use. At 03:26, load was 674 and swap was 7.4 GB of 8.2 GB, with two simulators running alongside five Claude sessions. Our second machine, an Air, was offline, so there was nowhere to move work.</p>
+<h2>What we would do differently</h2>
+<p>We would design a monitor from the start on the assumption that every step may fail during the incident it exists to report. That includes reading the state and delivering the message. Each needs its own failure behavior and its own test.</p>
+<p>We would also treat freeing memory as separate from stopping it being taken again. We unloaded a local model at 03:19 that another check had loaded at 02:44 and 02:56. We did not change that caller, so the model can return. An unload buys room, while a lasting fix has to address what requests the load.</p>
+<h2>Questions this article answers</h2>
+<div class="faq"><details><summary>What should a monitor report when it cannot read the machine?</summary><p>It should not report OK. In our monitor, a missing reading now counts as STRAINED, because a machine too busy to answer is not evidence of health.</p></details><details><summary>Why can a warning banner fail during overload?</summary><p>The banner runs on the same jammed machine. In our case it timed out, and three ticks ended in error with no warning shown. A banner failure can no longer stop the tick, and the banner is retried on the next one.</p></details><details><summary>Did fixing the monitor make the Mac faster?</summary><p>No. The monitor changes make the warning dependable. Shutting down one finished simulator reduced the process count from 1,275 to 989, but the machine was still heavily loaded at our last reading.</p></details></div>
+<p>This is one small part of how we build <a href="/ai-employee/">AI employees</a> for small businesses in the Philippines and abroad: every output gets checked before a person sees it.</p>
+<div class="cta"><p>Built by JTL Growth. Want systems that check their own work? Book a call and we will scope one job and quote it in writing.</p><a class="btn" href="https://book.jtlgrowth.com">Book a free 30-min call</a> <a class="btn" href="/blog/" style="margin-left:8px">More from the blog</a></div>
+</div></div></main>
+<footer class="foot">
+  <div class="wrap">
+    <p>&copy; 2026 JTL Growth · Metro Manila, PH · DTI BN 8378934</p>
+    <nav aria-label="Footer">
+      <a href="/">Home</a><a href="/services/">Services</a><a href="/workshop/">Workshop</a><a href="/work/">Work</a><a href="/blog/">Blog</a>
+      <a href="/group/">The group</a><a href="https://ayalavirtualassistance.site" target="_blank" rel="noopener">AVAS</a><a href="/robots-and-coffee/">Robots &amp; Coffee</a><a href="https://filipinawomeninbusiness.com/" target="_blank" rel="noopener">FWIB</a>
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/privacy/#cookies">Cookies</a><a href="mailto:hello@jtlgrowth.com">hello@jtlgrowth.com</a>
+      <a href="https://www.instagram.com/jtlgrowth" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/jtlgrowth" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+</footer>
+<!-- bir-seal --><style>.bir-seal .dir-badge img{filter:grayscale(1);transition:filter .3s ease}.bir-seal .dir-badge:hover img,.bir-seal .dir-badge:focus-visible img{filter:none}@media (prefers-reduced-motion:reduce){.bir-seal .dir-badge img{transition:none}}</style><div class="bir-seal" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;padding:16px 16px 24px"><a href="https://verify.bir.gov.ph/correspondence/d618bd57f9f94c57af3d308c076a985a" target="_blank" rel="noopener" aria-label="BIR registered: verify JTL Growth with the Bureau of Internal Revenue" style="display:inline-block;background:#fff;border-radius:8px;padding:6px 8px;line-height:0"><img src="/assets/bir-seal-2026.png" alt="BIR Registration Seal Badge 2026, RSN 027RC20260000012052" width="260" height="85" loading="lazy" decoding="async" style="width:260px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth is a verified agency on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-verified-color.svg" alt="Verified Agency, DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.designrush.com/agency/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on DesignRush" style="display:inline-block;line-height:0"><img src="/assets/designrush-reviews-color.png" alt="Read our reviews at DesignRush.com" width="220" height="57" loading="lazy" decoding="async" style="width:220px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://www.agencyspotter.com/jtl-growth" target="_blank" rel="noopener" aria-label="JTL Growth on Agency Spotter" style="display:inline-block;line-height:0"><img src="/assets/agencyspotter-badge-color.png" alt="Find us on Agency Spotter" width="129" height="57" loading="lazy" decoding="async" style="width:129px;max-width:100%;height:auto"></a><a class="dir-badge" href="https://clutch.co/profile/jtl-growth" target="_blank" rel="noopener" aria-label="Read JTL Growth reviews on Clutch" style="display:inline-block;line-height:0"><img src="/assets/clutch-reviews-color.png" alt="Reviewed on Clutch, 5 stars, 1 review" width="195" height="57" loading="lazy" decoding="async" style="width:195px;max-width:100%;height:auto"></a></div><!-- /bir-seal -->
+<script src="/assets/v8/launch.js"></script>
+</body>
+</html>
