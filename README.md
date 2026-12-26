@@ -79,7 +79,7 @@ People, work in flight and revenue on one screen.
 <!-- user-only -->
 ## The log
 
-Shipped in public and counted by GitHub. A workflow in this repo redraws both cards every night.
+The founder's work, counted by GitHub. A workflow in this repo redraws both cards every night.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jtlgrowth/jtlgrowth/output/log-dark.svg">
@@ -88,7 +88,7 @@ Shipped in public and counted by GitHub. A workflow in this repo redraws both ca
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jtlgrowth/jtlgrowth/output/snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/jtlgrowth/jtlgrowth/output/snake-light.svg" width="100%" alt="A snake eats its way across the JTL Growth contribution graph.">
+  <img src="https://raw.githubusercontent.com/jtlgrowth/jtlgrowth/output/snake-light.svg" width="100%" alt="A snake eats its way across Jamz Jamorol's contribution graph.">
 </picture>
 
 <sub>The snake is [Platane/snk](https://github.com/Platane/snk).</sub>

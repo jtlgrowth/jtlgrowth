@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the animated SVGs on github.com/jtlgrowth. Stdlib only, no network for `static`.
+"""Draws the animated SVGs on the JTL Growth and Jamz Jamorol GitHub profiles. Stdlib only, no network for `static`.
 
   python3 .github/profile/build.py static [--out .github/profile]   header, keys, toolkit, personal header
   python3 .github/profile/build.py org                              org/README.md, for the .github repo of an organization
@@ -20,7 +20,8 @@ from xml.sax.saxutils import escape
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-USER = "jtlgrowth"
+ORG = "jtlgrowth"  # the organization that holds the repos
+PERSON = "jamzjamorol"  # the founder: only a person has a contribution graph
 TYPE_SIZE, TYPE_START = 34, 3.6
 
 THEMES = {
@@ -253,18 +254,17 @@ def toolkit(th):
 # ---------------------------------------------------------------- the log (nightly)
 
 def fetch_calendar(token):
-    q = ('{user(login:"%s"){repositories(privacy:PUBLIC,isFork:false){totalCount}'
-         'contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}') % USER
+    q = ('{user(login:"%s"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}'
+         'organization(login:"%s"){repositories(privacy:PUBLIC,isFork:false){totalCount}}}') % (PERSON, ORG)
     req = urllib.request.Request("https://api.github.com/graphql", data=json.dumps({"query": q}).encode(),
                                  headers={"Authorization": f"bearer {token}", "User-Agent": "jtlgrowth-profile"})
     with urllib.request.urlopen(req, timeout=30) as r:
         data = json.load(r)
     if "errors" in data:
         raise SystemExit(f"graphql: {data['errors']}")
-    u = data["data"]["user"]
-    cal = u["contributionsCollection"]["contributionCalendar"]
+    cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
     days = [d["contributionCount"] for w in cal["weeks"] for d in w["contributionDays"]]
-    return dict(total=cal["totalContributions"], days=days, repos=u["repositories"]["totalCount"])
+    return dict(total=cal["totalContributions"], days=days, repos=data["data"]["organization"]["repositories"]["totalCount"])
 
 
 def streaks(days):
@@ -313,7 +313,7 @@ def org_readme(readme):
     out, n = re.subn(r"<!-- user-only -->.*?<!-- /user-only -->\n*", "", readme, flags=re.S)
     if not n:
         raise SystemExit("README has no user-only block: check the markers")
-    raw = f"https://raw.githubusercontent.com/{USER}/{USER}/main/"
+    raw = f"https://raw.githubusercontent.com/{ORG}/{ORG}/main/"
     return re.sub(r'(src|srcset)=".github/', rf'\1="{raw}.github/', out)
 
 
