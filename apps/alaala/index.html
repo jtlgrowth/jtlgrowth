@@ -333,10 +333,10 @@ h2.hand { font-size: var(--text-3xl); color: var(--ink-kraft); }
 
 /* Private */
 .priv { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: var(--space-12); align-items: center; }
-.bigstamp { justify-self: center; display: grid; place-items: center; width: min(360px, 76vw); aspect-ratio: 1; border-radius: 50%; border: 6px double var(--stamp); color: var(--stamp); rotate: -10deg; text-align: center; font: 800 clamp(22px, 2.6vw, 30px)/1.15 var(--font-mono); letter-spacing: .04em; padding: 12%; mix-blend-mode: multiply; }
+.bigstamp { justify-self: center; display: grid; place-items: center; width: min(360px, 76vw); aspect-ratio: 1; border-radius: 50%; border: 6px double var(--stamp); color: var(--stamp); rotate: -10deg; text-align: center; font: 800 clamp(22px, 2.6vw, 30px)/1.15 var(--font-body); letter-spacing: .04em; padding: 12%; mix-blend-mode: multiply; }
 .bigstamp.in { animation: thunk .5s var(--ease-spring) both; }
 @media (prefers-color-scheme: dark) { .bigstamp { mix-blend-mode: normal; } }
-.bigstamp small { display: block; margin-top: 10px; font-size: .55em; }
+.bigstamp small { display: block; margin-top: 10px; font-size: .55em; text-wrap: balance; }
 .tags { list-style: none; margin: var(--space-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 .tags li { position: relative; padding: var(--space-4) var(--space-5) var(--space-4) 52px; background: var(--surface); box-shadow: var(--elev-raised); font: 400 var(--text-lg)/1.3 var(--font-hand); color: var(--ink); }
 .tags li::before { content: ""; position: absolute; left: 16px; top: 50%; translate: 0 -50%; width: 24px; height: 24px; border-radius: 50%; border: 2.5px solid var(--stamp); background: radial-gradient(circle, var(--stamp) 0 34%, transparent 38%); }
@@ -757,7 +757,7 @@ const SETTINGS = {
   "priv_kick": "Private by design",
   "priv_h": "Ikaw lang ang may susi.",
   "priv_stamp": "SA IPHONE MO LANG",
-  "priv_stamp_small": "walang account · walang ads",
+  "priv_stamp_small": "walang account · walang ads",
   "tags": [["Walang account", "Walang sign-up, walang email."], ["Walang ads", "At walang analytics o tracking."], ["Offline", "Gumagana kahit walang internet."], ["Burado, burado", "Pag binura mo, kasama ang photos at recordings."], ["Ikaw ang pipili", "Off ang online transcription ng Apple hangga't hindi mo binubuksan."], ["Para sa lahat", "Sumusunod sa text size mo, may dark mode, at VoiceOver."]],
   "siri_kick": "Hands free",
   "siri_h": "Kahit si Siri, pwede mong utusan.",
