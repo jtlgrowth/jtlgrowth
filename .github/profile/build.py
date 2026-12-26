@@ -2,15 +2,20 @@
 """Draws the animated SVGs on the JTL Growth and Jamz Jamorol GitHub profiles. Stdlib only, no network for `static`.
 
   python3 .github/profile/build.py static [--out .github/profile]   header, keys, toolkit, personal header
+                   [--case upper]                                   the capital-letter version (default: lowercase)
   python3 .github/profile/build.py org                              org/README.md, for the .github repo of an organization
   python3 .github/profile/build.py stats  --out dist                 the log card (nightly, needs GH_TOKEN)
 
 Every image comes in a dark and a light variant; the README picks one with
 <picture> and prefers-color-scheme. Animation is CSS inside the SVG, so it runs
 in an <img> with no script. prefers-reduced-motion jumps to the final frame.
+An <img> cannot load a web font, so the headers and keys draw their words as
+outlines from glyphs.json (TeX Gyre Heros Bold, a free Helvetica; see glyphs.py).
+The nightly log card keeps system fonts.
 """
 import argparse
 import datetime as dt
+import functools
 import json
 import os
 import pathlib
@@ -22,7 +27,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 ORG = "jtlgrowth"  # the organization that holds the repos
 PERSON = "jamzjamorol"  # the founder: only a person has a contribution graph
-TYPE_SIZE, TYPE_START = 34, 3.6
+TYPE_SIZE, TYPE_TRACK, TYPE_START = 52, -0.045, 3.6
 
 THEMES = {
     "dark": dict(bg="#101010", ink="#E2E2E2", mark="#FCFCFC", mute="#8A8A8A", faint="#333333",
@@ -77,9 +82,50 @@ def svg(w, h, label, style, body):
             f"<style>{style}{REDUCED}</style>{body}</svg>\n")
 
 
-def mono_w(text, size, track=0.0):
-    """Width of a monospace run; every text that animates against it is pinned with textLength."""
-    return len(text) * (0.6 * size + track)
+@functools.lru_cache(maxsize=None)
+def face():
+    return json.loads((HERE / "glyphs.json").read_text())
+
+
+class Type:
+    """Words as outlines for one SVG: every letter is drawn once in <defs> and reused."""
+
+    def __init__(self, case="lower"):
+        self.case, self.used = case, set()
+
+    def cased(self, text):
+        return text.upper() if self.case == "upper" else text.lower()
+
+    def layout(self, text, size, track):
+        """x of every letter, plus the run's width as the last item. `track` is in em;
+        capitals get a little more air than lowercase."""
+        f = face()
+        track += 0.02 if self.case == "upper" else 0
+        s, x, xs = size / f["upm"], 0.0, []
+        for i, ch in enumerate(text):
+            xs.append(x)
+            x += (f["glyphs"][ch][0] + f["kern"].get(text[i:i + 2], 0)) * s + track * size
+        return xs + [x - track * size if text else 0.0]
+
+    def width(self, text, size, track):
+        return self.layout(text, size, track)[-1]
+
+    def letter(self, ch, x, y, size, attrs=""):
+        if ch == " ":
+            return ""
+        self.used.add(ch)
+        s = size / face()["upm"]
+        return f'<use href="#c{ord(ch)}" transform="translate({x:.2f} {y:.2f}) scale({s:.5f} {-s:.5f})"{attrs}/>'
+
+    def run(self, text, x, y, size, track, fill, attrs="", anchor="start"):
+        xs = self.layout(text, size, track)
+        x -= {"start": 0, "middle": xs[-1] / 2, "end": xs[-1]}[anchor]
+        return (f'<g fill="{fill}"{attrs}>'
+                + "".join(self.letter(ch, x + cx, y, size) for ch, cx in zip(text, xs)) + "</g>")
+
+    def defs(self):
+        g = face()["glyphs"]
+        return "<defs>" + "".join(f'<path id="c{ord(c)}" d="{g[c][1]}"/>' for c in sorted(self.used)) + "</defs>"
 
 
 def pct(t, total):
@@ -88,21 +134,24 @@ def pct(t, total):
 
 # ---------------------------------------------------------------- header
 
-def header(th):
+def header(th, case="lower"):
     W, H = 1280, 440
-    c = THEMES[th]
+    c, t = THEMES[th], Type(case)
     css = [
-        f".hud{{font:400 22px/1 {MONO};letter-spacing:3px;fill:{c['mute']};opacity:0;animation:in .6s ease .1s forwards}}",
-        f".what{{font:700 32px/1 {MONO};letter-spacing:3px;fill:{c['ink']}}}",
-        f".typed{{font:400 {TYPE_SIZE}px/1 {MONO};fill:{c['ink']}}}",
-        f".prompt{{font:400 {TYPE_SIZE}px/1 {MONO};fill:{c['mute']}}}",
+        ".hud{opacity:0;animation:in .6s ease .1s forwards}",
+        # an <img> SVG sees its own drawn width: on a phone the corner words grow
+        ".big{display:none}@media (max-width:600px){.small{display:none}.big{display:inline}}",
         "@keyframes in{to{opacity:1}}",
         "@keyframes draw{to{stroke-dashoffset:0}}",
         "@keyframes blink{50%{opacity:0}}",
     ]
-    b = [f'<rect width="{W}" height="{H}" fill="{c["bg"]}"/>',
-         f'<text class="hud" x="48" y="58">JTL GROWTH</text>',
-         f'<text class="hud" x="{W - 48}" y="58" text-anchor="end">GROWTH, ENGINEERED.</text>']
+    b = [f'<rect width="{W}" height="{H}" fill="{c["bg"]}"/>', '<g class="hud">']
+    for cls, size in (("small", 30), ("big", 44)):
+        b.append(f'<g class="{cls}">'
+                 + t.run(t.cased("JTL Growth"), 48, 64, size, -0.03, c["mute"])
+                 + t.run(t.cased("Growth, engineered."), W - 48, 64, size, -0.03, c["mute"], anchor="end")
+                 + "</g>")
+    b.append("</g>")
 
     # the mark draws in
     mx, my, mw, mh = MARK_BOX
@@ -116,139 +165,154 @@ def header(th):
     b.append("</g>")
 
     # apps, websites, systems: each glyph draws itself, its name follows, a rule runs under it
-    icon, pad, gap, y = 56, 18, 88, 280
-    widths = [icon + pad + mono_w(name, 32, 3) for name, _ in BUILDS]
+    icon, pad, gap, y, size, track = 56, 16, 80, 280, 52, -0.06
+    names = [t.cased(name) for name, _ in BUILDS]
+    widths = [icon + pad + t.width(name, size, track) for name in names]
     x = W / 2 - (sum(widths) + gap * (len(BUILDS) - 1)) / 2
-    for i, ((name, shapes), w) in enumerate(zip(BUILDS, widths)):
-        t = 1.45 + i * 0.6
+    base = y - 6 + size * (0.36 if case == "upper" else 0.28)  # optically centred on the glyph
+    for i, ((_, shapes), name, w) in enumerate(zip(BUILDS, names, widths)):
+        at = 1.45 + i * 0.6
         drawn = re.sub(r'pathLength="1"', f'pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="1.1" '
-                       f'style="animation:draw .7s cubic-bezier(.65,0,.35,1) {t:.2f}s forwards"', shapes)
+                       f'style="animation:draw .7s cubic-bezier(.65,0,.35,1) {at:.2f}s forwards"', shapes)
         b.append(f'<g transform="translate({x:.1f} {y - icon / 2 - 6}) scale({icon / 24:.4f})" fill="none" '
-                 f'stroke="{c["ink"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{drawn}</g>')
-        b.append(f'<text class="what" x="{x + icon + pad:.1f}" y="{y + 5}" textLength="{mono_w(name, 32, 3):.1f}" '
-                 f'lengthAdjust="spacingAndGlyphs" opacity="0" style="animation:in .5s ease {t + 0.45:.2f}s forwards">{name}</text>')
-        b.append(f'<line x1="{x:.1f}" x2="{x + w - 3:.1f}" y1="{y + 34}" y2="{y + 34}" stroke="{c["edge"]}" stroke-width="2" '
-                 f'pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="animation:draw .6s ease {t + 0.3:.2f}s forwards"/>')
+                 f'stroke="{c["mark"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{drawn}</g>')
+        b.append(t.run(name, x + icon + pad, base, size, track, c["mark"],
+                       f' opacity="0" style="animation:in .5s ease {at + 0.45:.2f}s forwards"'))
+        b.append(f'<line x1="{x:.1f}" x2="{x + w:.1f}" y1="{y + 34}" y2="{y + 34}" stroke="{c["edge"]}" stroke-width="2" '
+                 f'pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="animation:draw .6s ease {at + 0.3:.2f}s forwards"/>')
         x += w + gap
 
     b.append(f'<line x1="48" x2="{W - 48}" y1="348" y2="348" stroke="{c["line"]}" stroke-width="1"/>')
-    b.append(typed_lines(c, W, base_y=404, start=TYPE_START, css=css))
+    b.append(typed_lines(t, c, W, base_y=410, start=TYPE_START, css=css))
     # reduced motion: the loop is frozen off, so the first line stands still instead
-    css.append("@media (prefers-reduced-motion:reduce){.still{opacity:1}}")
-    b.append(f'<text class="typed still" x="{W / 2}" y="404" text-anchor="middle" opacity="0">{escape(TYPED[0])}</text>')
+    css.append(".still{opacity:0}@media (prefers-reduced-motion:reduce){.still{opacity:1}}")
+    b.append(t.run(TYPED[0], W / 2, 410, TYPE_SIZE, TYPE_TRACK, c["mark"], ' class="still"', anchor="middle"))
     label = ("JTL Growth. The JTL mark draws in, then apps, websites and systems draw in one by one, "
              "and a line types: " + " ".join(TYPED))
-    return svg(W, H, label, "".join(css), "".join(b))
+    return svg(W, H, label, "".join(css), t.defs() + "".join(b))
 
 
-def typed_lines(c, W, base_y, start, css):
-    """Terminal line under the header: each sentence types, holds, deletes; the cycle loops."""
-    size, cw = TYPE_SIZE, 0.6 * TYPE_SIZE
+def typed_lines(t, c, W, base_y, start, css):
+    """Terminal line under the header: each sentence types, holds, deletes; the cycle loops.
+    Letters have their own widths, so each letter and each cursor stop is its own keyframe."""
+    size = TYPE_SIZE
     per_char, hold, per_del, gap = 0.045, 1.9, 0.018, 0.35
-    spans = []
-    for line in TYPED:
-        n = len(line)
-        spans.append((line, n, n * per_char, n * per_del))
-    total = sum(ty + hold + de + gap for _, _, ty, de in spans)
-    prompt_w = mono_w("> ", size)
-    out, t = [], 0.0
-    for k, (line, n, ty, de) in enumerate(spans):
-        w = n * cw
-        x = W / 2 - (w + prompt_w) / 2 + prompt_w
-        p0, p1, p2, p3 = t, t + ty, t + ty + hold, t + ty + hold + de
+    total = sum(len(line) * (per_char + per_del) + hold + gap for line in TYPED)
+    prompt_w = t.width("> ", size, 0)
+    out, at = [], 0.0
+    for k, line in enumerate(TYPED):
+        n, xs = len(line), t.layout(line, size, TYPE_TRACK)
+        x = W / 2 - (xs[-1] + prompt_w) / 2 + prompt_w
+        p0, p2 = at, at + n * per_char + hold
+        p3 = p2 + n * per_del
         eps = 0.02
         pre = f"{pct(p0 - eps, total)}{{opacity:0}}" if p0 > eps else ""
         css.append(
             f"@keyframes g{k}{{0%{{opacity:0}}{pre}{pct(p0, total)}{{opacity:1}}"
             f"{pct(p3, total)}{{opacity:1}}{pct(p3 + eps, total)}{{opacity:0}}100%{{opacity:0}}}}")
-        css.append(
-            f"@keyframes m{k}{{0%{{transform:translateX(0)}}"
-            f"{pct(p0, total)}{{transform:translateX(0);animation-timing-function:steps({n},end)}}"
-            f"{pct(p1, total)}{{transform:translateX({w:.1f}px)}}"
-            f"{pct(p2, total)}{{transform:translateX({w:.1f}px);animation-timing-function:steps({n},end)}}"
-            f"{pct(p3, total)}{{transform:translateX(0)}}100%{{transform:translateX(0)}}}}")
+        stops = [(p0 + j * per_char, xs[j]) for j in range(n + 1)] + [(p2 + j * per_del, xs[n - j]) for j in range(1, n + 1)]
+        css.append(f"@keyframes m{k}{{0%{{transform:translateX(0)}}"
+                   + "".join(f"{pct(when, total)}{{transform:translateX({cx:.1f}px)}}" for when, cx in stops)
+                   + "100%{transform:translateX(0)}}")
         anim = f"{total:.3f}s linear {start:.3f}s infinite"
+        step = f"{total:.3f}s step-end {start:.3f}s infinite"
+        letters = []
+        for i, ch in enumerate(line):
+            if ch == " ":
+                continue
+            on, off = p0 + (i + 1) * per_char, p2 + (n - i) * per_del
+            css.append(f"@keyframes l{k}-{i}{{0%{{opacity:0}}{pct(on, total)}{{opacity:1}}"
+                       f"{pct(off, total)}{{opacity:0}}100%{{opacity:0}}}}")
+            letters.append(t.letter(ch, x + xs[i], base_y, size, f' opacity="0" style="animation:l{k}-{i} {step}"'))
         out.append(
+            f'<g fill="{c["mark"]}">{"".join(letters)}</g>'
             f'<g opacity="0" style="animation:g{k} {anim}">'
-            f'<text class="prompt" x="{x - prompt_w:.1f}" y="{base_y}">&gt;</text>'
-            f'<text class="typed" x="{x:.1f}" y="{base_y}" textLength="{w:.1f}" lengthAdjust="spacingAndGlyphs">{escape(line)}</text>'
-            f'<rect x="{x - 1:.1f}" y="{base_y - 36}" width="{w + 40:.1f}" height="52" fill="{c["bg"]}" style="animation:m{k} {anim}"/>'
-            f'<g style="animation:m{k} {anim}"><rect x="{x:.1f}" y="{base_y - 27}" width="16" height="34" fill="{c["ink"]}" '
-            f'style="animation:blink 1.06s steps(1) infinite"/></g></g>')
-        t = p3 + gap
+            + t.run(">", x - prompt_w, base_y, size, 0, c["mute"])
+            + f'<g style="animation:m{k} {step}"><rect x="{x + 5:.1f}" y="{base_y - 39}" width="12" height="49" fill="{c["ink"]}" '
+              f'style="animation:blink 1.06s steps(1) infinite"/></g></g>')
+        at = p3 + gap
     return "".join(out)
 
 
-def personal_header(th):
+def personal_header(th, case="lower"):
     """The founder's own profile: the name types once and stays. Black and white, no logo."""
     W, H = 1280, 240
-    c = THEMES[th]
-    name = "JAMZ JAMOROL"
-    size, cw = 96, 0.6 * 96
-    w = len(name) * cw
-    x, y = (W - w) / 2, 144
-    css = ["@keyframes reveal{from{transform:translateX(0)}}", "@keyframes blink{50%{opacity:0}}",
+    c, t = THEMES[th], Type(case)
+    name = t.cased("Jamz Jamorol")
+    size = 144 if case == "upper" else 176
+    track = -0.075
+    xs, n = t.layout(name, size, track), len(name)
+    w = xs[-1]
+    x, y = (W - w) / 2, 154 if case == "upper" else 152
+    per_char, start = 0.11, 0.4
+    dur = n * per_char
+    stops = "".join(f"{pct(j * per_char, dur)}{{transform:translateX({cx:.1f}px)}}" for j, cx in enumerate(xs))
+    css = [f"@keyframes ride{{{stops}}}", "@keyframes on{from{opacity:0}}", "@keyframes blink{50%{opacity:0}}",
            "@keyframes draw{to{stroke-dashoffset:0}}"]
-    dur, start = len(name) * 0.11, 0.4
+    letters = "".join(
+        t.letter(ch, x + xs[i], y, size, f' style="animation:on .01s step-end {start + (i + 1) * per_char:.2f}s backwards"')
+        for i, ch in enumerate(name))
+    top, height = (y - 108, 112) if case == "upper" else (y - 130, 148)
     b = (f'<rect width="{W}" height="{H}" fill="{c["bg"]}"/>'
-         f'<text x="{x:.1f}" y="{y}" textLength="{w:.1f}" lengthAdjust="spacingAndGlyphs" '
-         f'style="font:700 {size}px/1 {MONO};fill:{c["mark"]}">{name}</text>'
-         # a cover slides off the name one letter at a time, the cursor rides its left edge
-         f'<g style="transform:translateX({w:.1f}px);animation:reveal {dur:.2f}s steps({len(name)},end) {start}s backwards">'
-         f'<rect x="{x:.1f}" y="{y - 90}" width="{W}" height="116" fill="{c["bg"]}"/>'
-         f'<rect x="{x + 6:.1f}" y="{y - 76}" width="22" height="92" fill="{c["ink"]}" style="animation:blink 1.06s steps(1) infinite"/></g>'
-         f'<line x1="{x:.1f}" x2="{x + w:.1f}" y1="192" y2="192" stroke="{c["edge"]}" stroke-width="3" pathLength="1" '
+         f'<g fill="{c["mark"]}">{letters}</g>'
+         # the cursor steps along the name, one letter's width at a time
+         f'<g style="transform:translateX({w:.1f}px);animation:ride {dur:.2f}s step-end {start}s backwards">'
+         f'<rect x="{x + 10:.1f}" y="{top}" width="14" height="{height}" fill="{c["ink"]}" '
+         f'style="animation:blink 1.06s steps(1) infinite"/></g>'
+         f'<line x1="{x:.1f}" x2="{x + w:.1f}" y1="206" y2="206" stroke="{c["edge"]}" stroke-width="3" pathLength="1" '
          f'stroke-dasharray="1 1" stroke-dashoffset="1" style="animation:draw .8s ease {start + dur + 0.2:.2f}s forwards"/>')
-    return svg(W, H, "Jamz Jamorol", "".join(css), b)
+    return svg(W, H, "Jamz Jamorol", "".join(css), t.defs() + b)
 
 
 # ---------------------------------------------------------------- keycaps
 
-def keycap(x, y, w, h, legend, c, size=17, track=1.5, arrow=False, press=None):
+def keycap(t, x, y, w, h, legend, c, size, track, arrow=False, press=None):
     """One key: a base slab and a face that sits 5px above it. `press` = CSS animation for the face."""
-    tw = mono_w(legend, size, track)
+    tw = t.width(legend, size, track)
     face_style = f' style="animation:{press}"' if press else ""
-    aw = 16 if arrow else 0
+    aw = 18 if arrow else 0
     lx = x + (w - tw - (aw + 10 if arrow else 0)) / 2
+    baseline = y + (h - 6) / 2 + size * (0.36 if t.case == "upper" else 0.31)
     parts = [f'<rect x="{x + 1}" y="{y + 6}" width="{w - 2}" height="{h - 6}" rx="7" fill="{c["base"]}"/>',
              f'<g{face_style}><rect x="{x + 0.75}" y="{y + 0.75}" width="{w - 1.5}" height="{h - 7.5}" rx="7" '
              f'fill="{c["face"]}" stroke="{c["edge"]}" stroke-width="1.5"/>',
-             f'<text x="{lx:.1f}" y="{y + (h - 6) / 2 + size * 0.36:.1f}" textLength="{tw:.1f}" lengthAdjust="spacingAndGlyphs" '
-             f'style="font:700 {size}px/1 {MONO};letter-spacing:{track}px;fill:{c["ink"]}">{escape(legend)}</text>']
+             t.run(legend, lx, baseline, size, track, c["mark"])]
     if arrow:
         ax, ay = lx + tw + 10, y + (h - 6) / 2 - aw / 2
         parts.append(f'<path d="{ARROW}" transform="translate({ax:.1f} {ay:.1f}) scale({aw / 24:.4f})" fill="none" '
-                     f'stroke="{c["ink"]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>')
+                     f'stroke="{c["ink"]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
     parts.append("</g>")
     return "".join(parts)
 
 
-def key_file(th, legend, idx):
-    c = THEMES[th]
-    size, track = 17, 1.5
-    w = round(mono_w(legend, size, track) + 26 + 64)
+def key_file(th, legend, idx, case="lower"):
+    c, t = THEMES[th], Type(case)
+    size, track, text = 23, -0.02, t.cased(legend)
+    w = round(t.width(text, size, track) + 28 + 56)
     h = 62
     css = ("@keyframes press{0%,100%{transform:translateY(0)}40%{transform:translateY(4px)}}")
-    face = f"press .34s ease {0.35 + idx * 0.16:.2f}s 1"
-    return svg(w, h, legend.lower().capitalize(), css, keycap(0, 0, w, h, legend, c, size, track, arrow=True, press=face))
+    face_press = f"press .34s ease {0.35 + idx * 0.16:.2f}s 1"
+    body = keycap(t, 0, 0, w, h, text, c, size, track, arrow=True, press=face_press)
+    return svg(w, h, legend.lower().capitalize(), css, t.defs() + body)
 
 
-def toolkit(th):
-    c = THEMES[th]
-    size, track, h, gap, W = 17, 1.5, 62, 14, 900
+def toolkit(th, case="lower"):
+    c, t = THEMES[th], Type(case)
+    size, track, h, gap, W = 27, -0.03, 62, 14, 760  # narrow canvas: the letters stay legible on a phone
     css = ["@keyframes wave{0%,100%{transform:translateY(0)}2.5%{transform:translateY(4px)}5%{transform:translateY(0)}}"]
     body, k = [], 0
     for r, row in enumerate(TOOLKIT):
-        widths = [round(mono_w(t, size, track) + 48) for t in row]
+        texts = [t.cased(name) for name in row]
+        widths = [round(t.width(text, size, track) + 48) for text in texts]
         x = (W - (sum(widths) + gap * (len(row) - 1))) / 2
-        for t, w in zip(row, widths):
+        for text, w in zip(texts, widths):
             press = f"wave 8s ease {0.6 + k * 0.12:.2f}s infinite"
-            body.append(keycap(round(x), r * (h + gap), w, h, t, c, size, track, press=press))
+            body.append(keycap(t, round(x), r * (h + gap), w, h, text, c, size, track, press=press))
             x += w + gap
             k += 1
     H = len(TOOLKIT) * h + (len(TOOLKIT) - 1) * gap
-    label = "Toolkit: " + ", ".join(t.title() for row in TOOLKIT for t in row)
-    return svg(W, H, label, "".join(css), "".join(body))
+    label = "Toolkit: " + ", ".join(name.title() for row in TOOLKIT for name in row)
+    return svg(W, H, label, "".join(css), t.defs() + "".join(body))
 
 
 # ---------------------------------------------------------------- the log (nightly)
@@ -323,6 +387,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("what", choices=["static", "stats", "org"])
     ap.add_argument("--out", default=str(HERE))
+    ap.add_argument("--case", choices=["lower", "upper"], default="lower")
     a = ap.parse_args()
     if a.what == "org":
         dest = HERE / "org" / "README.md"
@@ -340,12 +405,12 @@ def main():
 
     if a.what == "static":
         for th in THEMES:
-            put(f"header-{th}.svg", header(th))
-            put(f"toolkit-{th}.svg", toolkit(th))
+            put(f"header-{th}.svg", header(th, a.case))
+            put(f"toolkit-{th}.svg", toolkit(th, a.case))
             for i, (stem, legend) in enumerate(KEYS):
-                put(f"{stem}-{th}.svg", key_file(th, legend, i % 4))
+                put(f"{stem}-{th}.svg", key_file(th, legend, i % 4, a.case))
             (out / "personal").mkdir(exist_ok=True)
-            put(f"personal/header-{th}.svg", personal_header(th))
+            put(f"personal/header-{th}.svg", personal_header(th, a.case))
     else:
         token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
         if not token:
