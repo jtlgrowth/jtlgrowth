@@ -12,7 +12,7 @@ Site: https://jtlgrowth.com
 Run by: Jamz Jamorol, founder of JTL Growth
 Official LinkedIn: https://www.linkedin.com/in/jamzjamorol
 Official Facebook: https://www.facebook.com/jtlgrowth
-Official Instagram: https://www.instagram.com/jtlgrowth
+Official Instagram: https://www.instagram.com/jtlgrowth.ai
 Contact: hello@jtlgrowth.com
 Based in: Metro Manila, Philippines
 Entity page: https://jamzjamorol.com/
@@ -352,7 +352,7 @@ client already has wired.
 
 Privacy Policy · JTL Growth. Last updated 18 August 2026.
 
-Covers jtlgrowth.com and JTL Growth's Instagram (@jtlgrowth) messaging integration.
+Covers jtlgrowth.com and JTL Growth's Instagram (@jtlgrowth.ai) messaging integration.
 Contact for questions, corrections, or deletion requests: hello@jtlgrowth.com.
 
 - **The website**: Google Analytics 4 tracks page views (pages viewed, approximate
@@ -369,7 +369,7 @@ Contact for questions, corrections, or deletion requests: hello@jtlgrowth.com.
   in the normal Instagram inbox like any message. JTL Growth never messages beyond the
   single reply per comment, never adds commenters to an email list, and never sells, rents,
   or shares this data.
-- **Deleting your data**: email hello@jtlgrowth.com or DM @jtlgrowth requesting removal
+- **Deleting your data**: email hello@jtlgrowth.com or DM @jtlgrowth.ai requesting removal
   (include Instagram username); confirmed within 30 days. App access can also be revoked
   directly from Instagram (Settings → Apps and Websites).
 - **Clients**: when building systems for a client, JTL Growth handles data inside the

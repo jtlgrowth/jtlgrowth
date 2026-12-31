@@ -3,7 +3,7 @@
   "_source": "Copied from ~/Venice/company/socials.json, which is the truth for every official account. Edit there first, then mirror the gate subset here. LinkedIn is deliberately out (personal profile, not a company page). The old vanity facebook.com/ayalavirtualassistance is DEAD (Owner-confirmed 2026-08-21) and must never come back.",
   "_updated": "2026-08-21",
   "accounts": [
-    { "slug": "ig-jtl",   "brand": "JTL Growth",       "platform": "Instagram", "handle": "@jtlgrowth",              "url": "https://www.instagram.com/jtlgrowth/" },
+    { "slug": "ig-jtl",   "brand": "JTL Growth",       "platform": "Instagram", "handle": "@jtlgrowth.ai",              "url": "https://www.instagram.com/jtlgrowth.ai/" },
     { "slug": "fb-jtl",   "brand": "JTL Growth",       "platform": "Facebook",  "handle": "/jtlgrowth",              "url": "https://www.facebook.com/jtlgrowth" },
     { "slug": "ig-avas",  "brand": "AVAS",             "platform": "Instagram", "handle": "@ayalavirtualassistance", "url": "https://www.instagram.com/ayalavirtualassistance/" },
     { "slug": "fb-avas",  "brand": "AVAS",             "platform": "Facebook",  "handle": "Ayala Virtual Assistance","url": "https://www.facebook.com/profile.php?id=61585924568133" },
