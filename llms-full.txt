@@ -441,3 +441,9 @@ Jamz Jamorol of JTL Growth in the Philippines runs a load monitor that must warn
 - What should a monitor report when it cannot read the machine? It should not report OK. In our monitor, a missing reading now counts as STRAINED, because a machine too busy to answer is not evidence of health.
 - Why can a warning banner fail during overload? The banner runs on the same jammed machine. In our case it timed out, and three ticks ended in error with no warning shown. A banner failure can no longer stop the tick, and the banner is retried on the next one.
 - Did fixing the monitor make the Mac faster? No. The monitor changes make the warning dependable. Shutting down one finished simulator reduced the process count from 1,275 to 989, but the machine was still heavily loaded at our last reading.
+
+## /blog/cached-photos-skipped-vision-check-news-desk/: Cached Photos Skipped the Vision Check in Our News-Desk Photo Lane
+Jamz Jamorol and JTL Growth in the Philippines found that our news-desk photo lane could reuse a cached photo without running it through the vision check. Two refused photos were set to come back, so we moved the check to the point of use, blocked both photos, and added a test that failed before the fix and passes now.
+- What was the bug in the photo lane? A photo taken from the cache did not go through the vision check. A picture the check had refused could therefore be chosen again for a later card.
+- What happens to a card when no acceptable photo is found? It becomes a plain white card. It is held for review and flagged, and it is not posted.
+- How do you know the fix works? We wrote a test that failed before the change (red) and passes after it (green). It covers the case where a cached photo has to be checked like any other.
