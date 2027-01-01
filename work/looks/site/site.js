@@ -110,7 +110,7 @@
     if (link) return link._ready;
     link = document.createElement('link');
     link.id = id; link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=' + f + '&display=swap';
+    link.href = '/assets/fonts/looks/looks.css';
     link._ready = new Promise(function (res) { link.onload = res; link.onerror = res; });
     document.head.appendChild(link);
     return link._ready;

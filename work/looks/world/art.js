@@ -7,7 +7,7 @@
     quiet: { sign: ['500', 'Cormorant Garamond'], body: ['400', 'Jost'] }, catalogue: { sign: ['700', 'Schibsted Grotesk'], body: ['500', 'Schibsted Grotesk'] },
     friendly: { sign: ['800', 'Figtree'], body: ['500', 'Figtree'] }
   };
-  var CSS = 'https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@500;600&family=Cormorant+Garamond:wght@400;500&family=Jost:wght@400;500&family=Schibsted+Grotesk:wght@500;700&family=Figtree:wght@500;700;800&display=swap';
+  var CSS = '/assets/fonts/looks/looks.css';
   var f = function (w, px, fam) { return w + ' ' + px + 'px "' + fam + '",system-ui,sans-serif'; };
   function fonts() {
     if (!document.getElementById('street-fonts')) { var l = document.createElement('link'); l.id = 'street-fonts'; l.rel = 'stylesheet'; l.href = CSS; document.head.appendChild(l); l._r = new Promise(function (ok) { l.onload = l.onerror = ok; }); }
